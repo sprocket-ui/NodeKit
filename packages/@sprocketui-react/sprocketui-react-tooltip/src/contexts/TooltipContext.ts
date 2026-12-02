@@ -1,4 +1,4 @@
-// biome-ignore-all lint/suspicious/noExplicitAny: Props records require any.
+// oxlint-disable typescript/no-explicit-any -- Props records require any.
 
 /**
  * Copyright (c) Corinvo, LLC. and affiliates.
@@ -14,11 +14,11 @@ import type { Context, RefObject } from 'react';
 import type { TooltipState } from '../types';
 
 export interface TooltipContextValue extends TooltipState {
-	triggerRef: RefObject<Element | null>;
-	triggerProps: Record<string, any>;
-	tooltipId?: string;
-	isContentHoveredRef?: RefObject<boolean>;
+  triggerRef: RefObject<Element | null>;
+  triggerProps: Record<string, any>;
+  tooltipId?: string;
+  isContentHoveredRef?: RefObject<boolean>;
 }
 
 export const TooltipContext: Context<TooltipContextValue | null> =
-	createContext<TooltipContextValue | null>(null);
+  createContext<TooltipContextValue | null>(null);

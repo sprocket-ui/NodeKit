@@ -1,18 +1,23 @@
 {
   "name": "@sprocketui-react/checkbox",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Sprocket's standalone React checkbox component.",
   "type": "module",
   "license": "MIT",
   "author": "Corinvo OSS Team",
   "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
@@ -20,37 +25,36 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsdown",
-    "test": "vitest",
-    "dev": "tsdown --watch"
+    "build": "vp pack --format esm,cjs --dts --minify",
+    "test": "vp test",
+    "dev": "vp pack --format esm,cjs --dts --watch"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/sprocket-ui/NodeKit.git"
   },
   "dependencies": {
+    "@necto-react/components": "catalog:",
+    "@necto-react/hooks": "catalog:",
+    "@necto-react/types": "catalog:",
+    "@necto/dom": "catalog:",
+    "@necto/mergers": "catalog:",
+    "@necto/strings": "catalog:",
     "@sprocketui-types/checkbox": "workspace:*",
-    "@necto/strings": "1.7.0",
-    "@necto/mergers": "1.5.1",
-    "@necto-react/types": "2.4.1",
-    "@necto-react/hooks": "2.16.4",
-    "@necto-react/helpers": "2.6.16",
-    "@necto-react/components": "1.4.25",
-    "tiny-invariant": "^1.3.3",
-    "defu": "^6.1.4"
+    "defu": "catalog:",
+    "tiny-invariant": "^1.3.3"
   },
   "peerDependencies": {
     "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1",
     "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1"
   },
   "devDependencies": {
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "shared": "workspace:*",
-    "typescript": "^6.0.0",
-    "vitest": "^3.2.4",
-    "tsdown": "^0.12.7"
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:"
   }
 }

@@ -1,5 +1,3 @@
-// biome-ignore-all assist/source/organizeImports: No need to sort exports and imports.
-
 /**
  * Copyright (c) Corinvo, LLC. and affiliates.
  *
@@ -8,6 +6,6 @@
  *
  */
 
-export * from './hooks';
+export * from './hooks/useLabel';
 export * from './contexts';
-export * from './components';
+export * from './components/Label';

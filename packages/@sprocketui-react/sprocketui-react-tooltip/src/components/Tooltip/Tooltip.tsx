@@ -1,7 +1,4 @@
-// biome-ignore-all lint/correctness/useHookAtTopLevel: Internal Fn pattern, called via forwardRef.
-// biome-ignore-all lint/correctness/noUnusedFunctionParameters: ref is part of the public signature for API consistency.
-
-/**
+/*
  * Copyright (c) Corinvo, LLC. and affiliates.
  *
  * This source code is licensed under the MIT license found in the
@@ -9,9 +6,12 @@
  *
  */
 
+// oxlint-disable react-hooks/rules-of-hooks -- Internal Fn pattern, called via forwardRef.
+// oxlint-disable no-unused-vars -- ref is part of the public signature for API consistency.
+
 'use client';
 
-import { forwardRef, useRef } from 'react';
+import { forwardRef, useMemo, useRef } from 'react';
 
 import { TooltipArrow } from '../TooltipArrow';
 import { TOOLTIP_NAME } from '../../constants';
@@ -20,15 +20,15 @@ import { TooltipContent } from '../TooltipContent';
 import { TooltipTrigger } from '../TooltipTrigger';
 import { useTooltipTrigger, useTooltipTriggerState } from '../../hooks/useTooltipTrigger';
 
+import type {
+  RefObject,
+  ForwardedRef,
+  ReactElement,
+  RefAttributes,
+  ForwardRefExoticComponent
+} from 'react';
 import type { TooltipState } from '../../types';
 import type { TooltipProps } from './Tooltip.types';
-import type {
-	RefObject,
-	ForwardedRef,
-	ReactElement,
-	RefAttributes,
-	ForwardRefExoticComponent
-} from 'react';
 
 /**
  * @internal
@@ -40,30 +40,42 @@ import type {
  * but is intentionally unused.
  */
 function TooltipFn(props: TooltipProps, ref: ForwardedRef<HTMLElement>): ReactElement {
-	const { children, closeOnContentHover = false, ...options } = props;
+  const { children, closeOnContentHover = false, ...options } = props;
 
-	const state: TooltipState = useTooltipTriggerState(options);
-	const isContentHoveredRef: RefObject<boolean> = useRef(false);
-	const triggerRef: RefObject<Element | null> = useRef<Element | null>(null);
+  const state: TooltipState = useTooltipTriggerState(options);
+  const isContentHoveredRef: RefObject<boolean> = useRef(false);
+  const triggerRef: RefObject<Element | null> = useRef<Element | null>(null);
 
-	const { triggerProps, tooltipProps } = useTooltipTrigger(
-		options,
-		state,
-		triggerRef,
-		closeOnContentHover ? isContentHoveredRef : undefined
-	);
+  const { triggerProps, tooltipProps } = useTooltipTrigger(
+    options,
+    state,
+    triggerRef,
+    closeOnContentHover ? isContentHoveredRef : undefined
+  );
 
-	const contextValue = {
-		triggerRef,
-		triggerProps,
-		open: state.open,
-		close: state.close,
-		isOpen: state.isOpen,
-		tooltipId: tooltipProps.id,
-		isContentHoveredRef: closeOnContentHover ? isContentHoveredRef : undefined
-	};
+  const contextValue = useMemo(
+    () => ({
+      triggerRef,
+      triggerProps,
+      open: state.open,
+      close: state.close,
+      isOpen: state.isOpen,
+      tooltipId: tooltipProps.id,
+      isContentHoveredRef: closeOnContentHover ? isContentHoveredRef : undefined
+    }),
+    [
+      triggerRef,
+      triggerProps,
+      state.open,
+      state.close,
+      state.isOpen,
+      tooltipProps.id,
+      closeOnContentHover,
+      isContentHoveredRef
+    ]
+  );
 
-	return <TooltipContext.Provider value={contextValue}>{children}</TooltipContext.Provider>;
+  return <TooltipContext.Provider value={contextValue}>{children}</TooltipContext.Provider>;
 }
 
 /**
@@ -71,26 +83,26 @@ function TooltipFn(props: TooltipProps, ref: ForwardedRef<HTMLElement>): ReactEl
  * Provides context for Tooltip.Trigger and Tooltip.Content. Renders no DOM element.
  */
 export const Tooltip: ForwardRefExoticComponent<
-	Omit<TooltipProps, 'ref'> & RefAttributes<HTMLElement>
+  Omit<TooltipProps, 'ref'> & RefAttributes<HTMLElement>
 > & {
-	Root: ForwardRefExoticComponent<Omit<TooltipProps, 'ref'> & RefAttributes<HTMLElement>>;
-	Trigger: typeof TooltipTrigger;
-	Content: typeof TooltipContent;
-	Arrow: typeof TooltipArrow;
+  Root: ForwardRefExoticComponent<Omit<TooltipProps, 'ref'> & RefAttributes<HTMLElement>>;
+  Trigger: typeof TooltipTrigger;
+  Content: typeof TooltipContent;
+  Arrow: typeof TooltipArrow;
 } = Object.assign(
-	forwardRef<HTMLElement, Omit<TooltipProps, 'ref'>>(
-		(props: Omit<TooltipProps, 'ref'>, ref: ForwardedRef<HTMLElement>) =>
-			TooltipFn(props as TooltipProps, ref)
-	),
-	{
-		Root: forwardRef<HTMLElement, Omit<TooltipProps, 'ref'>>(
-			(props: Omit<TooltipProps, 'ref'>, ref: ForwardedRef<HTMLElement>) =>
-				TooltipFn(props as TooltipProps, ref)
-		),
-		Trigger: TooltipTrigger,
-		Content: TooltipContent,
-		Arrow: TooltipArrow
-	}
+  forwardRef<HTMLElement, Omit<TooltipProps, 'ref'>>(
+    (props: Omit<TooltipProps, 'ref'>, ref: ForwardedRef<HTMLElement>) =>
+      TooltipFn(props as TooltipProps, ref)
+  ),
+  {
+    Root: forwardRef<HTMLElement, Omit<TooltipProps, 'ref'>>(
+      (props: Omit<TooltipProps, 'ref'>, ref: ForwardedRef<HTMLElement>) =>
+        TooltipFn(props as TooltipProps, ref)
+    ),
+    Trigger: TooltipTrigger,
+    Content: TooltipContent,
+    Arrow: TooltipArrow
+  }
 );
 
 Tooltip.displayName = TOOLTIP_NAME;

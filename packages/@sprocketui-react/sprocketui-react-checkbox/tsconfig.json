@@ -4,5 +4,18 @@
     "outDir": "./dist",
     "rootDir": "./src"
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    ".turbo",
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/*.spec.tsx",
+    "**/*.test.tsx",
+    // Unfinished and not exported from src/index.ts yet. They do not parse, and
+    // declaration generation reads every included file. Remove once completed.
+    "src/components/CheckboxGroup/**",
+    "src/hooks/useCheckboxGroup/**"
+  ]
 }

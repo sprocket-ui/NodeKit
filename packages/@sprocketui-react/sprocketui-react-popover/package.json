@@ -1,18 +1,23 @@
 {
   "name": "@sprocketui-react/popover",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Sprocket's standalone React popover component.",
   "type": "module",
   "license": "MIT",
   "author": "Corinvo OSS Team",
   "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
@@ -23,22 +28,21 @@
     "node": ">=10"
   },
   "scripts": {
-    "build-disabled": "tsdown",
-    "test": "vitest",
-    "dev": "tsdown --watch"
+    "build-disabled": "vp pack",
+    "test": "vp test",
+    "dev": "vp pack --format esm,cjs --dts --watch",
+    "build": "vp pack --format esm,cjs --dts --minify"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/sprocket-ui/NodeKit.git"
   },
   "dependencies": {
-    "@floating-ui/react": "^0.26.28",
-    "@necto-react/components": "1.4.25",
-    "@necto-react/helpers": "2.6.16",
-    "@necto-react/hooks": "2.16.4",
-    "@necto-react/state": "0.2.1",
-    "@necto/mergers": "1.5.1",
-    "@necto/strings": "1.7.0",
+    "@necto-react/components": "catalog:",
+    "@necto-react/hooks": "catalog:",
+    "@necto-react/state": "catalog:",
+    "@necto/mergers": "catalog:",
+    "@necto/strings": "catalog:",
     "@sprocketui-types/popover": "workspace:*"
   },
   "peerDependencies": {
@@ -46,15 +50,14 @@
     "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "@vitejs/plugin-react": "^4.6.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "shared": "workspace:*",
-    "vitest": "^3.2.4",
-    "tsdown": "^0.12.7"
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

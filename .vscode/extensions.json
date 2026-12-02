@@ -1,6 +1,6 @@
 {
   "recommendations": [
-    "biomejs.biome",
+    "oxc.oxc-vscode",
     "errata-ai.vale-server",
     "vitest.explorer",
     "yoavbls.pretty-ts-errors",

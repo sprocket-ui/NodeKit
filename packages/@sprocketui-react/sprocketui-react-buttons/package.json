@@ -1,0 +1,71 @@
+{
+  "name": "@sprocketui-react/button",
+  "version": "1.2.23",
+  "description": "Sprocket's standalone React button component.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Corinvo OSS Team",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=10"
+  },
+  "scripts": {
+    "build": "vp pack --format esm,cjs --dts --minify",
+    "test": "vp test",
+    "test:coverage": "vp test run --coverage",
+    "dev": "vp pack --format esm,cjs --dts --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sprocket-ui/NodeKit.git"
+  },
+  "dependencies": {
+    "@necto-react/components": "catalog:",
+    "@necto-react/hooks": "catalog:",
+    "@necto-react/state": "catalog:",
+    "@necto-react/types": "catalog:",
+    "@necto/assert": "catalog:",
+    "@necto/constants": "catalog:",
+    "@necto/dom": "catalog:",
+    "@necto/mergers": "catalog:",
+    "@necto/strings": "catalog:",
+    "@sprocketui-types/buttons": "workspace:*",
+    "defu": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1",
+    "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1"
+  },
+  "devDependencies": {
+    "@codecov/rollup-plugin": "catalog:",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-istanbul": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  }
+}

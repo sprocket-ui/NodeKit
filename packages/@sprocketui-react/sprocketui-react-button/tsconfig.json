@@ -1,8 +1,0 @@
-{
-  "extends": "../../@sprocketui/sprocketui-react/tsconfig.react.json",
-  "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./src"
-  },
-  "include": ["src/**/*", "__tests__/**/*"]
-}

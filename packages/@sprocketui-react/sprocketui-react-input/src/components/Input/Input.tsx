@@ -1,5 +1,3 @@
-// biome-ignore-all assist/source/organizeImports: No need to sort imports.
-
 /**
  * Copyright (c) Corinvo, LLC. and affiliates.
  *
@@ -13,7 +11,6 @@
 import { kebabCase } from '@necto/strings';
 import { mergeProps } from '@necto/mergers';
 import { forwardRef, useMemo } from 'react';
-import { buildInternalIdentifier } from 'shared';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
@@ -21,12 +18,7 @@ import { INPUT_NAME } from '../../constants';
 import { InputContext } from '../../contexts';
 import { useInput } from '../../hooks/useInput';
 
-import type {
-  ForwardedRef,
-  ReactElement,
-  RefAttributes,
-  ForwardRefExoticComponent
-} from 'react';
+import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticComponent } from 'react';
 import type { InputProps } from './Input.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
 
@@ -39,10 +31,7 @@ import type { UseRendererReturn } from '@necto-react/hooks';
  * @param {ForwardedRef<HTMLInputElement>} ref - The forwarded ref for the input element.
  * @returns {ReactElement | null} The rendered input element or null.
  */
-function InputFn(
-  props: InputProps,
-  ref: ForwardedRef<HTMLInputElement>
-): ReactElement | null {
+function InputFn(props: InputProps, ref: ForwardedRef<HTMLInputElement>): ReactElement | null {
   [props, ref] = useContextProps({ props, ref, context: InputContext as any });
 
   const {
@@ -54,10 +43,13 @@ function InputFn(
     isInvalid,
     inputProps,
     isFocusVisible,
-    elementType,
+    elementType
   } = useInput(props, ref as any);
 
-  const sprocketInputID: string = useId({ defaultId: inputProps.id });
+  const sprocketInputID: string = useId({
+    defaultId: inputProps.id
+  });
+
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
     values: {
@@ -69,10 +61,8 @@ function InputFn(
       isRequired,
       isInvalid
     },
-    defaultClassName: buildInternalIdentifier({
-      component: INPUT_NAME
-    }),
-    style: (values) => ({
+    defaultClassName: `__sprocket:=[${INPUT_NAME.toLowerCase()}]`,
+    style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
   });
@@ -130,16 +120,16 @@ function InputFn(
 export const Input: ForwardRefExoticComponent<
   Omit<InputProps, 'ref'> & RefAttributes<HTMLInputElement>
 > & {
-  Root: ForwardRefExoticComponent<
-    Omit<InputProps, 'ref'> & RefAttributes<HTMLInputElement>
-  >;
+  Root: ForwardRefExoticComponent<Omit<InputProps, 'ref'> & RefAttributes<HTMLInputElement>>;
 } = Object.assign(
-  forwardRef<HTMLInputElement, Omit<InputProps, 'ref'>>((props: Omit<InputProps, 'ref'>, ref: ForwardedRef<HTMLInputElement>) =>
-    InputFn(props as InputProps, ref)
+  forwardRef<HTMLInputElement, Omit<InputProps, 'ref'>>(
+    (props: Omit<InputProps, 'ref'>, ref: ForwardedRef<HTMLInputElement>) =>
+      InputFn(props as InputProps, ref)
   ),
   {
     Root: forwardRef<HTMLInputElement, Omit<InputProps, 'ref'>>(
-      (props: Omit<InputProps, 'ref'>, ref: ForwardedRef<HTMLInputElement>) => InputFn(props as InputProps, ref)
+      (props: Omit<InputProps, 'ref'>, ref: ForwardedRef<HTMLInputElement>) =>
+        InputFn(props as InputProps, ref)
     )
   }
 );

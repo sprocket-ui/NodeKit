@@ -141,11 +141,17 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-# turbo
-.turbo
+
+# Playwright output (reports + traces + screenshots)
+playwright-report/
+test-results/
+packages/**/playwright-report/
+packages/**/test-results/
+blob-report/
+.playwright/
 
 # MacOS
 .DS_Store
-
-# clean-publish temp directory
-.clean
+.vitest/
+.vite-hooks
+test-report.junit.xml

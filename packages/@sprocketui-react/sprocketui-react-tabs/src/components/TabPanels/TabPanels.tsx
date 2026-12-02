@@ -10,7 +10,6 @@
 
 import { assert } from '@necto/assert';
 import { useContext, forwardRef } from 'react';
-import { buildInternalIdentifier } from 'shared';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer } from '@necto-react/hooks';
 
@@ -32,39 +31,42 @@ import type { UseRendererReturn } from '@necto-react/hooks';
  * @internal
  * Internal render function for the TabPanels component.
  */
-function TabPanelsFn(
-  props: TabPanelsProps,
-  ref: ForwardedRef<HTMLElement>
-): ReactElement | null {
+function TabPanelsFn(props: TabPanelsProps, ref: ForwardedRef<HTMLElement>): ReactElement | null {
   [props, ref] = useContextProps({
     props,
     ref,
     context: TabPanelsContext as any
   });
 
-  const { elementType = props.as ?? DEFAULT_TAB_TAG, slot } = props;
+  const {
+    elementType = props.as ?? DEFAULT_TAB_TAG,
+    slot,
+    as: _as,
+    className: _className,
+    style: _style,
+    children: _children,
+    ...domProps
+  } = props;
 
   const state: TabsState | null = useContext(TabListStateContext);
-  assert(state, 'TabPanels must be used within a Tabs component');
+  assert(
+    state,
+    __DEV__
+      ? '[sprocket-react.tabs] SPR0103: TabPanels must be used within a Tabs component'
+      : '[sprocket-react.tabs] SPR0103: https://sprocketui.com/docs/errors?variant=react#SPR0103'
+  );
 
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
     values: {},
-    defaultClassName: buildInternalIdentifier({
-      component: TAB_PANELS_NAME
-    }),
-    style: (values) => ({
+    defaultClassName: `__sprocket:=[${TAB_PANELS_NAME.toLowerCase()}]`,
+    style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
   });
 
   return (
-    <Primitive
-      ref={ref}
-      as={elementType}
-      {...renderProps}
-      slot={slot || undefined}
-    >
+    <Primitive ref={ref} as={elementType} {...domProps} {...renderProps} slot={slot || undefined}>
       {renderProps.children}
     </Primitive>
   );

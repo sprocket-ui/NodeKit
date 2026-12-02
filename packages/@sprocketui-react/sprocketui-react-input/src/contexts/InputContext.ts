@@ -8,6 +8,9 @@
 
 import { createContext } from 'react';
 
+import type { Context } from 'react';
 import type { UseInputProps } from '../hooks/useInput';
 
-export const InputContext = createContext<Partial<UseInputProps<"input">> | null>(null);
+export const InputContext: Context<Partial<UseInputProps<'input'>> | null> = createContext<Partial<
+  UseInputProps<'input'>
+> | null>(null);

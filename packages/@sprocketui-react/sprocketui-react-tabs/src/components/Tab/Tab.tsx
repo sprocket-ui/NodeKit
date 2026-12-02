@@ -11,7 +11,6 @@
 import { assert } from '@necto/assert';
 import { mergeProps } from '@necto/mergers';
 import { useContext, forwardRef } from 'react';
-import { buildInternalIdentifier } from 'shared';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
@@ -34,14 +33,20 @@ import type { UseRendererReturn } from '@necto-react/hooks';
  * @internal
  * Internal render function for the Tab component.
  */
-function TabFn(
-  props: TabProps,
-  ref: ForwardedRef<HTMLElement>
-): ReactElement | null {
-  [props, ref] = useContextProps({ props, ref, context: TabContext as any });
+function TabFn(props: TabProps, ref: ForwardedRef<HTMLElement>): ReactElement | null {
+  [props, ref] = useContextProps({
+    ref,
+    props,
+    context: TabContext as any
+  });
 
   const state: TabsState | null = useContext(TabListStateContext);
-  assert(state, 'Tab must be used within a TabList');
+  assert(
+    state,
+    __DEV__
+      ? '[sprocket-react.tabs] SPR0101: Tab must be used within a TabList'
+      : '[sprocket-react.tabs] SPR0101: https://sprocketui.com/docs/errors?variant=react#SPR0101'
+  );
 
   const {
     tabProps,
@@ -54,8 +59,6 @@ function TabFn(
     isFocusVisible
   } = useTab(props, state, ref as any);
 
-  const sprocketTabID: string = useId({ defaultId: tabProps.id });
-
   const renderProps: UseRendererReturn = useRenderer({
     ...(props as any),
     values: {
@@ -66,10 +69,8 @@ function TabFn(
       isDisabled,
       isSelected
     },
-    defaultClassName: buildInternalIdentifier({
-      component: TAB_NAME
-    }),
-    style: (values) => ({
+    defaultClassName: `__sprocket:=[${TAB_NAME.toLowerCase()}]`,
+    style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
   });
@@ -80,8 +81,8 @@ function TabFn(
       as={elementType}
       {...renderProps}
       {...mergeProps(tabProps)}
-      id={sprocketTabID}
       slot={props.slot || undefined}
+      id={useId({ defaultId: tabProps.id })}
     >
       {renderProps.children}
     </Primitive>
@@ -95,9 +96,7 @@ function TabFn(
 export const Tab: ForwardRefExoticComponent<
   Omit<TabProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>
 > & {
-  Root: ForwardRefExoticComponent<
-    Omit<TabProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>
-  >;
+  Root: ForwardRefExoticComponent<Omit<TabProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>>;
 } = Object.assign(
   forwardRef<HTMLElement, Omit<TabProps<ElementType>, 'ref'>>(
     (props: Omit<TabProps<ElementType>, 'ref'>, ref: ForwardedRef<HTMLElement>) =>

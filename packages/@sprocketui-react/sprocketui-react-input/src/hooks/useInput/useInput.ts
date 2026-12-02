@@ -1,5 +1,4 @@
-// biome-ignore-all assist/source/organizeImports: No need to sort imports.
-// biome-ignore-all lint/suspicious/noExplicitAny: Explicit any is okay here.
+// oxlint-disable typescript/no-explicit-any -- Explicit any is okay here.
 
 /**
  * Copyright (c) Corinvo, LLC. and affiliates.
@@ -19,15 +18,18 @@ import {
   useEffectEvent
 } from '@necto-react/hooks';
 import { defu } from 'defu';
-import { useLocalState } from '@necto-react/state';
-import { HTMLElements } from '@necto/dom';
 import { mergeProps } from '@necto/mergers';
-import { filterDOMProps } from '@necto-react/helpers';
-import { ALLOWED_EXTERNAL_PROPS, ALLOWED_INPUT_LABELABLE_PROPS } from 'shared';
+import { useLocalState } from '@necto-react/state';
+import { HTMLElements, filterDOMProps } from '@necto/dom';
 
-import { DEFAULT_INPUT_TAG } from '../../constants';
+import {
+  DEFAULT_INPUT_TAG,
+  ALLOWED_EXTERNAL_PROPS,
+  ALLOWED_INPUT_LABELABLE_PROPS
+} from '../../constants';
 
-import type { ElementType, RefObject } from 'react';
+import type { LocalStateResult } from '@necto-react/state';
+import type { AriaAttributes, ElementType, RefObject } from 'react';
 import type { UseInputProps, UseInputReturn } from './useInput.types';
 
 /**
@@ -44,20 +46,20 @@ export function useInput<T extends ElementType = typeof DEFAULT_INPUT_TAG>(
 ): UseInputReturn<T> {
   const {
     autoFocus,
+    clearable,
     isDisabled,
     isReadOnly,
     isRequired,
-    clearable,
     elementType,
-    value: controlledValue,
     defaultValue,
+    value: controlledValue,
 
     // Callbacks
-    onValueChange,
+    onBlur,
     onClear,
-    onChange,
     onFocus,
-    onBlur
+    onChange,
+    onValueChange
   } = defu(props, {
     isDisabled: false,
     isReadOnly: false,
@@ -67,34 +69,48 @@ export function useInput<T extends ElementType = typeof DEFAULT_INPUT_TAG>(
     elementType: props.elementType || props.as || DEFAULT_INPUT_TAG
   });
 
-  const internalValue = useLocalState(defaultValue ?? '');
-  const isControlled = controlledValue !== undefined;
-  const value = isControlled ? controlledValue : internalValue.value;
+  const internalValue: LocalStateResult<string | number | readonly string[]> = useLocalState(
+    defaultValue ?? ''
+  );
+  const isControlled: boolean = controlledValue !== undefined;
+  const value: string | number | readonly string[] | undefined = isControlled
+    ? controlledValue
+    : internalValue.value;
 
   const isInvalid: boolean = !!props['aria-invalid'] && props['aria-invalid'] !== 'false';
 
   const handleChange = useEffectEvent((e: any): void => {
     const newValue = e.target.value;
+
     if (!isControlled) {
       internalValue.set(newValue);
     }
+
     onChange?.(e);
     onValueChange?.(newValue);
   });
 
   const handleClear = useEffectEvent((): void => {
-    if (!ref.current) return;
+    if (!ref.current) {
+      return;
+    }
+
     if (!isControlled) {
       internalValue.set('');
     }
+
     ref.current.value = '';
-    const event = new Event('input', { bubbles: true });
+    const event = new Event('input', {
+      bubbles: true
+    });
+
     ref.current.dispatchEvent(event);
+
     onClear?.();
     onValueChange?.('');
   });
 
-  const ariaProps = useAriaProps({
+  const ariaProps: AriaAttributes = useAriaProps({
     isInvalid,
     isDisabled,
     isReadOnly,
@@ -106,19 +122,22 @@ export function useInput<T extends ElementType = typeof DEFAULT_INPUT_TAG>(
     readOnly: isReadOnly,
     required: isRequired,
     ...ariaProps,
-    ...(elementType !== HTMLElements.Input && elementType !== HTMLElements.Textarea && {
-      role: 'textbox'
-    })
+    ...(elementType !== HTMLElements.Input &&
+      elementType !== HTMLElements.Textarea && {
+        role: 'textbox'
+      })
   };
 
   const { hoverProps, isHovered } = useHover({
     ...(props as any),
     isDisabled: isDisabled
   });
+
   const { focusProps, isFocused, isFocusVisible } = useFocusRing({
-    isTextInput: true,
-    autoFocus
+    autoFocus,
+    isTextInput: true
   });
+
   const { focusableProps } = useFocusable(props as any, ref);
 
   const inputProps: Record<string, any> = mergeProps(
@@ -128,7 +147,7 @@ export function useInput<T extends ElementType = typeof DEFAULT_INPUT_TAG>(
     filterDOMProps(props, {
       allowLabelableProps: true,
       allowedLabelableProps: new Set(ALLOWED_INPUT_LABELABLE_PROPS),
-      extraAllowedProps: new Set(ALLOWED_EXTERNAL_PROPS)
+      additionalAllowedProps: new Set(ALLOWED_EXTERNAL_PROPS)
     }),
     {
       onChange: handleChange as any,
