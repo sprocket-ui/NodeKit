@@ -37,7 +37,7 @@ jobs:
           private-key: ${{ secrets.SPROCKET_BOT_KEY }}
 
       - name: Checkout Repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           token: ${{ steps.generate_token.outputs.token }}
           ref: ${{ github.event.workflow_run.head_sha }}
