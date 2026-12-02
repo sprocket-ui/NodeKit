@@ -6,13 +6,18 @@
   "license": "MIT",
   "author": "Corinvo OSS Team",
   "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
@@ -20,10 +25,10 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsdown",
-    "test": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "dev": "tsdown --watch"
+    "build": "vp pack --format esm,cjs --dts --minify",
+    "test": "vp test",
+    "test:coverage": "vp test run --coverage",
+    "dev": "vp pack --format esm,cjs --dts --watch"
   },
   "repository": {
     "type": "git",
@@ -32,31 +37,33 @@
   "dependencies": {
     "@necto-react/components": "catalog:",
     "@necto-react/hooks": "catalog:",
-    "@necto-react/popper": "0.10.3",
+    "@necto-react/popper": "0.10.13",
     "@necto-react/state": "catalog:",
     "@necto-react/types": "catalog:",
+    "@necto/assert": "catalog:",
     "@necto/mergers": "catalog:",
-    "@necto/popper": "0.5.6",
+    "@necto/popper": "0.5.15",
     "@necto/strings": "catalog:",
     "@sprocketui-types/tooltip": "workspace:*",
-    "defu": "^6.1.4"
+    "defu": "catalog:"
   },
   "peerDependencies": {
     "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1",
     "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^14.5.2",
+    "@codecov/rollup-plugin": "catalog:",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "^4.6.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "@vitest/coverage-istanbul": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "tsdown": "^0.12.9",
-    "typescript": "^6.0.0",
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:",
     "vitest": "catalog:"
   }
 }

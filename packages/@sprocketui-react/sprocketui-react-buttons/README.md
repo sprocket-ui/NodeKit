@@ -8,13 +8,65 @@
   <p>Sprocket's standalone button component for React based projects.</p>
 
   <a aria-label="Corinvo" href="https://corinvo.github.io">
-    <img src="https://img.shields.io/badge/Made%20by-Corinvo-black.svg?style=for-the-badge&color=black">
+    <img alt="Made by Corinvo" src="https://img.shields.io/badge/Made%20by-Corinvo-black.svg?style=for-the-badge&color=black">
   </a>
   <a href="https://www.npmjs.com/package/@sprocketui-react/button">
     <img alt="NPM version" src="https://img.shields.io/npm/v/@sprocketui-react/button.svg?style=for-the-badge">
   </a>
   <a aria-label="License" href="https://github.com/sprocketui/NodeKit/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-97CA25.svg?style=for-the-badge">
+    <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-97CA25.svg?style=for-the-badge">
   </a>
-  <img src="https://img.shields.io/badge/-ReactJs-61DAFB?logo=react&logoColor=white&style=for-the-badge">
+  <img alt="React" src="https://img.shields.io/badge/-ReactJs-61DAFB?logo=react&logoColor=white&style=for-the-badge">
 </div>
+
+## Example
+
+### Component
+
+```tsx
+import { Button, ToggleButton } from '@sprocketui-react/button';
+
+export function Toolbar() {
+  return (
+    <>
+      <Button onPress={() => console.log('Saved')}>Save</Button>
+
+      <Button as="a" href="/docs">
+        Read the docs
+      </Button>
+
+      <Button
+        isDisabled
+        className={({ isPressed }) => (isPressed ? 'button pressed' : 'button')}
+      >
+        Disabled
+      </Button>
+
+      <ToggleButton defaultSelected onChange={(isSelected) => console.log(isSelected)}>
+        Bold
+      </ToggleButton>
+    </>
+  );
+}
+```
+
+### Hook
+
+```tsx
+import { useRef } from 'react';
+import { useButton } from '@sprocketui-react/button';
+
+export function CustomButton() {
+  const ref = useRef<HTMLButtonElement>(null!);
+  const { buttonProps, isPressed, isHovered } = useButton(
+    { onPress: () => console.log('Pressed') },
+    ref
+  );
+
+  return (
+    <button {...buttonProps} ref={ref} data-pressed={isPressed} data-hovered={isHovered}>
+      Press me
+    </button>
+  );
+}
+```

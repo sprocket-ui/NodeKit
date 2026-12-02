@@ -1,4 +1,4 @@
-// biome-ignore-all lint/suspicious/noExplicitAny: Ref and props require any.
+// oxlint-disable typescript/no-explicit-any -- Ref and props require any.
 
 /**
  * Copyright (c) Corinvo, LLC. and affiliates.
@@ -29,87 +29,87 @@ import type { UseTooltipTriggerOptions, UseTooltipTriggerReturn } from './useToo
  * @returns Props for the trigger element and tooltip element.
  */
 export function useTooltipTrigger(
-	options: UseTooltipTriggerOptions,
-	state: TooltipState,
-	ref: RefObject<any>,
-	isContentHoveredRef?: RefObject<boolean>
+  options: UseTooltipTriggerOptions,
+  state: TooltipState,
+  ref: RefObject<any>,
+  isContentHoveredRef?: RefObject<boolean>
 ): UseTooltipTriggerReturn {
-	const { isDisabled = false, trigger = 'hover', shouldCloseOnPress = true } = options;
+  const { isDisabled = false, trigger = 'hover', shouldCloseOnPress = true } = options;
 
-	const tooltipId: string = useId();
+  const tooltipId: string = useId();
 
-	const { hoverProps } = useHover({
-		isDisabled,
-		onHoverStart() {
-			if (trigger === 'focus') {
-				return;
-			}
+  const { hoverProps } = useHover({
+    isDisabled,
+    onHoverStart() {
+      if (trigger === 'focus') {
+        return;
+      }
 
-			state.open();
-		},
-		onHoverEnd() {
-			if (trigger === 'focus') {
-				return;
-			}
+      state.open();
+    },
+    onHoverEnd() {
+      if (trigger === 'focus') {
+        return;
+      }
 
-			if (isContentHoveredRef?.current) {
-				return;
-			}
-			state.close();
-		}
-	});
+      if (isContentHoveredRef?.current) {
+        return;
+      }
+      state.close();
+    }
+  });
 
-	const { focusableProps } = useFocusable(
-		{
-			isDisabled,
-			onFocus() {
-				if (getInteractionModality() !== 'pointer') {
-					state.open(true);
-				}
-			},
-			onBlur() {
-				state.close(true);
-			}
-		} as any,
-		ref
-	);
+  const { focusableProps } = useFocusable(
+    {
+      isDisabled,
+      onFocus() {
+        if (getInteractionModality() !== 'pointer') {
+          state.open(true);
+        }
+      },
+      onBlur() {
+        state.close(true);
+      }
+    } as any,
+    ref
+  );
 
-	const onPressStart = useCallback((): void => {
-		if (!shouldCloseOnPress) return;
-		state.close(true);
-	}, [shouldCloseOnPress, state]);
+  const onPressStart = useCallback((): void => {
+    if (!shouldCloseOnPress) return;
+    state.close(true);
+  }, [shouldCloseOnPress, state]);
 
-	useEffect(() => {
-		const onKeyDown = (e: KeyboardEvent): void => {
-			if (e.key === 'Escape' && state.isOpen) {
-				e.stopPropagation();
-				state.close(true);
-			}
-		};
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape' && state.isOpen) {
+        e.stopPropagation();
+        state.close(true);
+      }
+    };
 
-		if (state.isOpen) {
-			document.addEventListener('keydown', onKeyDown, true);
-			return (): void => document.removeEventListener('keydown', onKeyDown, true);
-		}
-	}, [state]);
+    if (state.isOpen) {
+      document.addEventListener('keydown', onKeyDown, true);
+      return (): void => document.removeEventListener('keydown', onKeyDown, true);
+    }
+  }, [state]);
 
-	const triggerProps = useMemo(
-		() =>
-			mergeProps(focusableProps, hoverProps, {
-				'aria-describedby': state.isOpen ? tooltipId : undefined,
-				onPointerDown: onPressStart,
-				onKeyDown: onPressStart
-			}),
-		[focusableProps, hoverProps, state.isOpen, tooltipId, onPressStart]
-	);
+  const triggerProps = useMemo(
+    () =>
+      mergeProps(focusableProps, hoverProps, {
+        'aria-describedby': state.isOpen ? tooltipId : undefined,
+        onPointerDown: onPressStart,
+        onKeyDown: onPressStart
+      }),
+    [focusableProps, hoverProps, state.isOpen, tooltipId, onPressStart]
+  );
 
-	const tooltipProps = useMemo(() => ({ id: tooltipId }), [tooltipId]);
+  const tooltipProps = useMemo(() => ({ id: tooltipId }), [tooltipId]);
 
-	return useMemo(
-		() => ({
-			triggerProps,
-			tooltipProps
-		}),
-		[triggerProps, tooltipProps]
-	);
+  return useMemo(
+    () => ({
+      triggerProps,
+      tooltipProps
+    }),
+    [triggerProps, tooltipProps]
+  );
 }

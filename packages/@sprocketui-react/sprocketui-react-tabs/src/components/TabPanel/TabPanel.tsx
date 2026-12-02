@@ -33,10 +33,7 @@ import type { UseRendererReturn } from '@necto-react/hooks';
  * @internal
  * Internal render function for the TabPanel component.
  */
-function TabPanelFn(
-  props: TabPanelProps,
-  ref: ForwardedRef<HTMLElement>
-): ReactElement | null {
+function TabPanelFn(props: TabPanelProps, ref: ForwardedRef<HTMLElement>): ReactElement | null {
   [props, ref] = useContextProps({
     props,
     ref,
@@ -44,7 +41,12 @@ function TabPanelFn(
   });
 
   const state: TabsState | null = useContext(TabListStateContext);
-  assert(state, 'TabPanel must be used within a Tabs component');
+  assert(
+    state,
+    __DEV__
+      ? '[sprocket-react.tabs] SPR0102: TabPanel must be used within a Tabs component'
+      : '[sprocket-react.tabs] SPR0102: https://sprocketui.com/docs/errors?variant=react#SPR0102'
+  );
 
   const { forceMount = false } = props;
   // Exclude value from props spread since useRenderer expects string id, but TabPanel uses Key value

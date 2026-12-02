@@ -8,7 +8,7 @@
 import '@testing-library/jest-dom';
 import { createRef, useState } from 'react';
 import { Input, InputContext } from '@sprocketui-react/input';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 
@@ -42,14 +42,7 @@ describe('Sprocket UI - Input', () => {
   });
 
   test('forwards standard props (placeholder, type, name)', () => {
-    render(
-      <Input
-        data-testid="input"
-        placeholder="Enter text"
-        type="email"
-        name="email-field"
-      />
-    );
+    render(<Input data-testid="input" placeholder="Enter text" type="email" name="email-field" />);
 
     const input = screen.getByTestId('input') as HTMLInputElement;
     expect(input).toHaveAttribute('placeholder', 'Enter text');
@@ -58,13 +51,7 @@ describe('Sprocket UI - Input', () => {
   });
 
   test('merges className and style', () => {
-    render(
-      <Input
-        data-testid="input"
-        className="extra-class"
-        style={{ color: 'red' }}
-      />
-    );
+    render(<Input data-testid="input" className="extra-class" style={{ color: 'red' }} />);
 
     const input = screen.getByTestId('input');
     expect(input.className).toContain('extra-class');

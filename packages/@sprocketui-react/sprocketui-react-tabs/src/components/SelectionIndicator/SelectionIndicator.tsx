@@ -38,18 +38,28 @@ function SelectionIndicatorFn(
   ref: ForwardedRef<HTMLElement>
 ): ReactElement | null {
   [props, ref] = useContextProps({
-    props,
     ref,
+    props,
     context: SelectionIndicatorContext as any
   });
 
   const state: TabsState | null = useContext(TabListStateContext);
 
-  assert(state, 'SelectionIndicator must be used within a TabList');
+  assert(
+    state,
+    __DEV__
+      ? '[sprocket-react.tabs] SPR0104: SelectionIndicator must be used within a TabList'
+      : '[sprocket-react.tabs] SPR0104: https://sprocketui.com/docs/errors?variant=react#SPR0104'
+  );
 
   const tabListRef: RefObject<HTMLElement | null> | null = useContext(TabListRefContext);
 
-  assert(tabListRef, 'SelectionIndicator must be used within a TabList');
+  assert(
+    tabListRef,
+    __DEV__
+      ? '[sprocket-react.tabs] SPR0105: SelectionIndicator must be used within a TabList'
+      : '[sprocket-react.tabs] SPR0105: https://sprocketui.com/docs/errors?variant=react#SPR0105'
+  );
 
   const {
     elementType = props.as ?? DEFAULT_TAB_TAG,

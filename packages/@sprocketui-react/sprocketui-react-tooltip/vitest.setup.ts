@@ -5,8 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-// biome-ignore-all assist/source/organizeImports: No need to sort imports.
-// biome-ignore-all lint/suspicious/noExplicitAny: Explicit any is okay here.
+// oxlint-disable typescript/no-explicit-any -- Explicit any is okay here.
 
 // The previous TextEncoder/TextDecoder polyfill was a jsdom-specific workaround
 // and is no longer needed now that tests run in real browsers via @vitest/browser.

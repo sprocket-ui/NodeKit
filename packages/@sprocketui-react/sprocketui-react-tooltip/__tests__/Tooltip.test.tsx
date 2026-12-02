@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import { forwardRef } from 'react';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -77,7 +77,9 @@ describe('Sprocket UI - Tooltip', () => {
     test('forwards ref to a host element child (string type)', () => {
       renderTooltip(<button type="button">Host Trigger</button>);
       // If the assertion failed, render would throw — reaching here means the ref guard accepted it.
-      expect(screen.getByRole('button', { name: 'Host Trigger' })).toBeInstanceOf(HTMLButtonElement);
+      expect(screen.getByRole('button', { name: 'Host Trigger' })).toBeInstanceOf(
+        HTMLButtonElement
+      );
     });
 
     test('forwards ref to a forwardRef child component', () => {
@@ -116,7 +118,9 @@ describe('Sprocket UI - Tooltip', () => {
       }
 
       expect(() => renderTooltip(<PlainButton>Plain Trigger</PlainButton>)).not.toThrow();
-      expect(screen.getByRole('button', { name: 'Plain Trigger' })).toBeInstanceOf(HTMLButtonElement);
+      expect(screen.getByRole('button', { name: 'Plain Trigger' })).toBeInstanceOf(
+        HTMLButtonElement
+      );
     });
 
     test('asserts when child does not accept refs (raw object/element returned by non-component)', () => {

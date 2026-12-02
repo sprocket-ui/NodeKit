@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { renderHook } from '@testing-library/react';
 import { useLabel } from '@sprocketui-react/label';
 
@@ -22,18 +22,14 @@ describe('Sprocket UI - useLabel', () => {
 
   test('honors a provided id', () => {
     const ref = { current: null };
-    const { result } = renderHook(() =>
-      useLabel({ id: 'my-label-id' }, ref)
-    );
+    const { result } = renderHook(() => useLabel({ id: 'my-label-id' }, ref));
 
     expect(result.current.labelProps.id).toBe('my-label-id');
   });
 
   test('forwards htmlFor when elementType is "label"', () => {
     const ref = { current: null };
-    const { result } = renderHook(() =>
-      useLabel({ htmlFor: 'email-input' }, ref)
-    );
+    const { result } = renderHook(() => useLabel({ htmlFor: 'email-input' }, ref));
 
     expect(result.current.labelProps.htmlFor).toBe('email-input');
   });
@@ -50,17 +46,13 @@ describe('Sprocket UI - useLabel', () => {
 
   test('falls back to "as" alias when elementType is missing', () => {
     const ref = { current: null };
-    const { result } = renderHook(() =>
-      useLabel({ as: 'div' as const }, ref)
-    );
+    const { result } = renderHook(() => useLabel({ as: 'div' as const }, ref));
     expect(result.current.elementType).toBe('div');
   });
 
   test('returns aria-labelledby in fieldProps when htmlFor is set', () => {
     const ref = { current: null };
-    const { result } = renderHook(() =>
-      useLabel({ htmlFor: 'email-input', id: 'lbl' }, ref)
-    );
+    const { result } = renderHook(() => useLabel({ htmlFor: 'email-input', id: 'lbl' }, ref));
 
     expect(result.current.fieldProps['aria-labelledby']).toBe('lbl');
   });

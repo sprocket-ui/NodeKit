@@ -7,7 +7,7 @@
 
 import '@testing-library/jest-dom';
 import { Tabs } from '@sprocketui-react/tabs';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'vite-plus/test';
 import { render, screen } from '@testing-library/react';
 
 describe('Sprocket UI - TabPanels', () => {

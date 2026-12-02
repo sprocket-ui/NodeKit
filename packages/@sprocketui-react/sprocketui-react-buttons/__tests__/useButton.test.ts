@@ -1,6 +1,6 @@
-import { describe, expect, test } from 'vitest';
 import { renderHook } from '@testing-library/react';
 import { useButton } from '@sprocketui-react/button';
+import { describe, expect, test } from 'vite-plus/test';
 
 describe('Sprocket UI - useButton', () => {
   test('returns correct default props and state for a button', () => {

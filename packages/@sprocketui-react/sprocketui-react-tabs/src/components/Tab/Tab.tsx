@@ -33,14 +33,20 @@ import type { UseRendererReturn } from '@necto-react/hooks';
  * @internal
  * Internal render function for the Tab component.
  */
-function TabFn(
-  props: TabProps,
-  ref: ForwardedRef<HTMLElement>
-): ReactElement | null {
-  [props, ref] = useContextProps({ props, ref, context: TabContext as any });
+function TabFn(props: TabProps, ref: ForwardedRef<HTMLElement>): ReactElement | null {
+  [props, ref] = useContextProps({
+    ref,
+    props,
+    context: TabContext as any
+  });
 
   const state: TabsState | null = useContext(TabListStateContext);
-  assert(state, 'Tab must be used within a TabList');
+  assert(
+    state,
+    __DEV__
+      ? '[sprocket-react.tabs] SPR0101: Tab must be used within a TabList'
+      : '[sprocket-react.tabs] SPR0101: https://sprocketui.com/docs/errors?variant=react#SPR0101'
+  );
 
   const {
     tabProps,
@@ -90,9 +96,7 @@ function TabFn(
 export const Tab: ForwardRefExoticComponent<
   Omit<TabProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>
 > & {
-  Root: ForwardRefExoticComponent<
-    Omit<TabProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>
-  >;
+  Root: ForwardRefExoticComponent<Omit<TabProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>>;
 } = Object.assign(
   forwardRef<HTMLElement, Omit<TabProps<ElementType>, 'ref'>>(
     (props: Omit<TabProps<ElementType>, 'ref'>, ref: ForwardedRef<HTMLElement>) =>

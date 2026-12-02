@@ -31,10 +31,7 @@ import type { UseRendererReturn } from '@necto-react/hooks';
  * @internal
  * Internal render function for the TabPanels component.
  */
-function TabPanelsFn(
-  props: TabPanelsProps,
-  ref: ForwardedRef<HTMLElement>
-): ReactElement | null {
+function TabPanelsFn(props: TabPanelsProps, ref: ForwardedRef<HTMLElement>): ReactElement | null {
   [props, ref] = useContextProps({
     props,
     ref,
@@ -52,7 +49,12 @@ function TabPanelsFn(
   } = props;
 
   const state: TabsState | null = useContext(TabListStateContext);
-  assert(state, 'TabPanels must be used within a Tabs component');
+  assert(
+    state,
+    __DEV__
+      ? '[sprocket-react.tabs] SPR0103: TabPanels must be used within a Tabs component'
+      : '[sprocket-react.tabs] SPR0103: https://sprocketui.com/docs/errors?variant=react#SPR0103'
+  );
 
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
@@ -64,13 +66,7 @@ function TabPanelsFn(
   });
 
   return (
-    <Primitive
-      ref={ref}
-      as={elementType}
-      {...domProps}
-      {...renderProps}
-      slot={slot || undefined}
-    >
+    <Primitive ref={ref} as={elementType} {...domProps} {...renderProps} slot={slot || undefined}>
       {renderProps.children}
     </Primitive>
   );

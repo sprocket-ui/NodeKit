@@ -1,5 +1,3 @@
-// biome-ignore-all assist/source/organizeImports: No need to sort imports.
-
 /**
  * Copyright (c) Corinvo, LLC. and affiliates.
  *
@@ -18,12 +16,7 @@ import { LABEL_NAME } from '../../constants';
 import { useLabel } from '../../hooks/useLabel/useLabel';
 import { LabelContext } from '../../contexts/LabelContext';
 
-import type {
-  ForwardedRef,
-  ReactElement,
-  RefAttributes,
-  ForwardRefExoticComponent
-} from 'react';
+import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticComponent } from 'react';
 import type { LabelProps } from './Label.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
 
@@ -36,16 +29,10 @@ import type { UseRendererReturn } from '@necto-react/hooks';
  * @param {ForwardedRef<HTMLLabelElement>} ref - The forwarded ref for the label element.
  * @returns {ReactElement | null} The rendered label element or null.
  */
-function LabelFn(
-  props: LabelProps,
-  ref: ForwardedRef<HTMLLabelElement>
-): ReactElement | null {
+function LabelFn(props: LabelProps, ref: ForwardedRef<HTMLLabelElement>): ReactElement | null {
   [props, ref] = useContextProps({ props, ref, context: LabelContext as any });
 
-  const {
-    labelProps,
-    elementType
-  } = useLabel(props, ref as any);
+  const { labelProps, elementType } = useLabel(props, ref as any);
 
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
@@ -80,16 +67,16 @@ function LabelFn(
 export const Label: ForwardRefExoticComponent<
   Omit<LabelProps, 'ref'> & RefAttributes<HTMLLabelElement>
 > & {
-  Root: ForwardRefExoticComponent<
-    Omit<LabelProps, 'ref'> & RefAttributes<HTMLLabelElement>
-  >;
+  Root: ForwardRefExoticComponent<Omit<LabelProps, 'ref'> & RefAttributes<HTMLLabelElement>>;
 } = Object.assign(
-  forwardRef<HTMLLabelElement, Omit<LabelProps, 'ref'>>((props: Omit<LabelProps, 'ref'>, ref: ForwardedRef<HTMLLabelElement>) =>
-    LabelFn(props as LabelProps, ref)
+  forwardRef<HTMLLabelElement, Omit<LabelProps, 'ref'>>(
+    (props: Omit<LabelProps, 'ref'>, ref: ForwardedRef<HTMLLabelElement>) =>
+      LabelFn(props as LabelProps, ref)
   ),
   {
     Root: forwardRef<HTMLLabelElement, Omit<LabelProps, 'ref'>>(
-      (props: Omit<LabelProps, 'ref'>, ref: ForwardedRef<HTMLLabelElement>) => LabelFn(props as LabelProps, ref)
+      (props: Omit<LabelProps, 'ref'>, ref: ForwardedRef<HTMLLabelElement>) =>
+        LabelFn(props as LabelProps, ref)
     )
   }
 );

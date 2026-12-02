@@ -15,17 +15,10 @@ export const DEFAULT_INPUT_TAG: keyof HTMLElementTagNameMap = HTMLElements.Input
  * Input-specific props that should forward through to the rendered element.
  * Scoped to input value/identity attributes.
  */
-export const ALLOWED_EXTERNAL_PROPS = [
-  'id',
-  'form',
-  'name',
-  'value',
-  'defaultValue'
-] as const;
+export const ALLOWED_EXTERNAL_PROPS = ['id', 'form', 'name', 'value', 'defaultValue'] as const;
 
 /**
- * Input-specific props that propagate from the input to a surrounding label
- * (e.g., the input's pattern, autoComplete, etc. are relevant to the labeled field).
+ * Input-specific props that propagate from the input to a surrounding label.
  */
 export const ALLOWED_INPUT_LABELABLE_PROPS = [
   'placeholder',

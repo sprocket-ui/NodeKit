@@ -8,7 +8,7 @@
 import '@testing-library/jest-dom';
 import { Tabs } from '@sprocketui-react/tabs';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from 'vite-plus/test';
 import { render, screen, waitFor } from '@testing-library/react';
 
 describe('Sprocket UI - SelectionIndicator', () => {
@@ -79,8 +79,12 @@ describe('Sprocket UI - SelectionIndicator', () => {
     const indicator = screen.getByTestId('indicator') as HTMLElement;
     // Hook measures via useLayoutEffect + ResizeObserver; values land async in browser mode.
     await waitFor(() => {
-      expect(indicator.style.getPropertyValue('--sprocketui-selection-indicator-width')).toBeTruthy();
-      expect(indicator.style.getPropertyValue('--sprocketui-selection-indicator-height')).toBeTruthy();
+      expect(
+        indicator.style.getPropertyValue('--sprocketui-selection-indicator-width')
+      ).toBeTruthy();
+      expect(
+        indicator.style.getPropertyValue('--sprocketui-selection-indicator-height')
+      ).toBeTruthy();
     });
   });
 

@@ -8,7 +8,7 @@
 import '@testing-library/jest-dom';
 import { createRef } from 'react';
 import { Label, LabelContext } from '@sprocketui-react/label';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 
@@ -98,9 +98,7 @@ describe('Sprocket UI - Label', () => {
       </Label>
     );
 
-    await user.pointer([
-      { keys: '[MouseLeft>]', target: screen.getByTestId('nested-input') }
-    ]);
+    await user.pointer([{ keys: '[MouseLeft>]', target: screen.getByTestId('nested-input') }]);
     await user.pointer({ keys: '[/MouseLeft]' });
 
     expect(onMouseDown).not.toHaveBeenCalled();

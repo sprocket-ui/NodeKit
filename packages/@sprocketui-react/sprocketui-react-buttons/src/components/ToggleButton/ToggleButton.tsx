@@ -6,9 +6,8 @@
  *
  */
 
-// biome-ignore-all assist/source/organizeImports: No need to sort imports.
-// biome-ignore-all lint/suspicious/noExplicitAny: Polymorphic component requires any.
-// biome-ignore-all lint/correctness/useHookAtTopLevel: Internal Fn pattern, called via forwardRef.
+// oxlint-disable typescript/no-explicit-any -- Polymorphic component requires any.
+// oxlint-disable react-hooks/rules-of-hooks -- Internal Fn pattern, called via forwardRef.
 
 'use client';
 

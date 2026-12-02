@@ -6,12 +6,12 @@
  *
  */
 
-// biome-ignore-all assist/source/organizeImports: No need to sort imports.
-// biome-ignore-all lint/suspicious/noExplicitAny: Explicit any is okay here.
+// oxlint-disable typescript/no-explicit-any -- Explicit any is okay here.
 
 'use client';
 
 import { defu } from 'defu';
+import { assert } from '@necto/assert';
 import { ANCHOR } from '@necto/constants';
 import { mergeProps } from '@necto/mergers';
 import { HTMLElements, filterDOMProps } from '@necto/dom';
@@ -49,19 +49,29 @@ export function useButton<T extends ElementType = typeof DEFAULT_BUTTON_TAG>(
     // Callbacks
     onClick,
     onPress,
-    onPressStart,
-    onPressEnd,
     onPressUp,
+    onPressEnd,
+    onPressStart,
     onPressChange
   } = defu(props, {
-    isDisabled: false,
+    isDisabled: props.disabled ?? false,
     isPending: false,
     type: 'button' as const,
     as: DEFAULT_BUTTON_TAG,
-    elementType: props.elementType || props.as || DEFAULT_BUTTON_TAG
+    elementType: props.elementType || props.as || (props.href ? HTMLElements.A : DEFAULT_BUTTON_TAG)
   });
 
+  const isLink: boolean = elementType === HTMLElements.A || typeof elementType !== 'string';
+
+  assert(
+    href === undefined || isLink,
+    __DEV__
+      ? `[sprocket-react.button] SPR0301: "href" was passed to a Button rendered as <${String(elementType)}>, which cannot be a link. Remove "as"/"elementType" or set it to "a".`
+      : '[sprocket-react.button] SPR0301: https://sprocketui.com/docs/errors?variant=react#SPR0301'
+  );
+
   let additionalProps: Record<string, unknown>;
+
   if (elementType === HTMLElements.Button) {
     additionalProps = {
       type,
@@ -70,12 +80,12 @@ export function useButton<T extends ElementType = typeof DEFAULT_BUTTON_TAG>(
   } else {
     additionalProps = {
       role: 'button',
-      href: elementType === HTMLElements.A && !isDisabled ? href : undefined,
-      target: elementType === HTMLElements.A ? target : undefined,
+      href: isLink && !isDisabled ? href : undefined,
+      target: isLink ? target : undefined,
       type: elementType === HTMLElements.Input ? type : undefined,
       disabled: elementType === HTMLElements.Input ? isDisabled : undefined,
       'aria-disabled': !isDisabled || elementType === HTMLElements.Input ? undefined : isDisabled,
-      rel: elementType === HTMLElements.A ? rel : undefined
+      rel: isLink ? rel : undefined
     };
   }
 

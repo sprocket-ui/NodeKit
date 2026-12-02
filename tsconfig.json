@@ -10,7 +10,6 @@
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "declaration": true,
-    "lib": ["ESNext", "DOM"],
-    "ignoreDeprecations": "6.0"
+    "lib": ["ESNext", "DOM"]
   }
 }

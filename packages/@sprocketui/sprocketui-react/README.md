@@ -18,3 +18,39 @@
   </a>
   <img alt="React" src="https://img.shields.io/badge/-ReactJs-61DAFB?logo=react&logoColor=white&style=for-the-badge">
 </div>
+
+## Example
+
+```tsx
+import { useState } from 'react';
+import { Button, Input, Label, Tabs, Tooltip } from '@sprocketui/react';
+
+export function Profile() {
+  const [name, setName] = useState('');
+
+  return (
+    <Tabs defaultSelectedValue="profile">
+      <Tabs.List aria-label="Account">
+        <Tabs.Tab value="profile">Profile</Tabs.Tab>
+        <Tabs.Tab value="security">Security</Tabs.Tab>
+      </Tabs.List>
+
+      <Tabs.Panels>
+        <Tabs.Panel value="profile">
+          <Label htmlFor="name">Name</Label>
+          <Input id="name" value={name} onValueChange={setName} />
+
+          <Tooltip>
+            <Tooltip.Trigger>
+              <Button onPress={() => console.log(name)}>Save</Button>
+            </Tooltip.Trigger>
+            <Tooltip.Content>Saves your profile</Tooltip.Content>
+          </Tooltip>
+        </Tabs.Panel>
+
+        <Tabs.Panel value="security">Security settings</Tabs.Panel>
+      </Tabs.Panels>
+    </Tabs>
+  );
+}
+```

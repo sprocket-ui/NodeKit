@@ -1,5 +1,4 @@
-// biome-ignore-all assist/source/organizeImports: No need to sort imports.
-// biome-ignore-all lint/suspicious/noExplicitAny: Explicit any is okay here.
+// oxlint-disable typescript/no-explicit-any -- Explicit any is okay here.
 
 /**
  * Copyright (c) Corinvo, LLC. and affiliates.
@@ -69,7 +68,7 @@ export function useLabel<T extends ElementType = typeof DEFAULT_LABEL_TAG>(
     })
   );
 
-  const fieldProps = htmlFor && { 'aria-labelledby': labelId } || {};
+  const fieldProps = (htmlFor && { 'aria-labelledby': labelId }) || {};
 
   return {
     labelProps,

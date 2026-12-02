@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "description": "Universal type definitions for Sprocket components",
   "scripts": {
-    "build": "tsdown"
+    "build": "vp pack --format cjs --dts --minify"
   },
   "repository": {
     "type": "git",
@@ -13,14 +13,14 @@
     "dist",
     "README.md"
   ],
-  "types": "./dist/index.d.ts",
-  "main": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "main": "./dist/index.cjs",
   "author": "Corinvo OSS Team",
   "license": "MIT",
   "dependencies": {
     "@sprocketui-types/buttons": "workspace:*"
   },
   "devDependencies": {
-    "tsdown": "^0.12.9"
+    "vite-plus": "catalog:"
   }
 }

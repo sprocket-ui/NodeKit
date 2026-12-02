@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { act, renderHook } from '@testing-library/react';
 import { useInput } from '@sprocketui-react/input';
 
@@ -78,9 +78,7 @@ describe('Sprocket UI - useInput', () => {
 
   test('honors explicit elementType="textarea"', () => {
     const ref = { current: null };
-    const { result } = renderHook(() =>
-      useInput({ elementType: 'textarea' as const }, ref)
-    );
+    const { result } = renderHook(() => useInput({ elementType: 'textarea' as const }, ref));
     expect(result.current.elementType).toBe('textarea');
   });
 
@@ -121,9 +119,7 @@ describe('Sprocket UI - useInput', () => {
     const onValueChange = vi.fn();
     const ref = { current: null };
 
-    const { result } = renderHook(() =>
-      useInput({ onChange, onValueChange }, ref)
-    );
+    const { result } = renderHook(() => useInput({ onChange, onValueChange }, ref));
 
     act(() => {
       result.current.inputProps.onChange?.({
@@ -139,9 +135,7 @@ describe('Sprocket UI - useInput', () => {
     const onValueChange = vi.fn();
     const ref = { current: null };
 
-    const { result } = renderHook(() =>
-      useInput({ value: 'fixed', onValueChange }, ref)
-    );
+    const { result } = renderHook(() => useInput({ value: 'fixed', onValueChange }, ref));
 
     act(() => {
       result.current.inputProps.onChange?.({
@@ -177,10 +171,7 @@ describe('Sprocket UI - useInput', () => {
     input.addEventListener('input', listener);
 
     const { result } = renderHook(() =>
-      useInput(
-        { clearable: true, defaultValue: 'something', onClear, onValueChange },
-        ref
-      )
+      useInput({ clearable: true, defaultValue: 'something', onClear, onValueChange }, ref)
     );
 
     act(() => {
@@ -196,9 +187,7 @@ describe('Sprocket UI - useInput', () => {
   test('clearInput is a no-op when ref is null', () => {
     const onClear = vi.fn();
     const ref: { current: HTMLInputElement | null } = { current: null };
-    const { result } = renderHook(() =>
-      useInput({ clearable: true, onClear }, ref)
-    );
+    const { result } = renderHook(() => useInput({ clearable: true, onClear }, ref));
 
     act(() => {
       result.current.clearInput?.();

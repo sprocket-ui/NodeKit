@@ -7,11 +7,11 @@
  */
 
 import { defu } from 'defu';
+import { assert } from '@necto/assert';
 import { useEffect } from 'react';
-import { ANCHOR } from '@necto/constants';
 import { mergeProps } from '@necto/mergers';
-import { clamp, percentage } from '@necto/math';
-import { useLocalState} from '@necto-react/state';
+import { clamp, clampToPercentage } from '@necto/math';
+import { useLocalState } from '@necto-react/state';
 import { useLabel } from '@sprocketui-react/label';
 import { HTMLElements, filterDOMProps } from '@necto/dom';
 
@@ -26,14 +26,7 @@ export function useProgressBar(
   props: UseProgressBarOptions,
   ref: RefObject<any>
 ): UseProgressBarReturn {
-  const {
-    value,
-    minValue,
-    maxValue,
-    formatOptions,
-    isIndeterminate,
-    label: providedLabel
-  } = defu(props, {
+  const { value, minValue, maxValue, formatOptions, isIndeterminate, label } = defu(props, {
     value: 0,
     minValue: 0,
     maxValue: 100,
@@ -42,14 +35,27 @@ export function useProgressBar(
     })
   });
 
-  let { labelProps, fieldProps } = useLabel({
-    elementType: HTMLElements.Span
-  }, ref);
+  assert(
+    maxValue > minValue,
+    __DEV__
+      ? `[sprocket-react.progress] SPR0601: "maxValue" (${maxValue}) must be greater than "minValue" (${minValue}).`
+      : '[sprocket-react.progress] SPR0601: https://sprocketui.com/docs/errors?variant=react#SPR0601'
+  );
 
+  const { labelProps } = useLabel(
+    {
+      elementType: HTMLElements.Span
+    },
+    ref
+  );
+
+  const range: number = maxValue - minValue;
   const clampedValue: number = clamp(value, minValue, maxValue);
   const hungTimeout: number = props.hungTimeout ?? DEFAULT_HUNG_TIMEOUT;
   const hungState: LocalStateResult<boolean> = useLocalState(false);
-  const percent: Percentage = percentage((value - minValue) / (maxValue - minValue));
+
+  // Out-of-range values are clamped, and an empty range reads as 0%.
+  const percent: Percentage = clampToPercentage(range > 0 ? (clampedValue - minValue) / range : 0);
 
   useEffect(() => {
     hungState.set(false);
@@ -58,17 +64,20 @@ export function useProgressBar(
       return;
     }
 
-    return (): void => clearTimeout(setTimeout((): void => hungState.set(true), hungTimeout));
+    // Progress that has not changed for `hungTimeout` ms is reported as hung.
+    const timer: ReturnType<typeof setTimeout> = setTimeout(
+      (): void => hungState.set(true),
+      hungTimeout
+    );
+
+    return (): void => clearTimeout(timer);
   }, [percent, isIndeterminate, hungTimeout]);
 
-  let label: any = providedLabel;
-  if (!isIndeterminate && !label) {
+  let valueText: string | undefined;
+  if (!isIndeterminate) {
     const resolvedOptions: Intl.ResolvedNumberFormatOptions = formatOptions.resolvedOptions();
-    const valueToFormat: number = resolvedOptions.style === 'percent'
-      ? percent
-      : clampedValue;
 
-    label = formatOptions.format(valueToFormat as number);
+    valueText = formatOptions.format(resolvedOptions.style === 'percent' ? percent : clampedValue);
   }
 
   const sprocketState: string[] = [];
@@ -87,25 +96,22 @@ export function useProgressBar(
     'data-hung': hungState.value ? 'true' : undefined,
     'data-indeterminate': isIndeterminate ? 'true' : undefined,
     'aria-valuenow': isIndeterminate ? undefined : clampedValue,
-    'aria-valuetext': isIndeterminate ? undefined : label as string,
+    'aria-valuetext': props['aria-valuetext'] ?? valueText,
+    'aria-label': props['aria-label'] ?? (props['aria-labelledby'] ? undefined : label),
     'data-sprocket-state': sprocketState.length > 0 ? sprocketState.join(' ') : undefined
-  }
+  };
 
-  const progressBarProps: Record<string, any> = mergeProps(
-    fieldProps,
-    filterDOMProps(props, {
-      allowLabelableProps: true,
-      allowedLabelableProps: new Set([]),
-      allowedLinkProps: new Set(ANCHOR.PROPS),
-      additionalAllowedProps: new Set(ALLOWED_EXTERNAL_PROPS)
-    })
-  );
+  const progressBarProps: Record<string, any> = filterDOMProps(props, {
+    allowLabelableProps: true,
+    additionalAllowedProps: new Set(ALLOWED_EXTERNAL_PROPS)
+  });
 
   return {
     labelProps,
     percentage: percent,
+    valueText,
     isHung: hungState.value,
     isIndeterminate: isIndeterminate ?? false,
-    progressBarProps: mergeProps(progressBarProps, additionalProps),
+    progressBarProps: mergeProps(progressBarProps, additionalProps)
   } satisfies UseProgressBarReturn;
 }

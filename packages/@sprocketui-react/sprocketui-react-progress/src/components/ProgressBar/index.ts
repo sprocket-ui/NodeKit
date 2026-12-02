@@ -8,4 +8,9 @@
 
 export { ProgressBar, ProgressBar as SprocketProgressBar } from './ProgressBar';
 
-export type { ProgressBarProps, ProgressBarProps as SprocketProgressBarProps } from './ProgressBar.types';
+export type {
+  ProgressBarProps,
+  ProgressBarProps as SprocketProgressBarProps,
+  ProgressBarRenderProps,
+  ProgressBarRenderProps as SprocketProgressBarRenderProps
+} from './ProgressBar.types';

@@ -1,0 +1,57 @@
+/*
+ * Copyright (c) Corinvo, LLC. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+import { env } from 'node:process';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite-plus';
+import { codecovRollupPlugin } from '@codecov/rollup-plugin';
+import { playwright } from 'vite-plus/test/browser-playwright';
+
+export default defineConfig({
+  plugins: [react()],
+  pack: {
+    entry: ['src/index.ts'],
+    plugins: [
+      codecovRollupPlugin({
+        enableBundleAnalysis: env.CODECOV_TOKEN !== undefined,
+        bundleName: '@sprocketui/react',
+        uploadToken: env.CODECOV_TOKEN,
+        telemetry: false
+      })
+    ]
+  },
+  test: {
+    globals: true,
+    passWithNoTests: true,
+    browser: {
+      enabled: true,
+      headless: true,
+      provider: playwright(),
+      screenshotFailures: false,
+      instances: [
+        {
+          browser: 'chromium'
+        },
+        {
+          browser: 'firefox'
+        },
+        {
+          browser: 'webkit'
+        }
+      ]
+    },
+    coverage: {
+      provider: 'istanbul',
+      reporter: ['lcov', 'text'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/**/*.d.ts']
+    }
+  },
+  optimizeDeps: {
+    include: ['@necto-react/hooks']
+  }
+});

@@ -1,5 +1,4 @@
-// biome-ignore-all assist/source/organizeImports: No need to sort imports.
-// biome-ignore-all lint/suspicious/noExplicitAny: Explicit any is okay here.
+// oxlint-disable typescript/no-explicit-any -- Explicit any is okay here.
 
 /**
  * Copyright (c) Corinvo, LLC. and affiliates.
@@ -12,9 +11,10 @@
 'use client';
 
 import { defu } from 'defu';
+import { assert } from '@necto/assert';
 import { mergeProps } from '@necto/mergers';
 import { useLocalState } from '@necto-react/state';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 
 import { useButton } from '../useButton/useButton';
 import { DEFAULT_BUTTON_TAG } from '../../constants';
@@ -46,6 +46,14 @@ export function useToggleButton<T extends ElementType = typeof DEFAULT_BUTTON_TA
   });
 
   const isControlled: boolean = controlledSelected !== undefined;
+  const [wasControlled] = useState<boolean>(isControlled);
+
+  assert(
+    wasControlled === isControlled,
+    __DEV__
+      ? `[sprocket-react.button] SPR0302: ToggleButton changed from ${wasControlled ? 'controlled' : 'uncontrolled'} to ${isControlled ? 'controlled' : 'uncontrolled'}. Use either "isSelected" or "defaultSelected" for the lifetime of the component.`
+      : '[sprocket-react.button] SPR0302: https://sprocketui.com/docs/errors?variant=react#SPR0302'
+  );
   const selectedState = useLocalState(defaultSelected);
   const isSelected: boolean = (isControlled ? controlledSelected : selectedState.value) as boolean;
 

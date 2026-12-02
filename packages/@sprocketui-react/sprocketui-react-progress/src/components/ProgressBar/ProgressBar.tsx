@@ -45,15 +45,18 @@ function ProgressBarFn(
   const { elementType = props.as ?? DEFAULT_PROGRESS_BAR_TAG, slot } = props;
   const internalRef: RefObject<HTMLElement | null> = useRef<HTMLElement>(null);
 
-  const { progressBarProps, percentage, isIndeterminate, isHung } = useProgressBar(
+  const { progressBarProps, percentage, valueText, isIndeterminate, isHung } = useProgressBar(
     props,
     internalRef
   );
 
   const renderProps: UseRendererReturn = useRenderer({
-    ...props,
+    // The upstream render-props type declares the children values as a union
+    // instead of an intersection, so the stricter local type needs a cast.
+    ...(props as any),
     values: {
       percentage,
+      valueText,
       isIndeterminate,
       isHung
     },

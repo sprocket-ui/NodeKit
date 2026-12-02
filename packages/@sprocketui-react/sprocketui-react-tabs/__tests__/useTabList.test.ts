@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { renderHook, act } from '@testing-library/react';
 import { useRef } from 'react';
 import { useTabList } from '@sprocketui-react/tabs';

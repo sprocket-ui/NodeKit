@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { renderHook, act } from '@testing-library/react';
 import { useRef } from 'react';
 import { useTab } from '@sprocketui-react/tabs';
@@ -98,11 +98,7 @@ describe('Sprocket UI - useTab', () => {
   test('isDisabled true when state.isValueDisabled returns true', () => {
     const { result } = renderHook(() => {
       const ref = useRef(null);
-      return useTab(
-        { value: 'a' },
-        makeState({ isValueDisabled: (v) => v === 'a' }),
-        ref
-      );
+      return useTab({ value: 'a' }, makeState({ isValueDisabled: (v) => v === 'a' }), ref);
     });
     expect(result.current.isDisabled).toBe(true);
   });

@@ -5,7 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { renderHook } from '@testing-library/react';
 import { useRef } from 'react';
 import { useSelectionIndicator } from '@sprocketui-react/tabs';
@@ -81,13 +81,33 @@ describe('Sprocket UI - useSelectionIndicator', () => {
   test('metrics computed from DOM when a tab is selected', () => {
     const container = document.createElement('div');
     Object.defineProperty(container, 'getBoundingClientRect', {
-      value: () => ({ left: 0, top: 0, width: 300, height: 40, right: 300, bottom: 40, x: 0, y: 0, toJSON: () => ({}) })
+      value: () => ({
+        left: 0,
+        top: 0,
+        width: 300,
+        height: 40,
+        right: 300,
+        bottom: 40,
+        x: 0,
+        y: 0,
+        toJSON: () => ({})
+      })
     });
 
     const tab = document.createElement('div');
     tab.setAttribute('data-value', 'a');
     Object.defineProperty(tab, 'getBoundingClientRect', {
-      value: () => ({ left: 10, top: 5, width: 80, height: 32, right: 90, bottom: 37, x: 10, y: 5, toJSON: () => ({}) })
+      value: () => ({
+        left: 10,
+        top: 5,
+        width: 80,
+        height: 32,
+        right: 90,
+        bottom: 37,
+        x: 10,
+        y: 5,
+        toJSON: () => ({})
+      })
     });
     container.appendChild(tab);
 
@@ -110,13 +130,33 @@ describe('Sprocket UI - useSelectionIndicator', () => {
   test('indicatorStyle contains CSS custom properties when metrics exist', () => {
     const container = document.createElement('div');
     Object.defineProperty(container, 'getBoundingClientRect', {
-      value: () => ({ left: 0, top: 0, width: 300, height: 40, right: 300, bottom: 40, x: 0, y: 0, toJSON: () => ({}) })
+      value: () => ({
+        left: 0,
+        top: 0,
+        width: 300,
+        height: 40,
+        right: 300,
+        bottom: 40,
+        x: 0,
+        y: 0,
+        toJSON: () => ({})
+      })
     });
 
     const tab = document.createElement('div');
     tab.setAttribute('data-value', 'b');
     Object.defineProperty(tab, 'getBoundingClientRect', {
-      value: () => ({ left: 100, top: 0, width: 60, height: 40, right: 160, bottom: 40, x: 100, y: 0, toJSON: () => ({}) })
+      value: () => ({
+        left: 100,
+        top: 0,
+        width: 60,
+        height: 40,
+        right: 160,
+        bottom: 40,
+        x: 100,
+        y: 0,
+        toJSON: () => ({})
+      })
     });
     container.appendChild(tab);
 

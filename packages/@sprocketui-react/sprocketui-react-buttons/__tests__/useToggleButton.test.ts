@@ -1,5 +1,5 @@
-import { describe, expect, test } from 'vitest';
 import { renderHook } from '@testing-library/react';
+import { describe, expect, test } from 'vite-plus/test';
 import { useToggleButton } from '@sprocketui-react/button';
 
 describe('Sprocket UI - useToggleButton', () => {

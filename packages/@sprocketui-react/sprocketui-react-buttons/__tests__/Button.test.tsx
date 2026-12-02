@@ -1,8 +1,9 @@
 import '@testing-library/jest-dom';
+
 import { Button } from '@sprocketui-react/button';
-import { describe, expect, test, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 describe('Sprocket UI - Button', () => {
   test('render button with default states', () => {
