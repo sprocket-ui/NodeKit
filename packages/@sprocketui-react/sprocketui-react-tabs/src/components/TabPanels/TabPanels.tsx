@@ -9,6 +9,7 @@
 'use client';
 
 import { assert } from '@necto/assert';
+import { kebabCase } from '@necto/strings';
 import { useContext, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer } from '@necto-react/hooks';
@@ -59,7 +60,7 @@ function TabPanelsFn(props: TabPanelsProps, ref: ForwardedRef<HTMLElement>): Rea
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
     values: {},
-    defaultClassName: `__sprocket:=[${TAB_PANELS_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(TAB_PANELS_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })

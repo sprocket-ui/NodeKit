@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vite-plus/test';
-import { renderHook } from '@testing-library/react';
 import { useLabel } from '@sprocketui-react/label';
+import { renderHook } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 describe('Sprocket UI - useLabel', () => {
   test('returns correct default props and elementType', () => {

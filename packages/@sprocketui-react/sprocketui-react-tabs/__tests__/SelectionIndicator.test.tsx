@@ -6,10 +6,11 @@
  */
 
 import '@testing-library/jest-dom';
-import { Tabs } from '@sprocketui-react/tabs';
+
 import userEvent from '@testing-library/user-event';
-import { describe, expect, test } from 'vite-plus/test';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { render, screen, waitFor } from '@testing-library/react';
+import { Tabs, TabListStateContext } from '@sprocketui-react/tabs';
 
 describe('Sprocket UI - SelectionIndicator', () => {
   test('renders inside TabList', () => {
@@ -132,13 +133,42 @@ describe('Sprocket UI - SelectionIndicator', () => {
     expect(screen.getByTestId('indicator').className).toContain('my-indicator');
   });
 
-  test('throws when rendered outside TabList', () => {
+  test('SPR0104: throws when rendered outside TabList', () => {
     const originalError = console.error;
     console.error = () => {};
     try {
-      expect(() => render(<Tabs.Indicator />)).toThrow();
+      expect(() => render(<Tabs.Indicator />)).toThrow(
+        '[sprocket-react.tabs] SPR0104: SelectionIndicator must be used within a TabList'
+      );
     } finally {
       console.error = originalError;
     }
+  });
+
+  test('SPR0105: throws when the tab list state exists but the list ref does not', () => {
+    // Only reachable by providing the state context by hand, without a TabList.
+    const state: any = {
+      id: 'tabs',
+      selectedValue: null,
+      setSelectedValue: () => {},
+      focusedKey: null,
+      setFocusedKey: () => {},
+      orientation: 'horizontal',
+      activationMode: 'automatic',
+      isDisabled: false,
+      isValueDisabled: () => false
+    };
+
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() =>
+      render(
+        <TabListStateContext.Provider value={state}>
+          <Tabs.Indicator />
+        </TabListStateContext.Provider>
+      )
+    ).toThrow('[sprocket-react.tabs] SPR0105: SelectionIndicator must be used within a TabList');
+
+    vi.restoreAllMocks();
   });
 });

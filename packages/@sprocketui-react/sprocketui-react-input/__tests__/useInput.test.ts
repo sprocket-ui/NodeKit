@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vite-plus/test';
-import { act, renderHook } from '@testing-library/react';
 import { useInput } from '@sprocketui-react/input';
+import { act, renderHook } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 describe('Sprocket UI - useInput', () => {
   test('returns correct default props and state', () => {

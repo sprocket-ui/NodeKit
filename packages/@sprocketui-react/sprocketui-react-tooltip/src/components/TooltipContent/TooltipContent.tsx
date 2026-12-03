@@ -19,10 +19,11 @@
 'use client';
 
 import { assert } from '@necto/assert';
+import { kebabCase } from '@necto/strings';
 import { mergeProps } from '@necto/mergers';
-import { Primitive } from '@necto-react/components';
 import { useRenderer } from '@necto-react/hooks';
 import { PopperPortal } from '@necto-react/popper';
+import { Primitive } from '@necto-react/components';
 import { useContext, useMemo, forwardRef } from 'react';
 
 import { TOOLTIP_CONTENT_NAME } from '../../constants';
@@ -64,6 +65,7 @@ function TooltipContentFn(
     isHovered,
     isMounted,
     isPositioned,
+    isReferenceHidden,
     refs,
     arrowRef,
     arrowX,
@@ -101,16 +103,23 @@ function TooltipContentFn(
       isOpen: context.isOpen,
       isHovered
     },
-    defaultClassName: `__sprocket:=[${TOOLTIP_CONTENT_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(TOOLTIP_CONTENT_NAME)}]`,
     style: (values) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
   });
 
-  // Use isMounted for transition support, fall back to isOpen for immediate show.
-  const shouldRender = isMounted || context.isOpen;
+  // Pass plain DOM attributes (data-*, aria-*, title) through to the element.
+  const domProps: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(restProps)) {
+    if (key.startsWith('data-') || key.startsWith('aria-') || key === 'title') {
+      domProps[key] = value;
+    }
+  }
 
-  if (!shouldRender) return null;
+  if (!(isMounted || context.isOpen)) {
+    return null;
+  }
 
   const floatingProps = getFloatingProps({
     ref: (node: HTMLElement | null): void => {
@@ -124,6 +133,7 @@ function TooltipContentFn(
     <PopperPortal>
       <Primitive
         as={elementType}
+        {...domProps}
         {...renderProps}
         {...floatingProps}
         {...mergeProps(contentProps)}
@@ -132,9 +142,11 @@ function TooltipContentFn(
           ...floatingStyles,
           ...transitionStyles,
           ...(renderProps.style as Record<string, unknown>),
-          ...(!isPositioned && { visibility: 'hidden' })
+          // Hidden until positioned, and while its trigger is out of view.
+          ...((!isPositioned || isReferenceHidden) && { visibility: 'hidden' })
         }}
         data-placement={finalPlacement ?? undefined}
+        data-reference-hidden={isReferenceHidden ? 'true' : undefined}
         slot={slot || undefined}
       >
         <TooltipArrowContext.Provider value={arrowContextValue}>

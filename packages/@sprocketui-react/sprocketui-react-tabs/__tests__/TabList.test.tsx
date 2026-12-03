@@ -6,6 +6,7 @@
  */
 
 import '@testing-library/jest-dom';
+
 import { Tabs } from '@sprocketui-react/tabs';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test } from 'vite-plus/test';

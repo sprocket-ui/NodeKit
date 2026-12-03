@@ -155,3 +155,6 @@ blob-report/
 .vitest/
 .vite-hooks
 test-report.junit.xml
+
+# Local playground app
+example

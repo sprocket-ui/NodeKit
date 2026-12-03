@@ -9,8 +9,9 @@
 export const DEFAULT_TOOLTIP_TAG = 'div' as const;
 
 export const TOOLTIP_NAME = 'Tooltip' as const;
+export const TOOLTIP_ARROW_NAME = 'TooltipArrow' as const;
 export const TOOLTIP_TRIGGER_NAME = 'TooltipTrigger' as const;
 export const TOOLTIP_CONTENT_NAME = 'TooltipContent' as const;
-export const TOOLTIP_ARROW_NAME = 'TooltipArrow' as const;
+
 export const TOOLTIP_TRIGGER_DELAY: number = 1500 as const;
 export const TOOLTIP_TRIGGER_COOLDOWN: number = 150 as const;

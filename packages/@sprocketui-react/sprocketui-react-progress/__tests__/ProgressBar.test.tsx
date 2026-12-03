@@ -6,9 +6,10 @@
  */
 
 import '@testing-library/jest-dom';
+
+import { ProgressBar } from '@sprocketui-react/progress';
 import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, test, vi } from 'vite-plus/test';
-import { ProgressBar } from '@sprocketui-react/progress';
 
 describe('Sprocket UI - ProgressBar', () => {
   afterEach(() => {
@@ -25,7 +26,7 @@ describe('Sprocket UI - ProgressBar', () => {
     expect(bar).toHaveAttribute('aria-valuemax', '100');
     expect(bar).toHaveAttribute('aria-valuenow', '0');
     expect(bar).toHaveAttribute('aria-valuetext', '0%');
-    expect(bar.className).toContain('progressbar');
+    expect(bar).toHaveClass('__sprocket:=[progress-bar]');
   });
 
   test('reflects value as a percentage of a custom range', () => {

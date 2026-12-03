@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test } from 'vite-plus/test';
-import { renderHook } from '@testing-library/react';
 import { useTabs } from '@sprocketui-react/tabs';
+import { renderHook } from '@testing-library/react';
+import { describe, expect, test } from 'vite-plus/test';
 
 describe('Sprocket UI - useTabs', () => {
   test('returns tabsProps with a generated id and default orientation data attribute', () => {

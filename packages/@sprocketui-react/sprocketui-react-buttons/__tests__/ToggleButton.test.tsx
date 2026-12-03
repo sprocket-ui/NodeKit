@@ -122,4 +122,34 @@ describe('Sprocket UI - ToggleButton', () => {
     await user.click(screen.getByRole('button', { name: 'Clicker' }));
     expect(onClick).toHaveBeenCalledTimes(1);
   });
+
+  test('SPR0302: throws when a ToggleButton switches from controlled to uncontrolled', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { rerender } = render(<ToggleButton isSelected>Bold</ToggleButton>);
+
+    expect(() => rerender(<ToggleButton>Bold</ToggleButton>)).toThrow(
+      '[sprocket-react.button] SPR0302: ToggleButton changed from controlled to uncontrolled.'
+    );
+
+    vi.restoreAllMocks();
+  });
+
+  test('SPR0302: throws when a ToggleButton switches from uncontrolled to controlled', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const { rerender } = render(<ToggleButton>Bold</ToggleButton>);
+
+    expect(() => rerender(<ToggleButton isSelected={false}>Bold</ToggleButton>)).toThrow(
+      '[sprocket-react.button] SPR0302: ToggleButton changed from uncontrolled to controlled.'
+    );
+
+    vi.restoreAllMocks();
+  });
+
+  test('has a kebab-case default class name', () => {
+    render(<ToggleButton>Bold</ToggleButton>);
+
+    expect(screen.getByRole('button', { name: 'Bold' })).toHaveClass('__sprocket:=[toggle-button]');
+  });
 });

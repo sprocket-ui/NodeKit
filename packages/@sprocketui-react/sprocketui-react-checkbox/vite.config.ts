@@ -5,6 +5,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+import { env } from 'node:process';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
@@ -20,7 +21,7 @@ export default defineConfig({
     passWithNoTests: true,
     browser: {
       enabled: true,
-      headless: true,
+      headless: !env.HEADED,
       provider: playwright(),
       screenshotFailures: false,
       instances: [

@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vite-plus/test';
-import { renderHook, act } from '@testing-library/react';
 import { useRef } from 'react';
 import { useTab } from '@sprocketui-react/tabs';
+import { renderHook, act } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 import type { Key } from 'react';
 import type { TabsState } from '@sprocketui-react/tabs';

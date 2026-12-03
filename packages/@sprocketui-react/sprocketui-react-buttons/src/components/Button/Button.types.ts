@@ -7,17 +7,15 @@
  */
 
 import type { ElementType } from 'react';
+import type { UseButtonOptions } from '../../hooks';
 import type { RenderProps } from '@necto-react/types';
-import type { UseButtonOptions } from '../../hooks/useButton';
 import type { ButtonOptions } from '@sprocketui-types/buttons';
 
 /**
  * Props for the Button component.
  */
 export interface ButtonProps
-  extends ButtonOptions<ElementType>,
-    RenderProps<any>,
-    UseButtonOptions<ElementType> {
+  extends ButtonOptions<ElementType>, RenderProps<any>, UseButtonOptions<ElementType> {
   // Slot values for React rendering.
   slot?: string | null;
 }

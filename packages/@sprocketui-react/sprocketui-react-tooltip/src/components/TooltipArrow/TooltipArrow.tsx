@@ -8,7 +8,7 @@
 
 'use client';
 
-import { PopperArrow } from '@necto-react/popper';
+import { NectoArrow } from '@necto-react/popper';
 import { useContext } from 'react';
 
 import { TOOLTIP_ARROW_NAME } from '../../constants';
@@ -22,21 +22,21 @@ import type { TooltipArrowProps } from './TooltipArrow.types';
  * Internal render function for the TooltipArrow component.
  */
 function TooltipArrowFn(props: TooltipArrowProps): ReactElement {
-	const { placement, arrowX, arrowY, arrowRef } = useContext(TooltipArrowContext);
+  const { placement, arrowX, arrowY, arrowRef } = useContext(TooltipArrowContext);
 
-	return (
-		<PopperArrow ref={arrowRef} arrowX={arrowX} arrowY={arrowY} placement={placement} {...props} />
-	);
+  return (
+    <NectoArrow ref={arrowRef} arrowX={arrowX} arrowY={arrowY} placement={placement} {...props} />
+  );
 }
 
 /**
  * A TooltipArrow component for Sprocket UI.
  */
 export const TooltipArrow: typeof TooltipArrowFn & {
-	displayName?: string;
-	Root: typeof TooltipArrowFn;
+  displayName?: string;
+  Root: typeof TooltipArrowFn;
 } = Object.assign(TooltipArrowFn, {
-	Root: TooltipArrowFn
+  Root: TooltipArrowFn
 });
 
 TooltipArrow.displayName = TOOLTIP_ARROW_NAME;

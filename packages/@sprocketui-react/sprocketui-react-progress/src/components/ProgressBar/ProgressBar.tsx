@@ -8,6 +8,7 @@
 
 'use client';
 
+import { kebabCase } from '@necto/strings';
 import { useRef, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
 import { mergeProps, mergeRefs } from '@necto/mergers';
@@ -60,7 +61,7 @@ function ProgressBarFn(
       isIndeterminate,
       isHung
     },
-    defaultClassName: `__sprocket:=[${PROGRESS_BAR_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(PROGRESS_BAR_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })

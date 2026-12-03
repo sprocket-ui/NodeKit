@@ -9,6 +9,7 @@
 'use client';
 
 import { assert } from '@necto/assert';
+import { kebabCase } from '@necto/strings';
 import { mergeProps } from '@necto/mergers';
 import { useContext, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
@@ -58,7 +59,7 @@ function TabPanelFn(props: TabPanelProps, ref: ForwardedRef<HTMLElement>): React
     values: {
       isSelected
     },
-    defaultClassName: `__sprocket:=[${TAB_PANEL_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(TAB_PANEL_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
