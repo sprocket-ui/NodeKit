@@ -9,6 +9,7 @@
 'use client';
 
 import { assert } from '@necto/assert';
+import { kebabCase } from '@necto/strings';
 import { useContext, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer } from '@necto-react/hooks';
@@ -82,7 +83,7 @@ function SelectionIndicatorFn(
       isSelected,
       selectedRect: metrics
     },
-    defaultClassName: `__sprocket:=[${SELECTION_INDICATOR_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(SELECTION_INDICATOR_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style),
       ...indicatorStyle

@@ -2,18 +2,39 @@
   "name": "@sprocketui-types/progress",
   "version": "1.1.0",
   "description": "",
-  "types": "./dist/index.d.ts",
-  "main": "./dist/index.d.ts",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch"
+    "build": "vp pack --format esm,cjs --dts --minify",
+    "dev": "vp pack --format esm,cjs --dts --watch"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/sprocket-ui/NodeKit.git"
   },
+  "dependencies": {
+    "@necto/constants": "catalog:"
+  },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:"
   },
   "peerDependencies": {
     "@types/react": "*"

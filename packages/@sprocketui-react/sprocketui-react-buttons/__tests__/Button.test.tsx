@@ -12,6 +12,8 @@ import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, test, vi } from 'vite-plus/test';
 
+import type { AnchorHTMLAttributes } from 'react';
+
 describe('Sprocket UI - Button', () => {
   test('render button with default states', () => {
     render(<Button>Default Button</Button>);
@@ -19,8 +21,7 @@ describe('Sprocket UI - Button', () => {
     const button = screen.getByRole('button', { name: 'Default Button' });
     expect(button).toBeInstanceOf(HTMLButtonElement);
     expect(button).not.toHaveAttribute('data-sprocket-state');
-    expect(button.className).toContain('sprocket');
-    expect(button.className).toContain('button');
+    expect(button).toHaveClass('__sprocket:=[button]');
     expect(button.getAttribute('id')).toMatch(/^necto-/);
   });
 
@@ -124,5 +125,78 @@ describe('Sprocket UI - Button', () => {
     const button = screen.getByRole('button', { name: 'Focus Visible' });
     expect(button).toHaveFocus();
     expect(button.getAttribute('data-sprocket-state') ?? '').toMatch(/focus-visible/);
+  });
+
+  test('SPR0301: throws when href is passed to a non-link element', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() =>
+      render(
+        <Button as="div" href="/docs">
+          Docs
+        </Button>
+      )
+    ).toThrow('[sprocket-react.button] SPR0301: "href" was passed to a Button rendered as <div>');
+
+    vi.restoreAllMocks();
+  });
+
+  test('SPR0301: does not throw for an explicit anchor', () => {
+    render(
+      <Button as="a" href="/docs">
+        Docs
+      </Button>
+    );
+
+    expect(screen.getByText('Docs')).toHaveAttribute('href', '/docs');
+  });
+
+  test('renders as a link when href is given without an explicit element', () => {
+    render(
+      <Button href="/docs" target="_blank" rel="noopener">
+        Docs
+      </Button>
+    );
+
+    const link = screen.getByText('Docs');
+
+    expect(link).toBeInstanceOf(HTMLAnchorElement);
+    expect(link).toHaveAttribute('href', '/docs');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener');
+  });
+
+  test('forwards link props to a custom component', () => {
+    const RouterLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) => (
+      <a data-router="true" {...props} />
+    );
+
+    render(
+      <Button as={RouterLink} href="/docs">
+        Docs
+      </Button>
+    );
+
+    expect(screen.getByText('Docs')).toHaveAttribute('href', '/docs');
+    expect(screen.getByText('Docs')).toHaveAttribute('data-router', 'true');
+  });
+
+  test('honors the HTML-style disabled prop', () => {
+    render(<Button disabled>Save</Button>);
+
+    const button = screen.getByRole('button', { name: 'Save' });
+
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute('data-disabled', 'true');
+  });
+
+  test('isDisabled takes precedence over disabled', () => {
+    render(
+      <Button disabled isDisabled={false}>
+        Save
+      </Button>
+    );
+
+    expect(screen.getByRole('button', { name: 'Save' })).not.toBeDisabled();
   });
 });

@@ -8,6 +8,7 @@
 
 'use client';
 
+import { kebabCase } from '@necto/strings';
 import { Primitive } from '@necto-react/components';
 import { useContext, forwardRef, useRef } from 'react';
 import { mergeProps, mergeRefs } from '@necto/mergers';
@@ -15,7 +16,12 @@ import { useContextProps, useRenderer } from '@necto-react/hooks';
 
 import { TAB_LIST_NAME } from '../../constants';
 import { useTabList } from '../../hooks/useTabList';
-import { TabListStateContext, TabListContext, TabListRefContext, TabsContext } from '../../contexts';
+import {
+  TabListStateContext,
+  TabListContext,
+  TabListRefContext,
+  TabsContext
+} from '../../contexts';
 
 import type {
   RefObject,
@@ -45,14 +51,11 @@ function TabListFn(
   });
 
   const parentState: TabsState | null = useContext(TabListStateContext);
-  const tabsContext: Partial<UseTabsOptions<"div">> | null = useContext(TabsContext);
+  const tabsContext: Partial<UseTabsOptions<'div'>> | null = useContext(TabsContext);
   const internalRef: RefObject<HTMLElement | null> = useRef<HTMLElement>(null);
 
   const mergedProps: TabListProps<'div'> = tabsContext ? { ...tabsContext, ...props } : props;
-  const { tabListProps, elementType, state: localState } = useTabList(
-    mergedProps,
-    internalRef
-  );
+  const { tabListProps, elementType, state: localState } = useTabList(mergedProps, internalRef);
 
   const state: TabsState = parentState ?? localState;
   const renderProps: UseRendererReturn = useRenderer({
@@ -60,7 +63,7 @@ function TabListFn(
     values: {
       orientation: state.orientation
     },
-    defaultClassName: `__sprocket:=[${TAB_LIST_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(TAB_LIST_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })

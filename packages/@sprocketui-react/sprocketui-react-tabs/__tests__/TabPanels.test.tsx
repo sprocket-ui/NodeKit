@@ -6,6 +6,7 @@
  */
 
 import '@testing-library/jest-dom';
+
 import { Tabs } from '@sprocketui-react/tabs';
 import { describe, expect, test } from 'vite-plus/test';
 import { render, screen } from '@testing-library/react';
@@ -55,7 +56,7 @@ describe('Sprocket UI - TabPanels', () => {
     expect(screen.getByTestId('panels').tagName).toBe('SECTION');
   });
 
-  test('throws when rendered outside a Tabs component', () => {
+  test('SPR0103: throws when rendered outside a Tabs component', () => {
     const originalError = console.error;
     console.error = () => {};
     try {
@@ -65,7 +66,7 @@ describe('Sprocket UI - TabPanels', () => {
             <Tabs.Panel value="a">C</Tabs.Panel>
           </Tabs.Panels>
         )
-      ).toThrow();
+      ).toThrow('[sprocket-react.tabs] SPR0103: TabPanels must be used within a Tabs component');
     } finally {
       console.error = originalError;
     }

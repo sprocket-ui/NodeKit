@@ -56,6 +56,15 @@
       "description": "Pin node.js major version to 20.x",
       "matchPackageNames": ["node"],
       "allowedVersions": "^20.0.0"
+    },
+    {
+      "description": "Update Playwright and its Docker image together; the image only has the browsers for its own version",
+      "groupName": "playwright",
+      "matchPackageNames": [
+        "playwright",
+        "@playwright/test",
+        "mcr.microsoft.com/playwright"
+      ]
     }
   ]
 }

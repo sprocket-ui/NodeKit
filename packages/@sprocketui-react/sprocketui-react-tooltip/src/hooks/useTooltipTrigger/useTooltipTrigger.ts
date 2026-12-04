@@ -62,8 +62,17 @@ export function useTooltipTrigger(
   const { focusableProps } = useFocusable(
     {
       isDisabled,
-      onFocus() {
-        if (getInteractionModality() !== 'pointer') {
+      onFocus(event?: { target?: EventTarget | null }) {
+        // Only keyboard-style focus opens the tooltip. The browser's own
+        // :focus-visible state is used so this does not depend on global
+        // modality listeners having been installed by another component.
+        const target = event?.target as Element | null | undefined;
+        const isFocusVisible: boolean =
+          typeof target?.matches === 'function'
+            ? target.matches(':focus-visible')
+            : getInteractionModality() !== 'pointer';
+
+        if (isFocusVisible) {
           state.open(true);
         }
       },

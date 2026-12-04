@@ -6,4 +6,5 @@
  *
  */
 
-export type * from './progress-bar';
+export * from './steps';
+export * from './progress';

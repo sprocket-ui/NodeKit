@@ -12,13 +12,14 @@
 'use client';
 
 import { forwardRef } from 'react';
+import { kebabCase } from '@necto/strings';
 import { mergeProps } from '@necto/mergers';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
+import { useButton } from '../../hooks';
 import { BUTTON_NAME } from '../../constants';
 import { ButtonContext } from '../../contexts';
-import { useButton } from '../../hooks/useButton';
 
 import type { ButtonProps } from './Button.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
@@ -57,7 +58,7 @@ function ButtonFn(props: ButtonProps, ref: ForwardedRef<HTMLButtonElement>): Rea
       isDisabled,
       isPending
     },
-    defaultClassName: `__sprocket:=[${BUTTON_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(BUTTON_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })

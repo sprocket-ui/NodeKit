@@ -28,6 +28,13 @@ jobs:
     name: Run tests
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Playwright's image already holds the browsers and the system libraries
+    # they need, so nothing is downloaded from the Ubuntu mirrors. The tag must
+    # match the installed Playwright version; Renovate updates the two together.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 1001 --ipc=host
 
     steps:
       - name: Checkout
@@ -52,21 +59,29 @@ jobs:
           name: ${{ needs.build.outputs.artifact-name }}
           path: packages
 
-      - name: Cache Playwright browsers
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps
+      - name: Check the image has the browsers for the installed Playwright
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const { chromium, firefox, webkit } = require('playwright');
+            const missing = [chromium, firefox, webkit].filter((browser) => !fs.existsSync(browser.executablePath()));
+            if (missing.length > 0) {
+              console.error('::error::The container image does not match the installed Playwright version. Update the image tag in .github/workflows/test.yml.');
+              process.exit(1);
+            }
+          "
 
       - name: Run tests
-        run: pnpm exec vp test run --reporter=default --reporter=junit --outputFile=test-report.junit.xml
+        if: github.event_name == 'merge_group'
+        run: pnpm exec vp test run
 
       - name: Run tests with coverage
         if: github.event_name != 'merge_group'
-        run: pnpm test:coverage
+        run: >-
+          pnpm test:coverage
+          --reporter=default
+          --reporter=junit
+          --outputFile.junit=test-report.junit.xml
 
       - name: Fix lcov paths
         if: github.event_name != 'merge_group'
@@ -81,7 +96,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: test-results
-          path: test-report.junit.xml
+          path: packages/*/*/test-report.junit.xml
           if-no-files-found: error
           retention-days: 1
 
@@ -90,6 +105,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: coverage-lcov
-          path: packages/**/coverage/lcov.info
+          path: packages/*/*/coverage/lcov.info
           if-no-files-found: error
           retention-days: 1

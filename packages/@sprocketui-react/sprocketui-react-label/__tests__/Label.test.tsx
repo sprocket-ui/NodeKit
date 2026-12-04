@@ -6,11 +6,12 @@
  */
 
 import '@testing-library/jest-dom';
+
 import { createRef } from 'react';
-import { Label, LabelContext } from '@sprocketui-react/label';
-import { describe, expect, test, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
+import { Label, LabelContext } from '@sprocketui-react/label';
 
 describe('Sprocket UI - Label', () => {
   test('renders a <label> by default', () => {
@@ -18,8 +19,7 @@ describe('Sprocket UI - Label', () => {
 
     const label = screen.getByText('Email');
     expect(label).toBeInstanceOf(HTMLLabelElement);
-    expect(label.className).toContain('sprocket');
-    expect(label.className).toContain('label');
+    expect(label).toHaveClass('__sprocket:=[label]');
   });
 
   test('auto-generates an id when none is supplied', () => {

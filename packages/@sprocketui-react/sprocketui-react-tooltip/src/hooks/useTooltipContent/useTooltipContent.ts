@@ -19,9 +19,10 @@ import {
 } from '@necto-react/popper';
 import { defu } from 'defu';
 import { mergeProps } from '@necto/mergers';
+import { getScrollAncestors } from '@necto/dom';
 import { useHover } from '@necto-react/hooks';
-import { useMemo, useRef, useCallback, useState } from 'react';
-import { flip, shift, arrow, autoUpdate, offset } from '@necto/popper';
+import { useMemo, useRef, useEffect, useCallback, useState } from 'react';
+import { flip, hide, shift, arrow, offset, autoUpdate, createMiddleware } from '@necto/popper';
 
 import { DEFAULT_TOOLTIP_TAG } from '../../constants';
 
@@ -91,17 +92,55 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
 
       contentCloseTimeoutRef.current = setTimeout(() => {
         contentCloseTimeoutRef.current = null;
-        if (!isContentHoveredRef?.current) {
+
+        // The pointer may have moved back onto the trigger, which keeps the tooltip open.
+        if (!isContentHoveredRef?.current && !triggerRef?.current?.matches(':hover')) {
           state.close();
         }
       }, 150);
     }
   });
 
-  const middleware = useMemo(
-    () => [offset(offsetValue), flip(), shift(), arrow({ element: arrowElement })],
-    [offsetValue, arrowElement]
-  );
+  // The content can unmount while hovered (Escape, press, controlled close), in
+  // which case no hover-end event fires. Reset so the trigger can close it again.
+  useEffect(() => {
+    return (): void => {
+      if (contentCloseTimeoutRef.current) {
+        clearTimeout(contentCloseTimeoutRef.current);
+        contentCloseTimeoutRef.current = null;
+      }
+
+      if (isContentHoveredRef) {
+        (isContentHoveredRef as { current: boolean }).current = false;
+      }
+    };
+  }, [isContentHoveredRef]);
+
+  const middleware = useMemo(() => {
+    // The nearest ancestor that scrolls or clips the trigger, if there is one.
+    const trigger: Element | null | undefined = triggerRef?.current;
+    const clippingAncestor = trigger
+      ? getScrollAncestors(trigger).find((ancestor): ancestor is Element => 'nodeType' in ancestor)
+      : undefined;
+
+    return [
+      offset(offsetValue),
+      flip(),
+      shift(),
+      arrow({ element: arrowElement }),
+
+      // Reports when the trigger has left the viewport.
+      hide(),
+
+      // The content is portalled out of any scrolling box, so it would stay on
+      // screen after its trigger has scrolled out of view inside one. This
+      // reports the trigger being clipped by that box.
+      createMiddleware('hideClipped', (state) =>
+        clippingAncestor ? hide({ boundary: clippingAncestor }).fn(state) : {}
+      )
+    ];
+    // `isOpen` is a dependency so the ancestor is looked up once the trigger is mounted.
+  }, [offsetValue, arrowElement, triggerRef, isOpen]);
 
   const {
     refs,
@@ -120,6 +159,10 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
 
   const dismiss = useDismiss({
     open: isOpen,
+    // A press on the trigger is not an outside press: whether it closes the
+    // tooltip is decided by the trigger's own shouldCloseOnPress option.
+    outsidePress: (event: MouseEvent): boolean =>
+      !triggerRef?.current?.contains(event.target as Node | null),
     onOpenChange: (open) => {
       if (!open) state.close();
     }
@@ -161,12 +204,19 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
 
   const arrowData = middlewareData?.arrow as { x?: number; y?: number } | undefined;
 
+  const isReferenceHidden: boolean =
+    Boolean((middlewareData?.hide as { referenceHidden?: boolean } | undefined)?.referenceHidden) ||
+    Boolean(
+      (middlewareData?.hideClipped as { referenceHidden?: boolean } | undefined)?.referenceHidden
+    );
+
   return {
     refs,
     arrowRef,
     isHovered,
     isMounted,
     isPositioned,
+    isReferenceHidden,
     contentProps,
     floatingStyles,
     finalPlacement,

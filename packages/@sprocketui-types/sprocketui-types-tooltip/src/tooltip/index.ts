@@ -6,22 +6,5 @@
  *
  */
 
-import type { Placement } from '@necto/popper';
-
-export interface TooltipOptions {
-  entering?: boolean;
-
-  offset?: number;
-
-  exiting?: boolean;
-
-  defaultOpen?: boolean;
-
-  shouldFlip?: boolean;
-
-  containerPadding?: number;
-
-  arrowOffset?: number;
-
-  placement?: Placement;
-}
+export type { TooltipOptions } from './tooltip';
+export type { TooltipPlacement } from './placement';

@@ -35,7 +35,7 @@ export default defineConfig({
     globals: true,
     browser: {
       enabled: true,
-      headless: true,
+      headless: !env.HEADED,
       provider: playwright(),
       screenshotFailures: false,
       instances: [
