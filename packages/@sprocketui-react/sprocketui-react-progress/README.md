@@ -24,18 +24,18 @@
 ### Component
 
 ```tsx
-import { ProgressBar } from '@sprocketui-react/progress';
+import { Progress } from '@sprocketui-react/progress';
 
 export function UploadProgress({ value }: { value: number }) {
   return (
-    <ProgressBar value={value} label="Uploading" className="progress">
+    <Progress value={value} label="Uploading" className="progress">
       {({ percentage, valueText, isHung }) => (
         <>
           <div className="fill" style={{ width: `${percentage * 100}%` }} />
           <span>{isHung ? 'Still working...' : valueText}</span>
         </>
       )}
-    </ProgressBar>
+    </Progress>
   );
 }
 ```
@@ -43,32 +43,40 @@ export function UploadProgress({ value }: { value: number }) {
 ### Custom range and formatting
 
 ```tsx
-import { ProgressBar } from '@sprocketui-react/progress';
-
-const files = new Intl.NumberFormat('en-US', { style: 'unit', unit: 'megabyte' });
+import { Progress } from '@sprocketui-react/progress';
 
 export function DownloadProgress({ downloaded }: { downloaded: number }) {
   return (
-    <ProgressBar
+    <Progress
       value={downloaded}
       minValue={0}
       maxValue={250}
-      formatOptions={files}
+      formatOptions={{ style: 'unit', unit: 'megabyte' }}
       aria-label="Download"
     >
       {({ valueText }) => <span>{valueText} of 250 MB</span>}
-    </ProgressBar>
+    </Progress>
   );
 }
+```
+
+`formatOptions` controls how the value is described. It accepts:
+
+- a built-in format: `"percent"` (the default, "50%"), `"decimal"` ("50") or `"fraction"` ("5 of 10")
+- `Intl.NumberFormat` options, formatted for the `locale` prop (default `"en-US"`)
+- a ready-made `Intl.NumberFormat`
+
+```tsx
+<Progress value={3} maxValue={10} formatOptions="fraction" aria-label="Steps" />
 ```
 
 ### Indeterminate
 
 ```tsx
-import { ProgressBar } from '@sprocketui-react/progress';
+import { Progress } from '@sprocketui-react/progress';
 
 export function Loading() {
-  return <ProgressBar isIndeterminate label="Loading" className="progress spinning" />;
+  return <Progress isIndeterminate label="Loading" className="progress spinning" />;
 }
 ```
 
@@ -76,17 +84,17 @@ export function Loading() {
 
 ```tsx
 import { useRef } from 'react';
-import { useProgressBar } from '@sprocketui-react/progress';
+import { useProgress } from '@sprocketui-react/progress';
 
 export function CustomProgress({ value }: { value: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { progressBarProps, labelProps, percentage, valueText } = useProgressBar(
+  const { progressProps, labelProps, percentage, valueText } = useProgress(
     { value, label: 'Uploading' },
     ref
   );
 
   return (
-    <div {...progressBarProps} ref={ref}>
+    <div {...progressProps} ref={ref}>
       <span {...labelProps}>Uploading</span>
       <span>{valueText}</span>
       <div className="fill" style={{ width: `${percentage * 100}%` }} />
@@ -94,6 +102,51 @@ export function CustomProgress({ value }: { value: number }) {
   );
 }
 ```
+
+### Steps
+
+`Steps` shows how far along a sequence of stages someone is. `value` is the
+index of the current step, counted from 0; steps before it are complete.
+
+```tsx
+import { Steps } from '@sprocketui-react/progress';
+
+const STEPS = ['Cart', 'Shipping', 'Payment', 'Review'];
+
+export function Checkout({ step }: { step: number }) {
+  return (
+    <Steps value={step} aria-label="Checkout">
+      {STEPS.map((title) => (
+        <Steps.Item key={title}>
+          <Steps.Indicator>{({ isComplete, step }) => (isComplete ? '✓' : step)}</Steps.Indicator>
+          <Steps.Content>
+            <Steps.Title>{title}</Steps.Title>
+            <Steps.Description>Step details</Steps.Description>
+          </Steps.Content>
+          <Steps.Separator />
+        </Steps.Item>
+      ))}
+    </Steps>
+  );
+}
+```
+
+Each direct child of `Steps` is one step; arrays and fragments are flattened
+first. Every item and part carries `data-sprocket-state` (`complete`, `current`
+or `upcoming`), and the current item has `aria-current="step"`:
+
+```css
+[data-sprocket-state='complete'] {
+  color: green;
+}
+[data-sprocket-state='current'] {
+  font-weight: 600;
+}
+```
+
+Complete steps also carry a visually hidden "Completed" for screen readers.
+Translate it with `completedLabel` on `Steps`, or pass an empty string to leave
+it out.
 
 ### Styling
 
@@ -107,4 +160,10 @@ The root element exposes its state through data attributes:
 [role='progressbar'][data-hung] .fill {
   background: orange;
 }
+
+[role='progressbar'][data-complete] .fill {
+  background: green;
+}
 ```
+
+The same states are listed in `data-sprocket-state` (`complete`, `indeterminate`, `hung`).

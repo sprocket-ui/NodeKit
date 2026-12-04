@@ -11,6 +11,6 @@
     "url": "https://github.com/sprocket-ui/NodeKit.git"
   },
   "dependencies": {
-    "@necto/popper": "0.6.0"
+    "@necto/popper": "0.6.1"
   }
 }

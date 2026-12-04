@@ -28,6 +28,13 @@ jobs:
     name: Run tests
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Playwright's image already holds the browsers and the system libraries
+    # they need, so nothing is downloaded from the Ubuntu mirrors. The tag must
+    # match the installed Playwright version; Renovate updates the two together.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 1001 --ipc=host
 
     steps:
       - name: Checkout
@@ -52,30 +59,18 @@ jobs:
           name: ${{ needs.build.outputs.artifact-name }}
           path: packages
 
-      # Keyed on the Playwright version, so unrelated dependency changes do not
-      # throw away the downloaded browsers.
-      - name: Get Playwright version
-        id: playwright
-        run: echo "version=$(pnpm exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+      - name: Check the image has the browsers for the installed Playwright
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const { chromium, firefox, webkit } = require('playwright');
+            const missing = [chromium, firefox, webkit].filter((browser) => !fs.existsSync(browser.executablePath()));
+            if (missing.length > 0) {
+              console.error('::error::The container image does not match the installed Playwright version. Update the image tag in .github/workflows/test.yml.');
+              process.exit(1);
+            }
+          "
 
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-
-      - name: Install Playwright browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm exec playwright install --with-deps
-
-      # The browsers come from the cache, but their system libraries do not.
-      - name: Install Playwright system dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm exec playwright install-deps
-
-      # The tests run once per event. The merge queue only needs a pass or fail;
-      # pull requests and pushes also collect coverage and a test report.
       - name: Run tests
         if: github.event_name == 'merge_group'
         run: pnpm exec vp test run

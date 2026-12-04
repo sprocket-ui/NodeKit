@@ -6,35 +6,7 @@
  *
  */
 
-import { ButtonTypeValues } from './types';
+export { ButtonTypeValues } from './types';
 
-import type { ButtonTypes } from './types';
-
-/**
- * Options for configuring a Sprocket UI Button component.
- *
- * @template T The element type to render as (e.g., 'button', 'a', 'input').
- */
-interface ButtonOptions<T> {
-  /** Alternative button renderer. */
-  as?: T;
-
-  /** Whether or not to allow focus on a disabled element. */
-  focusDisabled?: boolean;
-
-  /** Enable or disable autofocus. */
-  autoFocus?: boolean;
-
-  /** Whether the button is disabled (HTML/Vue-style). */
-  disabled?: boolean;
-
-  /** The type of button element to use. */
-  type?: ButtonTypes;
-
-  /** The id attribute for the button element. */
-  id?: string;
-}
-
-export { ButtonTypeValues };
-
-export type { ButtonOptions, ButtonTypes };
+export type { ButtonTypes } from './types';
+export type { ButtonOptions } from './button';

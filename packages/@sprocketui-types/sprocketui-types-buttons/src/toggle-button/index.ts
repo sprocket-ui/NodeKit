@@ -6,20 +6,4 @@
  *
  */
 
-/**
- * Options for configuring a Sprocket UI ToggleButton component.
- *
- * @template T The element type to render as (e.g., 'button', 'a', 'input').
- */
-interface ToggleButtonOptions<T> {
-  /** Alternative button renderer. */
-  as?: T;
-
-  /** Whether the toggle button is currently selected. */
-  selected?: boolean;
-
-  /** Whether the toggle button is selected by default (uncontrolled). */
-  defaultSelected?: boolean;
-}
-
-export type { ToggleButtonOptions };
+export type { ToggleButtonOptions } from './toggle-button';

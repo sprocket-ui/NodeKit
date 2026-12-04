@@ -6,11 +6,6 @@
  *
  */
 
-// Components
-export * from './components/ProgressBar';
-
-// Hooks
-export * from './hooks/useProgressBar';
-
-// Contexts
-export { ProgressBarContext } from './contexts';
+export * from './hooks';
+export * from './contexts';
+export * from './components';

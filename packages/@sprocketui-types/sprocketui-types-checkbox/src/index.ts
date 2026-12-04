@@ -6,6 +6,5 @@
  *
  */
 
-export interface CheckboxOptions {
-
-}
+export * from './checkbox';
+export * from './checkbox-group';
