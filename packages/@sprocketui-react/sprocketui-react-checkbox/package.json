@@ -27,6 +27,7 @@
   "scripts": {
     "build": "vp pack --format esm,cjs --dts --minify",
     "test": "vp test",
+    "test:coverage": "vp test run --coverage",
     "dev": "vp pack --format esm,cjs --dts --watch"
   },
   "repository": {

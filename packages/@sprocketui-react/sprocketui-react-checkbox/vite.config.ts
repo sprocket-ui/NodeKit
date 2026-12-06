@@ -24,6 +24,7 @@ export default defineConfig({
   },
   test: {
     globals: true,
+    setupFiles: ['./vitest.setup.ts'],
     passWithNoTests: true,
     browser: {
       enabled: true,
@@ -49,9 +50,6 @@ export default defineConfig({
       exclude: ['src/**/*.d.ts']
     }
   },
-  // Every runtime dependency is pre-bundled up front. One found only once the
-  // tests are running makes the dev server re-bundle and reload mid-run, which
-  // fails whatever tests are in flight.
   optimizeDeps: {
     include: [
       '@necto/dom',

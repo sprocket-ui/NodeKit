@@ -9,7 +9,7 @@ import '@testing-library/jest-dom';
 
 import { Tabs } from '@sprocketui-react/tabs';
 import userEvent from '@testing-library/user-event';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, test, vi } from 'vite-plus/test';
 
 function renderTabsWithValues({
@@ -398,11 +398,12 @@ describe('Sprocket UI - Tabs', () => {
       renderTabsWithValues();
       const tab = screen.getByRole('tab', { name: 'Tab Two' });
 
+      // The hover state is applied on a timer, so it may land just after the event.
       await user.hover(tab);
-      expect(tab.getAttribute('data-hover')).toBe('true');
+      await waitFor(() => expect(tab.getAttribute('data-hover')).toBe('true'));
 
       await user.unhover(tab);
-      expect(tab.getAttribute('data-hover')).toBeNull();
+      await waitFor(() => expect(tab.getAttribute('data-hover')).toBeNull());
     });
 
     test('disabled tab has "disabled" in data-sprocket-state', () => {

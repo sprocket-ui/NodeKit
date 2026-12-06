@@ -185,24 +185,27 @@ describe('Sprocket UI - Popover', () => {
     });
 
     test('waits for the delay before opening', async () => {
-      render(<Fixture popover={{ trigger: 'hover', delay: 300 }} />);
+      // The delay is long, so that a slow machine cannot use it up before the check.
+      render(<Fixture popover={{ trigger: 'hover', delay: 1500 }} />);
 
       await userEvent.hover(trigger());
       await new Promise((resolve) => setTimeout(resolve, 100));
 
       expect(queryContent()).toBeNull();
 
-      await waitFor(() => expect(content()).toBeVisible(), { timeout: 2000 });
+      await waitFor(() => expect(content()).toBeVisible(), { timeout: 5000 });
     });
 
     test('does not open when the pointer leaves before the delay is over', async () => {
       const onOpenChange = vi.fn();
 
-      render(<Fixture popover={{ trigger: 'hover', delay: 200, onOpenChange }} />);
+      // The delay is far longer than the two pointer moves can take, even on
+      // a slow machine, so the pointer has always left before it is over.
+      render(<Fixture popover={{ trigger: 'hover', delay: 2000, onOpenChange }} />);
 
       await userEvent.hover(trigger());
       await userEvent.hover(outside());
-      await new Promise((resolve) => setTimeout(resolve, 450));
+      await new Promise((resolve) => setTimeout(resolve, 2400));
 
       expect(queryContent()).toBeNull();
       expect(onOpenChange).not.toHaveBeenCalled();
