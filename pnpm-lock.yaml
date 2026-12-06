@@ -60,8 +60,6 @@ overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vitest@*: 5.1.1
 
-pnpmfileChecksum: sha256-Lb6qp1dR+1yGWZEsfkkJTbYlsjt9bUbpTwJsWu2LthU=
-
 importers:
 
   .:
