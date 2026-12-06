@@ -87,7 +87,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           # Codecov drops report files that are not in the repository's file
           # list, so the code has to be here. A pull request from a fork is not
