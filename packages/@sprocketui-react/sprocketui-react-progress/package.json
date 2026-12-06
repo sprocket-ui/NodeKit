@@ -42,7 +42,7 @@
     "@necto/assert": "catalog:",
     "@necto/constants": "catalog:",
     "@necto/dom": "catalog:",
-    "@necto/math": "1.1.1",
+    "@necto/math": "1.2.0",
     "@necto/mergers": "catalog:",
     "@necto/strings": "catalog:",
     "@sprocketui-react/label": "workspace:*",
