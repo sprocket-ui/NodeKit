@@ -1,5 +1,11 @@
 # @sprocketui-types/tooltip
 
+## 1.3.0
+
+### Minor Changes
+
+- bf0d49b: Added `TooltipPlacement`, and moved `TooltipOptions` into its own file. The exported names are otherwise unchanged.
+
 ## 1.2.4
 
 ### Patch Changes
