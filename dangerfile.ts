@@ -5,21 +5,12 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-// Plain CommonJS, so Danger runs it as it is. Danger can only compile a
-// TypeScript dangerfile through the TypeScript JavaScript API, which the
-// installed TypeScript 7 does not have. `danger`, `fail`, `warn`, `message`
-// and `schedule` are globals that Danger provides.
-
-/* global danger, fail, warn, message, schedule */
-
-const dedentModule = require('dedent');
-const dedent = dedentModule.default ?? dedentModule;
+import dedent from 'dedent';
+import lint from '@commitlint/lint';
+import load from '@commitlint/load';
+import { danger, fail, warn, message, schedule } from 'danger';
 
 schedule(async () => {
-  // The commitlint packages are ES modules, so they are loaded on demand.
-  const { default: lint } = await import('@commitlint/lint');
-  const { default: load } = await import('@commitlint/load');
-
   const { rules, parserPreset } = await load({
     extends: ['@commitlint/config-conventional']
   });
