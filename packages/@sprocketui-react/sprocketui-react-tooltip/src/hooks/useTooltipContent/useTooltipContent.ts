@@ -17,17 +17,20 @@ import {
   useInteractions,
   useTransitionStyles
 } from '@necto-react/popper';
-import { defu } from 'defu';
-import { mergeProps } from '@necto/mergers';
-import { getScrollAncestors } from '@necto/dom';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useHover } from '@necto-react/hooks';
-import { useMemo, useRef, useEffect, useCallback, useState } from 'react';
+import { getScrollAncestors } from '@necto/dom';
+import { useLocalState } from '@necto-react/state';
+import { useMemo, useRef, useEffect, useCallback } from 'react';
 import { flip, hide, shift, arrow, offset, autoUpdate, createMiddleware } from '@necto/popper';
 
 import { DEFAULT_TOOLTIP_TAG } from '../../constants';
 
-import type { ElementType } from 'react';
-import type { TooltipState } from '../../types';
+import type { Middleware } from '@necto/popper';
+import type { ElementType, RefObject } from 'react';
+import type { LocalStateResult } from '@necto-react/state';
+import type { UseTooltipTriggerReturn } from '../useTooltipTrigger';
+import type { UseDismissReturn, UseRoleReturn } from '@necto-react/popper';
 import type { UseTooltipContentOptions, UseTooltipContentReturn } from './useTooltipContent.types';
 
 /**
@@ -42,28 +45,31 @@ import type { UseTooltipContentOptions, UseTooltipContentReturn } from './useToo
  */
 export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP_TAG>(
   options: UseTooltipContentOptions<T>,
-  state: TooltipState
+  state: Pick<UseTooltipTriggerReturn, 'isOpen' | 'open' | 'close'>
 ): UseTooltipContentReturn<T> {
   const {
     elementType,
     placement = 'top',
     offset: offsetValue = 6,
     transitionDuration = 150
-  } = defu(options, {
-    elementType: options.elementType || options.as || DEFAULT_TOOLTIP_TAG
+  } = mergeDefaults(options, {
+    elementType: (options.elementType || options.as || DEFAULT_TOOLTIP_TAG) as T
   });
 
-  // Extract refs directly from options to avoid defu potentially
-  // deep-merging RefObjects.
-  const triggerRef = options.triggerRef;
-  const isContentHoveredRef = options.isContentHoveredRef;
+  const triggerRef: RefObject<Element | null> | undefined = options.triggerRef;
+  const isContentHoveredRef: RefObject<boolean> | undefined = options.isContentHoveredRef;
 
   const { isOpen } = state;
 
-  const [arrowElement, setArrowElement] = useState<HTMLDivElement | null>(null);
-  const arrowRef = useCallback((node: HTMLDivElement | null) => {
-    setArrowElement(node);
-  }, []);
+  const arrowState: LocalStateResult<HTMLDivElement | null> = useLocalState<HTMLDivElement | null>(
+    null
+  );
+
+  const arrowRef = useCallback(
+    (node: HTMLDivElement | null): void => arrowState.set(node),
+    [arrowState.set]
+  );
+
   const contentCloseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { hoverProps, isHovered } = useHover({
@@ -72,7 +78,8 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
         return;
       }
 
-      (isContentHoveredRef as { current: boolean }).current = true;
+      isContentHoveredRef.current = true;
+
       if (contentCloseTimeoutRef.current) {
         clearTimeout(contentCloseTimeoutRef.current);
         contentCloseTimeoutRef.current = null;
@@ -85,7 +92,8 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
         return;
       }
 
-      (isContentHoveredRef as { current: boolean }).current = false;
+      isContentHoveredRef.current = false;
+
       if (contentCloseTimeoutRef.current) {
         clearTimeout(contentCloseTimeoutRef.current);
       }
@@ -93,7 +101,6 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
       contentCloseTimeoutRef.current = setTimeout(() => {
         contentCloseTimeoutRef.current = null;
 
-        // The pointer may have moved back onto the trigger, which keeps the tooltip open.
         if (!isContentHoveredRef?.current && !triggerRef?.current?.matches(':hover')) {
           state.close();
         }
@@ -101,8 +108,6 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
     }
   });
 
-  // The content can unmount while hovered (Escape, press, controlled close), in
-  // which case no hover-end event fires. Reset so the trigger can close it again.
   useEffect(() => {
     return (): void => {
       if (contentCloseTimeoutRef.current) {
@@ -111,43 +116,35 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
       }
 
       if (isContentHoveredRef) {
-        (isContentHoveredRef as { current: boolean }).current = false;
+        isContentHoveredRef.current = false;
       }
     };
   }, [isContentHoveredRef]);
 
-  const middleware = useMemo(() => {
-    // The nearest ancestor that scrolls or clips the trigger, if there is one.
+  const middleware: Middleware[] = useMemo(() => {
     const trigger: Element | null | undefined = triggerRef?.current;
-    const clippingAncestor = trigger
+    const clippingAncestor: Element | undefined = trigger
       ? getScrollAncestors(trigger).find((ancestor): ancestor is Element => 'nodeType' in ancestor)
       : undefined;
 
     return [
-      offset(offsetValue),
+      hide(),
       flip(),
       shift(),
-      arrow({ element: arrowElement }),
-
-      // Reports when the trigger has left the viewport.
-      hide(),
-
-      // The content is portalled out of any scrolling box, so it would stay on
-      // screen after its trigger has scrolled out of view inside one. This
-      // reports the trigger being clipped by that box.
+      offset(offsetValue),
+      arrow({ element: arrowState.value }),
       createMiddleware('hideClipped', (state) =>
         clippingAncestor ? hide({ boundary: clippingAncestor }).fn(state) : {}
       )
     ];
-    // `isOpen` is a dependency so the ancestor is looked up once the trigger is mounted.
-  }, [offsetValue, arrowElement, triggerRef, isOpen]);
+  }, [offsetValue, arrowState.value, triggerRef, isOpen]);
 
   const {
     refs,
-    floatingStyles,
-    placement: finalPlacement,
     isPositioned,
-    middlewareData
+    floatingStyles,
+    middlewareData,
+    placement: finalPlacement
   } = usePopper({
     placement,
     middleware,
@@ -157,10 +154,8 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
     whileElementsMounted: autoUpdate
   });
 
-  const dismiss = useDismiss({
+  const dismiss: UseDismissReturn = useDismiss({
     open: isOpen,
-    // A press on the trigger is not an outside press: whether it closes the
-    // tooltip is decided by the trigger's own shouldCloseOnPress option.
     outsidePress: (event: MouseEvent): boolean =>
       !triggerRef?.current?.contains(event.target as Node | null),
     onOpenChange: (open) => {
@@ -168,7 +163,7 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
     }
   });
 
-  const role = useRole({
+  const role: UseRoleReturn = useRole({
     open: isOpen,
     role: 'tooltip'
   });
@@ -176,14 +171,14 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
   const { getFloatingProps } = useInteractions([dismiss, role]);
 
   const { isMounted, styles: transitionStyles } = useTransitionStyles({
-    open: isOpen && isPositioned,
-    duration: transitionDuration,
     initial: {
       opacity: 0
     },
     openStyles: {
       opacity: 1
-    }
+    },
+    duration: transitionDuration,
+    open: isOpen && isPositioned
   });
 
   const sprocketState: string[] = [];
@@ -202,7 +197,7 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
     'data-sprocket-state': sprocketState.length > 0 ? sprocketState.join(' ') : undefined
   });
 
-  const arrowData = middlewareData?.arrow as { x?: number; y?: number } | undefined;
+  const { x: arrowX, y: arrowY } = (middlewareData?.arrow ?? {}) as { x?: number; y?: number };
 
   const isReferenceHidden: boolean =
     Boolean((middlewareData?.hide as { referenceHidden?: boolean } | undefined)?.referenceHidden) ||
@@ -212,18 +207,18 @@ export function useTooltipContent<T extends ElementType = typeof DEFAULT_TOOLTIP
 
   return {
     refs,
+    arrowX,
+    arrowY,
     arrowRef,
     isHovered,
     isMounted,
     isPositioned,
-    isReferenceHidden,
     contentProps,
     floatingStyles,
     finalPlacement,
     transitionStyles,
     getFloatingProps,
-    arrowX: arrowData?.x,
-    arrowY: arrowData?.y,
+    isReferenceHidden,
     elementType: elementType as T
   };
 }

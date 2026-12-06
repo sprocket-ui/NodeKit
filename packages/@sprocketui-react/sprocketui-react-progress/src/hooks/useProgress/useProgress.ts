@@ -6,10 +6,9 @@
  *
  */
 
-import { defu } from 'defu';
 import { assert } from '@necto/assert';
 import { useMemo, useEffect } from 'react';
-import { mergeProps } from '@necto/mergers';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useAriaProps } from '@necto-react/hooks';
 import { useLabel } from '@sprocketui-react/label';
 import { useLocalState } from '@necto-react/state';
@@ -41,7 +40,7 @@ export function useProgress(props: UseProgressOptions, ref: RefObject<any>): Use
     'aria-label': ariaLabel,
     'aria-valuetext': ariaValueText,
     'aria-labelledby': ariaLabelledBy
-  } = defu(props, {
+  } = mergeDefaults(props, {
     value: 0,
     minValue: 0,
     maxValue: 100,

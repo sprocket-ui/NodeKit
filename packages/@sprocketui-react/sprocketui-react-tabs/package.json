@@ -35,6 +35,7 @@
     "url": "https://github.com/sprocket-ui/NodeKit.git"
   },
   "dependencies": {
+    "@necto/dom": "catalog:",
     "@necto-react/components": "catalog:",
     "@necto-react/hooks": "catalog:",
     "@necto-react/state": "catalog:",
@@ -42,8 +43,7 @@
     "@necto/assert": "catalog:",
     "@necto/mergers": "catalog:",
     "@necto/strings": "catalog:",
-    "@sprocketui-types/tabs": "workspace:*",
-    "defu": "catalog:"
+    "@sprocketui-types/tabs": "workspace:*"
   },
   "peerDependencies": {
     "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1",

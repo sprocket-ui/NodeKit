@@ -10,9 +10,8 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { assert } from '@necto/assert';
-import { mergeProps } from '@necto/mergers';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useLocalState } from '@necto-react/state';
 import { useCallback, useState } from 'react';
 
@@ -41,7 +40,7 @@ export function useToggleButton<T extends ElementType = typeof DEFAULT_BUTTON_TA
     onChange,
     onPress: onPressProp,
     ...buttonProps
-  } = defu(props, {
+  } = mergeDefaults(props, {
     defaultSelected: false
   });
 

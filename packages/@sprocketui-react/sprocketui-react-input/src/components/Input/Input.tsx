@@ -16,11 +16,11 @@ import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
 import { INPUT_NAME } from '../../constants';
 import { InputContext } from '../../contexts';
-import { useInput } from '../../hooks/useInput';
+import { useInput } from '../../hooks';
 
-import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticComponent } from 'react';
 import type { InputProps } from './Input.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
+import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticComponent } from 'react';
 
 /**
  * @internal

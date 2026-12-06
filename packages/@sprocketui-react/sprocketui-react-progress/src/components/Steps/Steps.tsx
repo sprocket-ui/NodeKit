@@ -11,9 +11,8 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { kebabCase } from '@necto/strings';
-import { mergeProps } from '@necto/mergers';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useMemo, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
 import { useRenderer, useFlattenedChildren } from '@necto-react/hooks';
@@ -38,7 +37,7 @@ import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticCompone
  * Internal render function for the Steps component.
  */
 function StepsFn(props: StepsProps, ref: ForwardedRef<HTMLElement>): ReactElement {
-  const { as, slot, state, children } = defu(props, {
+  const { as, slot, state, children } = mergeDefaults(props, {
     as: DEFAULT_STEPS_TAG
   });
 

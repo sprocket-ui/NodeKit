@@ -11,11 +11,10 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { assert } from '@necto/assert';
 import { HTMLElements } from '@necto/dom';
 import { kebabCase } from '@necto/strings';
-import { mergeProps } from '@necto/mergers';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useRenderer } from '@necto-react/hooks';
 import { useMemo, forwardRef, useContext, Fragment } from 'react';
 import { Primitive, VisuallyHidden } from '@necto-react/components';
@@ -44,7 +43,7 @@ function StepsItemFn(props: StepsItemProps, ref: ForwardedRef<HTMLElement>): Rea
       : '[sprocket-react.progress] SPR0603: https://sprocketui.com/docs/errors?variant=react#SPR0603'
   );
 
-  const { id, as, slot, ...domProps } = defu(props, {
+  const { id, as, slot, ...domProps } = mergeDefaults(props, {
     as: DEFAULT_STEPS_ITEM_TAG
   });
 

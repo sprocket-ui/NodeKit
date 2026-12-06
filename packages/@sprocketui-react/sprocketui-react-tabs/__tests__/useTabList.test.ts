@@ -132,14 +132,14 @@ describe('Sprocket UI - useTabList', () => {
     expect(result.current.state.isValueDisabled('anything')).toBe(true);
   });
 
-  test('setFocusedKey updates state.focusedKey', () => {
+  test('focusing a tab updates state.focusedKey', () => {
     const { result } = renderHook(() => {
       const ref = useRef<HTMLElement>(null);
       return useTabList({}, ref);
     });
 
     act(() => {
-      result.current.state.setFocusedKey('k1');
+      result.current.state.getItemProps('k1').onFocus();
     });
 
     expect(result.current.state.focusedKey).toBe('k1');

@@ -7,9 +7,37 @@
  */
 
 import type { Key, ElementType } from 'react';
-import type { TabsState, TabsOrientation, TabsActivationMode } from '../../types';
+import type { TabsOrientation, TabsActivationMode } from '@sprocketui-types/tabs';
 
-/** Options for useTabList hook. */
+export interface TabsState {
+  /** Unique ID for this tabs instance. */
+  readonly id: string;
+
+  /** The currently selected value. */
+  readonly selectedValue: Key | null;
+
+  /** Set the selected value. */
+  setSelectedValue(value: Key): void;
+
+  /** The currently focused tab key (for roving tabindex). */
+  readonly focusedKey: Key | null;
+
+  /** Returns the collection props for the tab with this value: its key, its place in the tab order and its focus handler. */
+  getItemProps(value: Key): Record<string, any>;
+
+  /** Orientation of the tabs. */
+  readonly orientation: TabsOrientation;
+
+  /** Activation mode. */
+  readonly activationMode: TabsActivationMode;
+
+  /** Whether all tabs are disabled. */
+  readonly isDisabled: boolean;
+
+  /** Check if a specific value is disabled. */
+  isValueDisabled(value: Key): boolean;
+}
+
 export interface UseTabListOptions<T extends ElementType = 'div'> {
   /** Initially selected tab value (uncontrolled). */
   defaultSelectedValue?: Key;
@@ -48,7 +76,6 @@ export interface UseTabListOptions<T extends ElementType = 'div'> {
   'aria-describedby'?: string;
 }
 
-/** Return value from useTabList hook. */
 export interface UseTabListReturn<T extends ElementType = 'div'> {
   /** Props to spread on the tablist element. */
   tabListProps: Record<string, any>;

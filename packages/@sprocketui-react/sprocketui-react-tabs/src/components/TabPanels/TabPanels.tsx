@@ -10,6 +10,7 @@
 
 import { assert } from '@necto/assert';
 import { kebabCase } from '@necto/strings';
+import { mergeDefaults } from '@necto/mergers';
 import { useContext, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer } from '@necto-react/hooks';
@@ -24,7 +25,7 @@ import type {
   RefAttributes,
   ForwardRefExoticComponent
 } from 'react';
-import type { TabsState } from '../../types';
+import type { TabsState } from '../../hooks';
 import type { TabPanelsProps } from './TabPanels.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
 
@@ -39,17 +40,12 @@ function TabPanelsFn(props: TabPanelsProps, ref: ForwardedRef<HTMLElement>): Rea
     context: TabPanelsContext as any
   });
 
-  const {
-    elementType = props.as ?? DEFAULT_TAB_TAG,
-    slot,
-    as: _as,
-    className: _className,
-    style: _style,
-    children: _children,
-    ...domProps
-  } = props;
+  const { slot, elementType, ...domProps } = mergeDefaults(props, {
+    elementType: (props.as ?? DEFAULT_TAB_TAG) as typeof props.elementType
+  });
 
   const state: TabsState | null = useContext(TabListStateContext);
+
   assert(
     state,
     __DEV__
@@ -67,7 +63,13 @@ function TabPanelsFn(props: TabPanelsProps, ref: ForwardedRef<HTMLElement>): Rea
   });
 
   return (
-    <Primitive ref={ref} as={elementType} {...domProps} {...renderProps} slot={slot || undefined}>
+    <Primitive
+      ref={ref}
+      {...(domProps as any)}
+      {...renderProps}
+      as={elementType}
+      slot={slot || undefined}
+    >
       {renderProps.children}
     </Primitive>
   );

@@ -8,14 +8,6 @@
 // oxlint-disable react-hooks/rules-of-hooks -- Internal Fn pattern, called via forwardRef.
 // oxlint-disable typescript/no-explicit-any -- Polymorphic component requires any.
 
-/**
- * Copyright (c) Corinvo, LLC. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- *
- */
-
 'use client';
 
 import { assert } from '@necto/assert';
@@ -26,8 +18,8 @@ import { PopperPortal } from '@necto-react/popper';
 import { Primitive } from '@necto-react/components';
 import { useContext, useMemo, forwardRef } from 'react';
 
+import { useTooltipContent } from '../../hooks';
 import { TOOLTIP_CONTENT_NAME } from '../../constants';
-import { useTooltipContent } from '../../hooks/useTooltipContent';
 import { TooltipContext, TooltipArrowContext } from '../../contexts';
 
 import type {
@@ -37,8 +29,8 @@ import type {
   RefAttributes,
   ForwardRefExoticComponent
 } from 'react';
-import type { TooltipContentProps } from './TooltipContent.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
+import type { TooltipContentProps } from './TooltipContent.types';
 
 /**
  * @internal
@@ -60,20 +52,20 @@ function TooltipContentFn(
   const { slot, ...restProps } = props;
 
   const {
-    contentProps,
-    elementType,
-    isHovered,
-    isMounted,
-    isPositioned,
-    isReferenceHidden,
     refs,
-    arrowRef,
     arrowX,
     arrowY,
+    arrowRef,
+    isHovered,
+    isMounted,
+    elementType,
+    contentProps,
+    isPositioned,
     floatingStyles,
     finalPlacement,
     getFloatingProps,
-    transitionStyles
+    transitionStyles,
+    isReferenceHidden
   } = useTooltipContent(
     {
       ...restProps,
@@ -109,7 +101,6 @@ function TooltipContentFn(
     })
   });
 
-  // Pass plain DOM attributes (data-*, aria-*, title) through to the element.
   const domProps: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(restProps)) {
     if (key.startsWith('data-') || key.startsWith('aria-') || key === 'title') {
@@ -142,7 +133,6 @@ function TooltipContentFn(
           ...floatingStyles,
           ...transitionStyles,
           ...(renderProps.style as Record<string, unknown>),
-          // Hidden until positioned, and while its trigger is out of view.
           ...((!isPositioned || isReferenceHidden) && { visibility: 'hidden' })
         }}
         data-placement={finalPlacement ?? undefined}

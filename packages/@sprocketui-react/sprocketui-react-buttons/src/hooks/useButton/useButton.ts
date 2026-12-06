@@ -10,10 +10,9 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { assert } from '@necto/assert';
 import { ANCHOR } from '@necto/constants';
-import { mergeProps } from '@necto/mergers';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { HTMLElements, filterDOMProps } from '@necto/dom';
 import { useHover, usePress, useFocusRing, useFocusable, useAriaProps } from '@necto-react/hooks';
 
@@ -53,7 +52,7 @@ export function useButton<T extends ElementType = typeof DEFAULT_BUTTON_TAG>(
     onPressEnd,
     onPressStart,
     onPressChange
-  } = defu(props, {
+  } = mergeDefaults(props, {
     isDisabled: props.disabled ?? false,
     isPending: false,
     type: 'button' as const,

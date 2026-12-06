@@ -19,8 +19,7 @@ import { TabList } from '../TabList';
 import { TabPanel } from '../TabPanel';
 import { TabPanels } from '../TabPanels';
 import { TABS_NAME } from '../../constants';
-import { useTabs } from '../../hooks/useTabs';
-import { useTabList } from '../../hooks/useTabList';
+import { useTabs, useTabList } from '../../hooks';
 import { SelectionIndicator } from '../SelectionIndicator';
 import { TabsContext, TabListStateContext } from '../../contexts';
 

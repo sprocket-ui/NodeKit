@@ -8,8 +8,8 @@
 
 'use client';
 
-import { NectoArrow } from '@necto-react/popper';
 import { useContext } from 'react';
+import { Arrow } from '@necto-react/popper';
 
 import { TOOLTIP_ARROW_NAME } from '../../constants';
 import { TooltipArrowContext } from '../../contexts';
@@ -24,9 +24,7 @@ import type { TooltipArrowProps } from './TooltipArrow.types';
 function TooltipArrowFn(props: TooltipArrowProps): ReactElement {
   const { placement, arrowX, arrowY, arrowRef } = useContext(TooltipArrowContext);
 
-  return (
-    <NectoArrow ref={arrowRef} arrowX={arrowX} arrowY={arrowY} placement={placement} {...props} />
-  );
+  return <Arrow ref={arrowRef} arrowX={arrowX} arrowY={arrowY} placement={placement} {...props} />;
 }
 
 /**

@@ -8,7 +8,6 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { StepsStatusValues } from '@sprocketui-types/progress';
 
 import type {
@@ -29,7 +28,7 @@ export function useStepsItem(
   props: UseStepsItemOptions,
   state: StepsItemStateInput
 ): UseStepsItemReturn {
-  const { id, index } = defu(props, {});
+  const { id, index } = props;
 
   const isCurrent: boolean = index === state.value;
   const isComplete: boolean = index < state.value;

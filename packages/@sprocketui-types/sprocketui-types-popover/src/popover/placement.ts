@@ -6,4 +6,4 @@
  *
  */
 
-export type { Strategy as PopoverStrategy, Placement as PopoverPlacement } from '@necto/popper';
+export type { Placement as PopoverPlacement } from '@necto/popper';

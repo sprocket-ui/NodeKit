@@ -14,14 +14,14 @@ import { useContext, forwardRef, useRef } from 'react';
 import { mergeProps, mergeRefs } from '@necto/mergers';
 import { useContextProps, useRenderer } from '@necto-react/hooks';
 
-import { TAB_LIST_NAME } from '../../constants';
-import { useTabList } from '../../hooks/useTabList';
 import {
-  TabListStateContext,
+  TabsContext,
   TabListContext,
   TabListRefContext,
-  TabsContext
+  TabListStateContext
 } from '../../contexts';
+import { useTabList } from '../../hooks';
+import { TAB_LIST_NAME } from '../../constants';
 
 import type {
   RefObject,
@@ -31,10 +31,9 @@ import type {
   RefAttributes,
   ForwardRefExoticComponent
 } from 'react';
-import type { TabsState } from '../../types';
 import type { TabListProps } from './TabList.types';
-import type { UseTabsOptions } from '../../hooks/useTabs';
 import type { UseRendererReturn } from '@necto-react/hooks';
+import type { TabsState, UseTabsOptions } from '../../hooks';
 
 /**
  * @internal
@@ -52,12 +51,29 @@ function TabListFn(
 
   const parentState: TabsState | null = useContext(TabListStateContext);
   const tabsContext: Partial<UseTabsOptions<'div'>> | null = useContext(TabsContext);
+
   const internalRef: RefObject<HTMLElement | null> = useRef<HTMLElement>(null);
 
   const mergedProps: TabListProps<'div'> = tabsContext ? { ...tabsContext, ...props } : props;
-  const { tabListProps, elementType, state: localState } = useTabList(mergedProps, internalRef);
 
-  const state: TabsState = parentState ?? localState;
+  const {
+    tabListProps,
+    elementType,
+    state: localState
+  } = useTabList(
+    parentState
+      ? {
+          ...mergedProps,
+          defaultSelectedValue: undefined,
+          selectedValue: parentState.selectedValue ?? undefined,
+          onSelectionChange: parentState.setSelectedValue
+        }
+      : mergedProps,
+    internalRef
+  );
+
+  const state: TabsState = parentState ? { ...localState, id: parentState.id } : localState;
+
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
     values: {

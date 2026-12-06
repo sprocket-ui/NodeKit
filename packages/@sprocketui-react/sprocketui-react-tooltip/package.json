@@ -37,16 +37,15 @@
   "dependencies": {
     "@necto-react/components": "catalog:",
     "@necto-react/hooks": "catalog:",
-    "@necto-react/popper": "0.11.3",
+    "@necto-react/popper": "0.11.8",
     "@necto-react/state": "catalog:",
     "@necto-react/types": "catalog:",
     "@necto/assert": "catalog:",
     "@necto/dom": "catalog:",
     "@necto/mergers": "catalog:",
-    "@necto/popper": "0.6.1",
+    "@necto/popper": "0.6.3",
     "@necto/strings": "catalog:",
-    "@sprocketui-types/tooltip": "workspace:*",
-    "defu": "catalog:"
+    "@sprocketui-types/tooltip": "workspace:*"
   },
   "peerDependencies": {
     "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1",

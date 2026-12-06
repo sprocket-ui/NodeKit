@@ -20,8 +20,8 @@ import { VisuallyHidden, Primitive } from '@necto-react/components';
 import { useRenderer, useContextProps, useEventCallback } from '@necto-react/hooks';
 
 import { useCheckbox } from '../../hooks';
-import { CHECKBOX_NAME, CHECKBOX_CONTROL_ATTRIBUTE } from '../../constants';
 import { CheckboxIndicator } from '../CheckboxIndicator';
+import { CHECKBOX_NAME, CHECKBOX_CONTROL_ATTRIBUTE } from '../../constants';
 import { CheckboxContext, CheckboxGroupContext, CheckboxStateContext } from '../../contexts';
 
 import type {

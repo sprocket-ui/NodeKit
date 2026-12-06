@@ -8,11 +8,10 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { assert } from '@necto/assert';
-import { mergeProps } from '@necto/mergers';
 import { useLocalState } from '@necto-react/state';
 import { useMemo, useEffect, useCallback } from 'react';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useHover, useAriaProps, useFocusRing, useEventCallback } from '@necto-react/hooks';
 
 import type { EventCallback } from '@necto-react/hooks';
@@ -57,7 +56,7 @@ export function useCheckbox(
     onBlur,
     onFocus,
     onChange
-  } = defu(props, {
+  } = mergeDefaults(props, {
     isInvalid: false,
     isIndeterminate: false,
     defaultSelected: false,

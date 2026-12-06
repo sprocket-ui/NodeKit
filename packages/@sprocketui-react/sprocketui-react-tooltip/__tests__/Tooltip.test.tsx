@@ -155,6 +155,41 @@ describe('Sprocket UI - Tooltip', () => {
       expect(queryContent()).toBeNull();
     });
 
+    test('marks every trigger as a member of the tooltip hover group', () => {
+      render(
+        <>
+          <Tooltip>
+            <Tooltip.Trigger>
+              <button type="button">First</button>
+            </Tooltip.Trigger>
+          </Tooltip>
+          <Tooltip isDisabled>
+            <Tooltip.Trigger>
+              <button type="button">Second</button>
+            </Tooltip.Trigger>
+          </Tooltip>
+          <Tooltip.Trigger>
+            <button type="button">Bare</button>
+          </Tooltip.Trigger>
+        </>
+      );
+
+      expect(screen.getByRole('button', { name: 'First' })).toHaveAttribute(
+        'data-necto-hover-group',
+        'sprocket:tooltip'
+      );
+      expect(screen.getByRole('button', { name: 'Second' })).toHaveAttribute(
+        'data-necto-hover-group',
+        'sprocket:tooltip'
+      );
+      expect(document.querySelectorAll('[data-necto-hover-group="sprocket:tooltip"]')).toHaveLength(
+        2
+      );
+      expect(screen.getByRole('button', { name: 'Bare' })).not.toHaveAttribute(
+        'data-necto-hover-group'
+      );
+    });
+
     test('does not throw when Tooltip.Content is omitted', () => {
       expect(() =>
         render(

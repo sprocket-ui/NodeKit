@@ -6,5 +6,8 @@
  *
  */
 
+export { TooltipTriggerValues } from './trigger';
+
 export type { TooltipOptions } from './tooltip';
+export type { TooltipTriggers } from './trigger';
 export type { TooltipPlacement } from './placement';

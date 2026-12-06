@@ -16,18 +16,24 @@ import type { TabsState } from '@sprocketui-react/tabs';
 function makeState(overrides: Partial<TabsState> = {}): TabsState {
   const setSelected = vi.fn();
   const setFocused = vi.fn();
-  return {
+  const state: TabsState = {
     id: 'tabs-test',
     selectedValue: null,
     setSelectedValue: setSelected as (v: Key) => void,
     focusedKey: null,
-    setFocusedKey: setFocused as (k: Key | null) => void,
+    getItemProps: (key: Key) => ({
+      'data-key': String(key),
+      tabIndex: key === (state.focusedKey ?? state.selectedValue) ? 0 : -1,
+      onFocus: (): void => setFocused(key)
+    }),
     orientation: 'horizontal',
     activationMode: 'automatic',
     isDisabled: false,
     isValueDisabled: () => false,
     ...overrides
   };
+
+  return state;
 }
 
 describe('Sprocket UI - useTab', () => {

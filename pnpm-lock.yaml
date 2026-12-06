@@ -10,23 +10,23 @@ catalogs:
       specifier: 2.0.1
       version: 2.0.1
     '@necto-react/components':
-      specifier: 3.8.1
-      version: 3.8.1
+      specifier: 3.8.5
+      version: 3.8.5
     '@necto-react/hooks':
-      specifier: 2.29.0
-      version: 2.29.0
+      specifier: 3.1.0
+      version: 3.1.0
     '@necto-react/state':
       specifier: 0.3.2
       version: 0.3.2
     '@necto-react/types':
-      specifier: 2.6.0
-      version: 2.6.0
+      specifier: 2.7.0
+      version: 2.7.0
     '@necto/dom':
-      specifier: 1.15.0
-      version: 1.15.0
+      specifier: 1.15.1
+      version: 1.15.1
     '@necto/mergers':
-      specifier: 1.5.3
-      version: 1.5.3
+      specifier: 1.6.1
+      version: 1.6.1
     '@necto/strings':
       specifier: 1.10.2
       version: 1.10.2
@@ -36,9 +36,6 @@ catalogs:
     '@vitest/coverage-istanbul':
       specifier: 5.1.1
       version: 5.1.1
-    defu:
-      specifier: ^6.1.7
-      version: 6.1.7
     react:
       specifier: ^19.3.1
       version: 19.3.1
@@ -146,16 +143,16 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
-        version: 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state':
         specifier: 'catalog:'
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/types':
         specifier: 'catalog:'
-        version: 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto/assert':
         specifier: 1.1.0
         version: 1.1.0
@@ -164,19 +161,16 @@ importers:
         version: 2.3.0
       '@necto/dom':
         specifier: 'catalog:'
-        version: 1.15.0
+        version: 1.15.1
       '@necto/mergers':
         specifier: 'catalog:'
-        version: 1.5.3(react@19.3.1)
+        version: 1.6.1
       '@necto/strings':
         specifier: 'catalog:'
         version: 1.10.2
       '@sprocketui-types/buttons':
         specifier: workspace:*
         version: link:../../@sprocketui-types/sprocketui-types-buttons
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.7
     devDependencies:
       '@codecov/rollup-plugin':
         specifier: 'catalog:'
@@ -219,34 +213,31 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
-        version: 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state':
         specifier: 'catalog:'
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/types':
         specifier: 'catalog:'
-        version: 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto/assert':
         specifier: 1.1.0
         version: 1.1.0
       '@necto/dom':
         specifier: 'catalog:'
-        version: 1.15.0
+        version: 1.15.1
       '@necto/mergers':
         specifier: 'catalog:'
-        version: 1.5.3(react@19.3.1)
+        version: 1.6.1
       '@necto/strings':
         specifier: 'catalog:'
         version: 1.10.2
       '@sprocketui-types/checkbox':
         specifier: workspace:*
         version: link:../../@sprocketui-types/sprocketui-types-checkbox
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.7
       tiny-invariant:
         specifier: ^1.3.3
         version: 1.3.3
@@ -292,31 +283,28 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
-        version: 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state':
         specifier: 'catalog:'
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/types':
         specifier: 'catalog:'
-        version: 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto/dom':
         specifier: 'catalog:'
-        version: 1.15.0
+        version: 1.15.1
       '@necto/mergers':
         specifier: 'catalog:'
-        version: 1.5.3(react@19.3.1)
+        version: 1.6.1
       '@necto/strings':
         specifier: 'catalog:'
         version: 1.10.2
       '@sprocketui-types/input':
         specifier: workspace:*
         version: link:../../@sprocketui-types/sprocketui-types-input
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.7
     devDependencies:
       '@codecov/rollup-plugin':
         specifier: 'catalog:'
@@ -359,19 +347,19 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
-        version: 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/types':
         specifier: 'catalog:'
-        version: 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto/dom':
         specifier: 'catalog:'
-        version: 1.15.0
+        version: 1.15.1
       '@necto/mergers':
         specifier: 'catalog:'
-        version: 1.5.3(react@19.3.1)
+        version: 1.6.1
       '@necto/strings':
         specifier: 'catalog:'
         version: 1.10.2
@@ -414,16 +402,31 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
-        version: 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto-react/popper':
+        specifier: 0.11.8
+        version: 0.11.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state':
         specifier: 'catalog:'
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto-react/types':
+        specifier: 'catalog:'
+        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto/assert':
+        specifier: 1.1.0
+        version: 1.1.0
+      '@necto/dom':
+        specifier: 'catalog:'
+        version: 1.15.1
       '@necto/mergers':
         specifier: 'catalog:'
-        version: 1.5.3(react@19.3.1)
+        version: 1.6.1
+      '@necto/popper':
+        specifier: 0.6.3
+        version: 0.6.3
       '@necto/strings':
         specifier: 'catalog:'
         version: 1.10.2
@@ -431,6 +434,9 @@ importers:
         specifier: workspace:*
         version: link:../../@sprocketui-types/sprocketui-types-popover
     devDependencies:
+      '@codecov/rollup-plugin':
+        specifier: 'catalog:'
+        version: 2.0.1(rollup@4.69.3)
       '@testing-library/jest-dom':
         specifier: ^8.0.0
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.1)
@@ -449,30 +455,39 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.3.1(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.4)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
+      '@vitest/coverage-istanbul':
+        specifier: 'catalog:'
+        version: 5.1.1(vitest@5.1.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
       vite-plus:
         specifier: 'catalog:'
         version: 1.8.0(@types/node@26.6.11)(@vitest/browser-playwright@5.1.1)(@vitest/coverage-istanbul@5.1.1)(@vitest/ui@5.1.1(vitest@5.1.1))(esbuild@0.27.4)(jiti@2.7.0)(jsdom@29.0.2)(playwright@1.65.2)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.1(@types/node@26.6.11)(@vitest/browser-playwright@5.1.1)(@vitest/browser-preview@5.1.1)(@vitest/coverage-istanbul@5.1.1)(@vitest/ui@5.1.1(vitest@5.1.1))(jsdom@29.0.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.27.4)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(terser@5.51.4)(yaml@2.9.1))
 
   packages/@sprocketui-react/sprocketui-react-progress:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
-        version: 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state':
         specifier: 'catalog:'
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/types':
         specifier: 'catalog:'
-        version: 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto/assert':
         specifier: 1.1.0
         version: 1.1.0
@@ -481,13 +496,13 @@ importers:
         version: 2.3.0
       '@necto/dom':
         specifier: 'catalog:'
-        version: 1.15.0
+        version: 1.15.1
       '@necto/math':
         specifier: 1.1.1
         version: 1.1.1
       '@necto/mergers':
         specifier: 'catalog:'
-        version: 1.5.3(react@19.3.1)
+        version: 1.6.1
       '@necto/strings':
         specifier: 'catalog:'
         version: 1.10.2
@@ -497,9 +512,6 @@ importers:
       '@sprocketui-types/progress':
         specifier: workspace:*
         version: link:../../@sprocketui-types/sprocketui-types-progress
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.7
     devDependencies:
       '@codecov/rollup-plugin':
         specifier: 'catalog:'
@@ -542,31 +554,31 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
-        version: 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state':
         specifier: 'catalog:'
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/types':
         specifier: 'catalog:'
-        version: 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto/assert':
         specifier: 1.1.0
         version: 1.1.0
+      '@necto/dom':
+        specifier: 'catalog:'
+        version: 1.15.1
       '@necto/mergers':
         specifier: 'catalog:'
-        version: 1.5.3(react@19.3.1)
+        version: 1.6.1
       '@necto/strings':
         specifier: 'catalog:'
         version: 1.10.2
       '@sprocketui-types/tabs':
         specifier: workspace:*
         version: link:../../@sprocketui-types/sprocketui-types-tabs
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.7
     devDependencies:
       '@codecov/rollup-plugin':
         specifier: 'catalog:'
@@ -603,40 +615,37 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
-        version: 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/popper':
-        specifier: 0.11.3
-        version: 0.11.3(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.11.8
+        version: 0.11.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state':
         specifier: 'catalog:'
         version: 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/types':
         specifier: 'catalog:'
-        version: 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto/assert':
         specifier: 1.1.0
         version: 1.1.0
       '@necto/dom':
         specifier: 'catalog:'
-        version: 1.15.0
+        version: 1.15.1
       '@necto/mergers':
         specifier: 'catalog:'
-        version: 1.5.3(react@19.3.1)
+        version: 1.6.1
       '@necto/popper':
-        specifier: 0.6.1
-        version: 0.6.1
+        specifier: 0.6.3
+        version: 0.6.3
       '@necto/strings':
         specifier: 'catalog:'
         version: 1.10.2
       '@sprocketui-types/tooltip':
         specifier: workspace:*
         version: link:../../@sprocketui-types/sprocketui-types-tooltip
-      defu:
-        specifier: 'catalog:'
-        version: 6.1.7
     devDependencies:
       '@codecov/rollup-plugin':
         specifier: 'catalog:'
@@ -709,8 +718,8 @@ importers:
   packages/@sprocketui-types/sprocketui-types-popover:
     dependencies:
       '@necto/popper':
-        specifier: 0.6.1
-        version: 0.6.1
+        specifier: 0.6.3
+        version: 0.6.3
     devDependencies:
       typescript:
         specifier: ^7.0.2
@@ -741,8 +750,8 @@ importers:
   packages/@sprocketui-types/sprocketui-types-tooltip:
     dependencies:
       '@necto/popper':
-        specifier: 0.6.1
-        version: 0.6.1
+        specifier: 0.6.3
+        version: 0.6.3
 
   packages/@sprocketui/sprocketui-react:
     dependencies:
@@ -1294,8 +1303,8 @@ packages:
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
 
-  '@necto-react/components@3.8.0':
-    resolution: {integrity: sha512-x5Xgbn9xT3yxueC9m6iVyWCFYM/NIwU+pptcWzSnBseOqMHK+EnH3My1KqEEGlrZ+ndAVp37736xFpyoQCZj3g==}
+  '@necto-react/components@3.8.5':
+    resolution: {integrity: sha512-lalQLNo7O6LxaUIRQBg5tPpLHtSL32drg+FdvHZ4QuPdj/pHemU7sV+1QgUV+LhRZqPhiIvhAT37fLoQmR9oIg==}
     peerDependencies:
       '@types/react': 19.3.3
       react: ^19.2.7
@@ -1304,30 +1313,14 @@ packages:
       '@types/react':
         optional: true
 
-  '@necto-react/components@3.8.1':
-    resolution: {integrity: sha512-MWbo6me1pIM+EynflvP9a6nrb0B5fzluQRkPx5Z97sLV2y85y+IALZwpG9BSbbQUAOoCYZN+fWXq0AxjQ1onjQ==}
-    peerDependencies:
-      '@types/react': 19.3.3
-      react: ^19.2.7
-      react-dom: ^19.2.7
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-
-  '@necto-react/hooks@2.28.1':
-    resolution: {integrity: sha512-mffDDXVBpfkXKpQSM4V/u/MgL0iMTUizkz7K9lsScNRlqwb0UUcH3M0PnR1fvqzTigxI9Z1hMxXwer+D9j2byA==}
+  '@necto-react/hooks@3.1.0':
+    resolution: {integrity: sha512-AT+P2YNKhM1sOVQw1EEnbDVojsaWX1SmmLcCTqfbMrNuLo7V8/N1sko2puEE6oOegosyRq4uGin0wNa0bYHASg==}
     peerDependencies:
       react: ^19.2.7
       react-dom: ^19.2.7
 
-  '@necto-react/hooks@2.29.0':
-    resolution: {integrity: sha512-fZAFWJmCmrKEBmY5bSZtGb4JdENutyv5l7OatHkE3zAtgLmckFfGGFLbJB7C4SLFFY4LTZAFrlRQ8svmG77RyQ==}
-    peerDependencies:
-      react: ^19.2.7
-      react-dom: ^19.2.7
-
-  '@necto-react/popper@0.11.3':
-    resolution: {integrity: sha512-nwk5Kj2r2/S5950q/oeMfzoFKNPE8sQnOs5ol7D3O8AorB3Cmh2KivgZrTG1hih6fTx2sO8b7uWZUQvDyR5PvA==}
+  '@necto-react/popper@0.11.8':
+    resolution: {integrity: sha512-JaKd25YBy34s4eZEAXTJAAJ2tEnLiH2I2fJx4U8Xs9Em3U6d7NRO1PDVRwzYguUvUeFg78Udk6A136pwdCqqxA==}
     peerDependencies:
       react: ^19.2.7
       react-dom: ^19.2.7
@@ -1338,8 +1331,8 @@ packages:
       react: ^19.2.7
       react-dom: ^19.2.7
 
-  '@necto-react/types@2.6.0':
-    resolution: {integrity: sha512-TFIhSmipEzFMoV0NTGYce06s1f8NSxNoiGpTWjQB1mzFXxsRWTrqSB92QDGcHrN2vucxEvhTRUA+CMd1TjESpw==}
+  '@necto-react/types@2.7.0':
+    resolution: {integrity: sha512-iy7kd+L8LAxpJIF411bZUyMbWiSXKScZvB6RYRWl3th8Y3fzkaR6OXc56s490KYJCLwdNmHZ7Y2Tb8L1xAVGxw==}
     peerDependencies:
       react: ^19.2.7
       react-dom: ^19.2.7
@@ -1350,23 +1343,17 @@ packages:
   '@necto/constants@2.3.0':
     resolution: {integrity: sha512-MYKtSlgsN06Tl1zjYhoq6ujWhl+4u8EHlsMwLehGMkS4hvkirwiltxeczOo/Nf2wPBd9wdLgeEbEgisGfFnJ2Q==}
 
-  '@necto/cookie@1.1.5':
-    resolution: {integrity: sha512-WBZLrGittpJC9DeTXML/mQy9J3zRo8BfiMohqj7JYUW4seYZCLA/FAEkPMQZQUPLz3BADZ5FMFHq2gOqRNkrBQ==}
+  '@necto/cookie@1.1.7':
+    resolution: {integrity: sha512-qbeUbztqzdtu7NqHBnq0fCyBaAcKmYqOxSJUHl9GJUZZ/uoy+cyKjD4HnXW9mnQAqTo/ttBJNiPp0bwFS5jwaA==}
 
-  '@necto/cookie@1.1.6':
-    resolution: {integrity: sha512-hlDMIEIJW5Cms0nIxCYULOA+F7gxV2v/MmdalBg9BNnH0ETxcQu8n9lzhWdBs0Kmys68wwknbsqLi0+soER+YQ==}
+  '@necto/crypto@1.0.5':
+    resolution: {integrity: sha512-mZ+EtPJbixf60ko4DWqJG2bQv5fjvm02YM5W0cPy7mPSpn4MumIaFCQKlpGupJhbqB9CRTv+d73JkUyLm7/dkQ==}
 
-  '@necto/crypto@1.0.4':
-    resolution: {integrity: sha512-lz8s5SbaDrK9FAdhiyjhImxxoeNfAeumk4nMvwqoYQH4iQVQtqwTF2vT/z/QjX3zpr0bhxYUKxVDwwegdY9ExA==}
+  '@necto/dom@1.15.1':
+    resolution: {integrity: sha512-1H50pzI033PHhyZAlVH97C9VyMY8LD1G/gGyiAxz+2Xz75OgOl1jPh2pV6LaCb6w68a3VEy8fJr//42jY3hjkg==}
 
-  '@necto/dom@1.14.1':
-    resolution: {integrity: sha512-y9bhoN/MsAjE150fsgQ2lCaP4eiUiBptiRGAfg79U5wLmWzXe1un/JeCQq6c1topdwmWaP05a9/PsAdwj4L4ZA==}
-
-  '@necto/dom@1.15.0':
-    resolution: {integrity: sha512-md9O4D7lAHcGEhm5OpndARylKbABFYU9OWqxEpWtn1iLlWDSoyPi0A/j5RcQxnq+jRIKe6wYApBART4Tuo6fcA==}
-
-  '@necto/id@1.7.1':
-    resolution: {integrity: sha512-qnX8H3UajlNRNEOte6Nl+TWAEAlsZ+28SWzbeLazkRB8hbsABF0PSD9htRtbYzARTxdb/2TY7kJ+pso9TSUK/A==}
+  '@necto/id@1.7.2':
+    resolution: {integrity: sha512-RGg4IvPVBSwhgwlYLUSqBjq0x5c4w2muy9O0NB4xHLDnuGG4kuTOweVKs26RLPeBM+wSRjE2oMICevv/Y6e2Iw==}
 
   '@necto/idb@0.3.3':
     resolution: {integrity: sha512-JwPZ1AEDhcDmEOmwbd0EEtyZRU0Rr8elReXTE/qrEqvcxTbMLHaWul/JrAGRMTqbcrWbGwfN/ZduEgO87ACR8Q==}
@@ -1374,16 +1361,17 @@ packages:
   '@necto/math@1.1.1':
     resolution: {integrity: sha512-VTq4D84XitSTJcg5z9o87pbHsOTXRa2BBihm6ID5J43TpuK6OQRZrUJKh8q299cgFI9cBCIA21JXH8fs7/HutA==}
 
-  '@necto/mergers@1.5.3':
-    resolution: {integrity: sha512-yjO9T6Yi9+v/GQYTmTvbi0xQhw6TCdJxRgsm/KNhnnm6NECmweFWECRe1k6QnvhWLdfr50rKPZUTLErg03fR4g==}
-    peerDependencies:
-      react: ^19.2.7
+  '@necto/math@1.2.0':
+    resolution: {integrity: sha512-Ub9RmMgXbP39D7y1lxAwGjss/bYSJt/GJ9Lz+S0sg4R3DuWsuP3L7ovNq8rNqrovLMu8ZrTZULJp85up4m9F/w==}
+
+  '@necto/mergers@1.6.1':
+    resolution: {integrity: sha512-Sr1jTWEyJnBYoSMT/pRIKbdk39h+1/w7XwD6wzeOIXJqtC12mQM+29d+JWJKP1D9DJy9PyhgRJC8p4Z0B/PExQ==}
 
   '@necto/platform@1.5.3':
     resolution: {integrity: sha512-MPgmdRTUz7vMSaaWB24aWEVs8bn9oeLeFCWgyWLPim/6gnk4yKURucvb+fc1Ns6aDq70xBYpPyvNSxFP2EYN1A==}
 
-  '@necto/popper@0.6.1':
-    resolution: {integrity: sha512-F1G6Iaj7YPjzTuAZrbYxVE1dai+wiUgCTFOfSBBsp5jIf8hfgifUxsnnGhhT8lE9EHAVAwHY4oS/OBZCJWlkdA==}
+  '@necto/popper@0.6.3':
+    resolution: {integrity: sha512-YdmhNnB6JbuEmfdUYQEiaSKOsyG/nSPgJwzAH3BJz3qb7IoXBk21BMKNmJKqAt24tqKFFHPhkEhn0oVjiabWZA==}
 
   '@necto/state@0.0.5':
     resolution: {integrity: sha512-QVVTbt3Yphsma2qUkyJKuApyWScuDSwvygVzYdcxI2AVIp66GUIEeNjmRrsYIrJ70BEOC3SCuEYRUDlTtMwPZw==}
@@ -4898,73 +4886,44 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
 
-  '@necto-react/components@3.8.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@necto-react/components@3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@necto-react/hooks': 2.28.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto-react/hooks': 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state': 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto-react/types': 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto-react/types': 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto/constants': 2.3.0
-      '@necto/dom': 1.14.1
+      '@necto/dom': 1.15.1
       '@necto/strings': 1.10.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@necto-react/components@3.8.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@necto-react/hooks@3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@necto-react/hooks': 2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto-react/state': 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto-react/types': 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto/constants': 2.3.0
-      '@necto/dom': 1.15.0
-      '@necto/strings': 1.10.2
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    optionalDependencies:
-      '@types/react': 19.3.3
-
-  '@necto-react/hooks@2.28.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@necto-react/types': 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto/cookie': 1.1.5
-      '@necto/dom': 1.14.1
-      '@necto/id': 1.7.1
+      '@necto-react/types': 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto/cookie': 1.1.7
+      '@necto/dom': 1.15.1
+      '@necto/id': 1.7.2
       '@necto/idb': 0.3.3
-      '@necto/mergers': 1.5.3(react@19.3.1)
+      '@necto/math': 1.2.0
+      '@necto/mergers': 1.6.1
       '@necto/platform': 1.5.3
       '@necto/strings': 1.10.2
       '@necto/types': 1.4.1
-      defu: 6.1.7
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       std-env: 4.3.0
 
-  '@necto-react/hooks@2.29.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@necto-react/popper@0.11.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@necto-react/types': 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto/cookie': 1.1.6
-      '@necto/dom': 1.15.0
-      '@necto/id': 1.7.1
-      '@necto/idb': 0.3.3
-      '@necto/mergers': 1.5.3(react@19.3.1)
-      '@necto/platform': 1.5.3
-      '@necto/strings': 1.10.2
-      '@necto/types': 1.4.1
-      defu: 6.1.7
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      std-env: 4.3.0
-
-  '@necto-react/popper@0.11.3(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@necto-react/components': 3.8.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto-react/hooks': 2.28.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto-react/components': 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto-react/hooks': 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/state': 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto-react/types': 2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto/dom': 1.14.1
-      '@necto/mergers': 1.5.3(react@19.3.1)
-      '@necto/popper': 0.6.1
+      '@necto-react/types': 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@necto/dom': 1.15.1
+      '@necto/mergers': 1.6.1
+      '@necto/popper': 0.6.3
       '@necto/types': 1.4.1
       defu: 6.1.7
       react: 19.3.1
@@ -4978,7 +4937,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@necto-react/types@2.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@necto-react/types@2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -4987,44 +4946,30 @@ snapshots:
 
   '@necto/constants@2.3.0': {}
 
-  '@necto/cookie@1.1.5':
+  '@necto/cookie@1.1.7':
     dependencies:
       '@necto/constants': 2.3.0
-      '@necto/dom': 1.14.1
+      '@necto/dom': 1.15.1
       '@necto/strings': 1.10.2
 
-  '@necto/cookie@1.1.6':
+  '@necto/crypto@1.0.5':
+    dependencies:
+      '@necto/math': 1.2.0
+
+  '@necto/dom@1.15.1':
     dependencies:
       '@necto/constants': 2.3.0
-      '@necto/dom': 1.15.0
-      '@necto/strings': 1.10.2
-
-  '@necto/crypto@1.0.4':
-    dependencies:
-      '@necto/math': 1.1.1
-
-  '@necto/dom@1.14.1':
-    dependencies:
-      '@necto/constants': 2.3.0
-      '@necto/id': 1.7.1
+      '@necto/id': 1.7.2
       '@necto/platform': 1.5.3
       '@necto/strings': 1.10.2
       '@necto/types': 1.4.1
 
-  '@necto/dom@1.15.0':
-    dependencies:
-      '@necto/constants': 2.3.0
-      '@necto/id': 1.7.1
-      '@necto/platform': 1.5.3
-      '@necto/strings': 1.10.2
-      '@necto/types': 1.4.1
-
-  '@necto/id@1.7.1':
+  '@necto/id@1.7.2':
     dependencies:
       '@necto/assert': 1.1.0
       '@necto/constants': 2.3.0
-      '@necto/crypto': 1.0.4
-      '@necto/math': 1.1.1
+      '@necto/crypto': 1.0.5
+      '@necto/math': 1.2.0
 
   '@necto/idb@0.3.3': {}
 
@@ -5033,18 +4978,21 @@ snapshots:
       '@necto/assert': 1.1.0
       '@necto/constants': 2.3.0
 
-  '@necto/mergers@1.5.3(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-
-  '@necto/platform@1.5.3': {}
-
-  '@necto/popper@0.6.1':
+  '@necto/math@1.2.0':
     dependencies:
       '@necto/assert': 1.1.0
       '@necto/constants': 2.3.0
-      '@necto/dom': 1.14.1
-      '@necto/math': 1.1.1
+
+  '@necto/mergers@1.6.1': {}
+
+  '@necto/platform@1.5.3': {}
+
+  '@necto/popper@0.6.3':
+    dependencies:
+      '@necto/assert': 1.1.0
+      '@necto/constants': 2.3.0
+      '@necto/dom': 1.15.1
+      '@necto/math': 1.2.0
       '@necto/types': 1.4.1
 
   '@necto/state@0.0.5': {}

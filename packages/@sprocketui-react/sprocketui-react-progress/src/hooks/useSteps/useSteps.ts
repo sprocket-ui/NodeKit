@@ -10,10 +10,9 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { clamp } from '@necto/math';
 import { assert } from '@necto/assert';
-import { mergeProps } from '@necto/mergers';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useLocalState } from '@necto-react/state';
 import { useAriaProps, useLatestRef, useEventCallback } from '@necto-react/hooks';
 
@@ -50,7 +49,7 @@ export function useSteps(props: UseStepsOptions, state?: StepsStateInput): UseSt
 
     // Callbacks
     onChange
-  } = defu(props, {
+  } = mergeDefaults(props, {
     defaultValue: DEFAULT_STEPS_VALUE,
     completedLabel: DEFAULT_STEPS_COMPLETED_LABEL,
     orientation: DEFAULT_STEPS_ORIENTATION

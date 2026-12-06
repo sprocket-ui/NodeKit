@@ -11,7 +11,7 @@
 
 'use client';
 
-import { defu } from 'defu';
+import { mergeDefaults } from '@necto/mergers';
 import { assert } from '@necto/assert';
 import { kebabCase } from '@necto/strings';
 import { forwardRef, useContext } from 'react';
@@ -40,7 +40,7 @@ function StepsContentFn(props: StepsContentProps, ref: ForwardedRef<HTMLElement>
       : '[sprocket-react.progress] SPR0604: https://sprocketui.com/docs/errors?variant=react#SPR0604'
   );
 
-  const { as, slot, ...domProps } = defu(props, {
+  const { as, slot, ...domProps } = mergeDefaults(props, {
     as: DEFAULT_STEPS_CONTENT_TAG
   });
 

@@ -80,11 +80,9 @@ describe('Sprocket UI - SelectionIndicator', () => {
     const indicator = screen.getByTestId('indicator') as HTMLElement;
     // Hook measures via useLayoutEffect + ResizeObserver; values land async in browser mode.
     await waitFor(() => {
+      expect(indicator.style.getPropertyValue('--sprocket-selection-indicator-width')).toBeTruthy();
       expect(
-        indicator.style.getPropertyValue('--sprocketui-selection-indicator-width')
-      ).toBeTruthy();
-      expect(
-        indicator.style.getPropertyValue('--sprocketui-selection-indicator-height')
+        indicator.style.getPropertyValue('--sprocket-selection-indicator-height')
       ).toBeTruthy();
     });
   });
@@ -108,14 +106,14 @@ describe('Sprocket UI - SelectionIndicator', () => {
     const indicator = screen.getByTestId('indicator') as HTMLElement;
     let widthBefore = '';
     await waitFor(() => {
-      widthBefore = indicator.style.getPropertyValue('--sprocketui-selection-indicator-width');
+      widthBefore = indicator.style.getPropertyValue('--sprocket-selection-indicator-width');
       expect(widthBefore).toBeTruthy();
     });
 
     await user.click(screen.getByRole('tab', { name: 'B' }));
 
     await waitFor(() => {
-      const widthAfter = indicator.style.getPropertyValue('--sprocketui-selection-indicator-width');
+      const widthAfter = indicator.style.getPropertyValue('--sprocket-selection-indicator-width');
       expect(widthAfter).toBeTruthy();
       expect(widthAfter).not.toBe(widthBefore);
     });
@@ -152,7 +150,7 @@ describe('Sprocket UI - SelectionIndicator', () => {
       selectedValue: null,
       setSelectedValue: () => {},
       focusedKey: null,
-      setFocusedKey: () => {},
+      getItemProps: (key) => ({ 'data-key': String(key), tabIndex: -1 }),
       orientation: 'horizontal',
       activationMode: 'automatic',
       isDisabled: false,

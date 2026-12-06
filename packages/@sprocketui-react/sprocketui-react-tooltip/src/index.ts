@@ -6,15 +6,6 @@
  *
  */
 
-// Components
-export * from './components/Tooltip';
-export * from './components/TooltipTrigger';
-export * from './components/TooltipContent';
-export * from './components/TooltipArrow';
-
-// Hooks
-export * from './hooks/useTooltipTrigger';
-export * from './hooks/useTooltipContent';
-
-// Contexts
-export { TooltipContext, TooltipArrowContext } from './contexts';
+export * from './hooks';
+export * from './contexts';
+export * from './components';

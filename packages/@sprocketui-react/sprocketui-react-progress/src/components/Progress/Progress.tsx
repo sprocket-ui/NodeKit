@@ -8,11 +8,10 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { kebabCase } from '@necto/strings';
 import { useRef, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
-import { mergeProps, mergeRefs } from '@necto/mergers';
+import { mergeRefs, mergeProps, mergeDefaults } from '@necto/mergers';
 import { useContextProps, useRenderer } from '@necto-react/hooks';
 
 import { useProgress } from '../../hooks';
@@ -41,8 +40,8 @@ function ProgressFn(props: ProgressProps, ref: ForwardedRef<HTMLElement>): React
     context: ProgressContext as any
   });
 
-  const { slot, elementType } = defu(props, {
-    elementType: props.as ?? DEFAULT_PROGRESS_TAG
+  const { slot, elementType } = mergeDefaults(props, {
+    elementType: (props.as ?? DEFAULT_PROGRESS_TAG) as typeof props.elementType
   });
 
   const internalRef: RefObject<HTMLElement | null> = useRef<HTMLElement>(null);

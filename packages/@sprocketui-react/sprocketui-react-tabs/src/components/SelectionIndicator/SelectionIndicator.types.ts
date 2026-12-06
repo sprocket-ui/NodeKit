@@ -8,14 +8,13 @@
 
 import type { ElementType } from 'react';
 import type { RenderProps } from '@necto-react/types';
-import type { SelectionIndicatorMetrics } from '../../hooks/useSelectionIndicator';
+import type { SelectionIndicatorMetrics } from '../../hooks';
 
 /** Props for the SelectionIndicator component. */
-export interface SelectionIndicatorProps<T extends ElementType = 'div'>
-  extends RenderProps<{
-    isSelected: boolean;
-    selectedRect: SelectionIndicatorMetrics | null;
-  }> {
+export interface SelectionIndicatorProps<T extends ElementType = 'div'> extends RenderProps<{
+  isSelected: boolean;
+  selectedRect: SelectionIndicatorMetrics | null;
+}> {
   /** The element type to render as. @default 'div' */
   elementType?: T;
 

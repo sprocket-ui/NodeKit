@@ -11,9 +11,12 @@
 import { createContext } from 'react';
 
 import type { Context, RefObject } from 'react';
-import type { TooltipState } from '../types';
+import type { UseTooltipTriggerReturn } from '../hooks/useTooltipTrigger/useTooltipTrigger.types';
 
-export interface TooltipContextValue extends TooltipState {
+export interface TooltipContextValue extends Pick<
+  UseTooltipTriggerReturn,
+  'isOpen' | 'open' | 'close'
+> {
   triggerRef: RefObject<Element | null>;
   triggerProps: Record<string, any>;
   tooltipId?: string;

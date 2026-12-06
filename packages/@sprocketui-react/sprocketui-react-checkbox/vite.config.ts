@@ -54,7 +54,6 @@ export default defineConfig({
   // fails whatever tests are in flight.
   optimizeDeps: {
     include: [
-      'defu',
       '@necto/dom',
       '@necto/assert',
       '@necto/mergers',

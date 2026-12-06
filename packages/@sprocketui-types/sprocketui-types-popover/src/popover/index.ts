@@ -6,16 +6,4 @@
  *
  */
 
-export type {
-  PopoverMiddleware,
-  PopoverFlipOptions,
-  PopoverHideOptions,
-  PopoverSizeOptions,
-  PopoverArrowOptions,
-  PopoverShiftOptions,
-  PopoverOffsetOptions
-} from './middleware';
-export type { PopoverOptions } from './popover';
-export type { PopoverAutoUpdateOptions } from './auto-update';
-export type { PopoverStrategy, PopoverPlacement } from './placement';
-export type { PopoverPadding, PopoverRootBoundary, PopoverBoundary } from './boundary';
+export type { PopoverPlacement } from './placement';

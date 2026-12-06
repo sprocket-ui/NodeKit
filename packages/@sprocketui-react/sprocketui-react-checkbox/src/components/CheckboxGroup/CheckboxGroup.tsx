@@ -11,9 +11,8 @@
 
 'use client';
 
-import { defu } from 'defu';
 import { kebabCase } from '@necto/strings';
-import { mergeProps } from '@necto/mergers';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useMemo, forwardRef } from 'react';
 import { useRenderer } from '@necto-react/hooks';
 import { Primitive } from '@necto-react/components';
@@ -32,7 +31,7 @@ import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticCompone
  * Internal render function for the CheckboxGroup component.
  */
 function CheckboxGroupFn(props: CheckboxGroupProps, ref: ForwardedRef<HTMLElement>): ReactElement {
-  const { as, slot, state } = defu(props, {
+  const { as, slot, state } = mergeDefaults(props, {
     as: DEFAULT_CHECKBOX_GROUP_TAG
   });
 

@@ -8,16 +8,14 @@
 
 import type { ElementType } from 'react';
 import type { RenderProps } from '@necto-react/types';
-import type { UseInputProps } from '../../hooks/useInput';
+import type { UseInputProps } from '../../hooks';
 import type { InputOptions } from '@sprocketui-types/input';
 
 /**
  * Props for the Button component.
  */
 export interface InputProps
-  extends InputOptions<ElementType>,
-    RenderProps<any>,
-    UseInputProps<ElementType> {
+  extends InputOptions<ElementType>, RenderProps<any>, UseInputProps<ElementType> {
   // Slot values for React rendering.
   slot?: string | null;
 }

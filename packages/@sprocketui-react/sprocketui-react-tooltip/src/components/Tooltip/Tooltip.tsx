@@ -13,13 +13,12 @@ import { useMemo, useRef } from 'react';
 import { TooltipArrow } from '../TooltipArrow';
 import { TOOLTIP_NAME } from '../../constants';
 import { TooltipContext } from '../../contexts';
+import { useTooltipTrigger } from '../../hooks';
 import { TooltipContent } from '../TooltipContent';
 import { TooltipTrigger } from '../TooltipTrigger';
-import { useTooltipTrigger, useTooltipTriggerState } from '../../hooks/useTooltipTrigger';
 
-import type { RefObject, ReactElement } from 'react';
-import type { TooltipState } from '../../types';
 import type { TooltipProps } from './Tooltip.types';
+import type { RefObject, ReactElement } from 'react';
 
 /**
  * @internal
@@ -33,33 +32,31 @@ import type { TooltipProps } from './Tooltip.types';
 function TooltipFn(props: TooltipProps): ReactElement {
   const { children, closeOnContentHover = false, ...options } = props;
 
-  const state: TooltipState = useTooltipTriggerState(options);
   const isContentHoveredRef: RefObject<boolean> = useRef(false);
   const triggerRef: RefObject<Element | null> = useRef<Element | null>(null);
 
-  const { triggerProps, tooltipProps } = useTooltipTrigger(
+  const { open, close, isOpen, triggerProps, tooltipProps } = useTooltipTrigger(
     options,
-    state,
     triggerRef,
     closeOnContentHover ? isContentHoveredRef : undefined
   );
 
   const contextValue = useMemo(
     () => ({
+      open,
+      close,
+      isOpen,
       triggerRef,
       triggerProps,
-      open: state.open,
-      close: state.close,
-      isOpen: state.isOpen,
       tooltipId: tooltipProps.id,
       isContentHoveredRef: closeOnContentHover ? isContentHoveredRef : undefined
     }),
     [
+      open,
+      close,
+      isOpen,
       triggerRef,
       triggerProps,
-      state.open,
-      state.close,
-      state.isOpen,
       tooltipProps.id,
       closeOnContentHover,
       isContentHoveredRef

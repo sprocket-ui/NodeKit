@@ -33,7 +33,11 @@ function ToggleButtonFn(
   props: ToggleButtonProps,
   ref: ForwardedRef<HTMLButtonElement>
 ): ReactElement | null {
-  [props, ref] = useContextProps({ props, ref, context: ToggleButtonContext as any });
+  [props, ref] = useContextProps({
+    ref,
+    props,
+    context: ToggleButtonContext as any
+  });
 
   const {
     buttonProps,
@@ -46,6 +50,10 @@ function ToggleButtonFn(
     elementType,
     isFocusVisible
   } = useToggleButton(props, ref as any);
+
+  const toggleButtonId: string = useId({
+    defaultId: buttonProps.id
+  });
 
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
@@ -70,7 +78,7 @@ function ToggleButtonFn(
       as={elementType}
       {...renderProps}
       {...mergeProps(buttonProps)}
-      id={useId({ defaultId: buttonProps.id })}
+      id={toggleButtonId}
       slot={props.slot || undefined}
     >
       {renderProps.children}

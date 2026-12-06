@@ -9,12 +9,27 @@ import { env } from 'node:process';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
+import { codecovRollupPlugin } from '@codecov/rollup-plugin';
 import { playwright } from 'vite-plus/test/browser-playwright';
 
 export default defineConfig({
   plugins: [react()],
   pack: {
-    entry: ['src/index.ts']
+    entry: ['src/index.ts'],
+    plugins: [
+      codecovRollupPlugin({
+        enableBundleAnalysis: env.CODECOV_TOKEN !== undefined,
+        bundleName: '@sprocketui-react/popover',
+        uploadToken: env.CODECOV_TOKEN,
+        telemetry: false
+      })
+    ],
+    define: {
+      __DEV__: 'process.env.NODE_ENV !== "production"'
+    }
+  },
+  define: {
+    __DEV__: 'true'
   },
   test: {
     globals: true,

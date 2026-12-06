@@ -6,6 +6,6 @@
  *
  */
 
+export * from './hooks';
 export * from './contexts';
-export * from './hooks/useInput';
-export * from './components/Input';
+export * from './components';

@@ -10,13 +10,13 @@
 
 import { assert } from '@necto/assert';
 import { kebabCase } from '@necto/strings';
-import { mergeProps } from '@necto/mergers';
 import { useContext, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 import { useContextProps, useRenderer } from '@necto-react/hooks';
 
+import { useTabPanel } from '../../hooks';
 import { TAB_PANEL_NAME } from '../../constants';
-import { useTabPanel } from '../../hooks/useTabPanel';
 import { TabPanelContext, TabListStateContext } from '../../contexts';
 
 import type {
@@ -26,7 +26,7 @@ import type {
   RefAttributes,
   ForwardRefExoticComponent
 } from 'react';
-import type { TabsState } from '../../types';
+import type { TabsState } from '../../hooks';
 import type { TabPanelProps } from './TabPanel.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
 
@@ -49,13 +49,14 @@ function TabPanelFn(props: TabPanelProps, ref: ForwardedRef<HTMLElement>): React
       : '[sprocket-react.tabs] SPR0102: https://sprocketui.com/docs/errors?variant=react#SPR0102'
   );
 
-  const { forceMount = false } = props;
-  // Exclude value from props spread since useRenderer expects string id, but TabPanel uses Key value
-  const { value: _value, ...renderableProps } = props;
+  const { slot, forceMount } = mergeDefaults(props, {
+    forceMount: false
+  });
+
   const { tabPanelProps, elementType, isSelected } = useTabPanel(props, state);
 
   const renderProps: UseRendererReturn = useRenderer({
-    ...renderableProps,
+    ...(props as any),
     values: {
       isSelected
     },
@@ -75,7 +76,7 @@ function TabPanelFn(props: TabPanelProps, ref: ForwardedRef<HTMLElement>): React
       as={elementType}
       {...renderProps}
       {...mergeProps(tabPanelProps)}
-      slot={props.slot || undefined}
+      slot={slot || undefined}
     >
       {renderProps.children}
     </Primitive>

@@ -14,7 +14,7 @@ import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
 import { LABEL_NAME } from '../../constants';
-import { useLabel } from '../../hooks/useLabel/useLabel';
+import { useLabel } from '../../hooks';
 import { LabelContext } from '../../contexts/LabelContext';
 
 import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticComponent } from 'react';

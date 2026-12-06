@@ -6,4 +6,4 @@
  *
  */
 
-export type { AutoUpdateOptions as PopoverAutoUpdateOptions } from '@necto/popper';
+export * from './Input';

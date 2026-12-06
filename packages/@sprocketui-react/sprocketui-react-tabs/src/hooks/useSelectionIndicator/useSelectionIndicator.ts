@@ -8,8 +8,10 @@
 
 'use client';
 
+import { toPx } from '@necto/dom';
+import { useEffect, useCallback } from 'react';
 import { useLocalState } from '@necto-react/state';
-import { useCallback, useLayoutEffect, useEffect } from 'react';
+import { useResizeObserver, useIsomorphicLayoutEffect } from '@necto-react/hooks';
 
 import type {
   SelectionIndicatorMetrics,
@@ -17,6 +19,7 @@ import type {
   UseSelectionIndicatorReturn
 } from './useSelectionIndicator.types';
 import type { CSSProperties } from 'react';
+import type { LocalStateResult } from '@necto-react/state';
 
 export function useSelectionIndicator(
   options: UseSelectionIndicatorOptions
@@ -24,7 +27,8 @@ export function useSelectionIndicator(
   const { state, tabListRef } = options;
 
   const isSelected: boolean = state.selectedValue != null;
-  const metricsState = useLocalState<SelectionIndicatorMetrics | null>(null);
+  const metricsState: LocalStateResult<SelectionIndicatorMetrics | null> =
+    useLocalState<SelectionIndicatorMetrics | null>(null);
 
   const measure: () => void = useCallback((): void => {
     const container: HTMLElement | null = tabListRef.current;
@@ -43,8 +47,8 @@ export function useSelectionIndicator(
       return;
     }
 
-    const containerRect: DOMRect = container.getBoundingClientRect();
     const tabRect: DOMRect = tabElement.getBoundingClientRect();
+    const containerRect: DOMRect = container.getBoundingClientRect();
 
     metricsState.set({
       x: tabRect.left - containerRect.left,
@@ -54,33 +58,26 @@ export function useSelectionIndicator(
     });
   }, [tabListRef, state.selectedValue]);
 
-  useLayoutEffect((): void => measure(), [measure]);
+  useIsomorphicLayoutEffect((): void => measure(), [measure]);
 
-  useEffect(() => {
-    const container: HTMLElement | null = tabListRef.current;
+  const containerState: LocalStateResult<HTMLElement | null> = useLocalState<HTMLElement | null>(
+    null
+  );
 
-    if (!container || typeof ResizeObserver === 'undefined') {
-      return;
-    };
-
-    const observer = new ResizeObserver((): void => {
-      measure();
-    });
-
-    observer.observe(container);
-
-    return (): void => {
-      observer.disconnect();
-    };
+  useEffect((): void => {
+    containerState.set(tabListRef.current);
+    measure();
   }, [tabListRef, measure]);
 
+  useResizeObserver(containerState.value, measure);
+
   const indicatorStyle: CSSProperties = metricsState.value
-    ? {
-        '--sprocketui-selection-indicator-x': `${metricsState.value.x}px`,
-        '--sprocketui-selection-indicator-y': `${metricsState.value.y}px`,
-        '--sprocketui-selection-indicator-width': `${metricsState.value.width}px`,
-        '--sprocketui-selection-indicator-height': `${metricsState.value.height}px`
-      } as CSSProperties
+    ? ({
+        '--sprocket-selection-indicator-x': toPx(metricsState.value.x),
+        '--sprocket-selection-indicator-y': toPx(metricsState.value.y),
+        '--sprocket-selection-indicator-width': toPx(metricsState.value.width),
+        '--sprocket-selection-indicator-height': toPx(metricsState.value.height)
+      } as CSSProperties)
     : {};
 
   const selectionIndicatorProps: Record<string, any> = {
