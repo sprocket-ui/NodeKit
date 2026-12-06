@@ -1,5 +1,18 @@
 # @sprocketui/react
 
+## 0.2.29
+
+### Patch Changes
+
+- Updated dependencies [bf0d49b]
+- Updated dependencies [bf0d49b]
+- Updated dependencies [bf0d49b]
+  - @sprocketui-react/button@1.2.24
+  - @sprocketui-react/input@1.1.5
+  - @sprocketui-react/label@1.1.5
+  - @sprocketui-react/tabs@2.0.0
+  - @sprocketui-react/tooltip@2.0.0
+
 ## 0.2.28
 
 ### Patch Changes

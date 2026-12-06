@@ -1,5 +1,13 @@
 # @sprocketui-react/input
 
+## 1.1.5
+
+### Patch Changes
+
+- bf0d49b: Default options are now filled in with `mergeDefaults` from `@necto/mergers` in place of `defu`, which is no longer a dependency. Input and label gained `hooks`, `components` and `contexts` index files; the exported names are unchanged.
+- Updated dependencies [bf0d49b]
+  - @sprocketui-types/input@1.1.1
+
 ## 1.1.4
 
 ### Patch Changes
