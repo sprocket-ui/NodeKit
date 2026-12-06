@@ -73,6 +73,11 @@ jobs:
         env:
           NPM_TOKEN: ''
           NPM_CONFIG_PROVENANCE: true
+          # .npmrc ignores .pnpmfile.cjs, so that the lockfile carries no
+          # checksum for it and Renovate's lockfiles install cleanly. Publishing
+          # is the one place the file is needed: its hook strips devDependencies
+          # and scripts from each package as it is packed.
+          npm_config_ignore_pnpmfile: false
           NPM_CONFIG_ACCESS: public
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
 
