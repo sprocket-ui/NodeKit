@@ -7,3 +7,9 @@
  */
 
 import '@testing-library/jest-dom/vitest';
+
+import { beforeEach } from 'vite-plus/test';
+
+beforeEach((): void => {
+  (globalThis as any).IS_REACT_ACT_ENVIRONMENT = false;
+});

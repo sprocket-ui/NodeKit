@@ -9,7 +9,7 @@ import '@testing-library/jest-dom';
 
 import { Button } from '@sprocketui-react/button';
 import userEvent from '@testing-library/user-event';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, test, vi } from 'vite-plus/test';
 
 import type { AnchorHTMLAttributes } from 'react';
@@ -111,8 +111,11 @@ describe('Sprocket UI - Button', () => {
     const stateOn = button.getAttribute('data-sprocket-state') ?? '';
     expect(typeof stateOn).toBe('string');
 
+    // The hover state is cleared on a timer, so it may land just after the event.
     await user.unhover(button);
-    expect(button.getAttribute('data-sprocket-state') ?? '').not.toMatch(/\bhover\b/);
+    await waitFor(() =>
+      expect(button.getAttribute('data-sprocket-state') ?? '').not.toMatch(/\bhover\b/)
+    );
   });
 
   test('sets data-sprocket-state to focus-visible when focused via keyboard', async () => {

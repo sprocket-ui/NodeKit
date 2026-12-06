@@ -6,3 +6,9 @@
  */
 
 // oxlint-disable typescript/no-explicit-any -- Explicit any is okay here.
+
+import { beforeEach } from 'vite-plus/test';
+
+beforeEach((): void => {
+  (globalThis as any).IS_REACT_ACT_ENVIRONMENT = false;
+});
