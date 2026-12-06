@@ -9,11 +9,12 @@
 'use client';
 
 import { forwardRef } from 'react';
+import { kebabCase } from '@necto/strings';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
 import { LABEL_NAME } from '../../constants';
-import { useLabel } from '../../hooks/useLabel/useLabel';
+import { useLabel } from '../../hooks';
 import { LabelContext } from '../../contexts/LabelContext';
 
 import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticComponent } from 'react';
@@ -37,7 +38,7 @@ function LabelFn(props: LabelProps, ref: ForwardedRef<HTMLLabelElement>): ReactE
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
     values: {},
-    defaultClassName: `__sprocket:=[${LABEL_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(LABEL_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })

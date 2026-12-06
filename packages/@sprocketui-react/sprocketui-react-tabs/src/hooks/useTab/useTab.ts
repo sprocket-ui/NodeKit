@@ -16,14 +16,11 @@ import {
   useFocusable,
   useAriaProps
 } from '@necto-react/hooks';
-import { defu } from 'defu';
-import { useCallback } from 'react';
-import { mergeProps } from '@necto/mergers';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 
-import { generateId } from '../../utils';
 import { DEFAULT_TAB_TAG } from '../../constants';
 
-import type { TabsState } from '../../types';
+import type { TabsState } from '../useTabList/useTabList.types';
 import type { UseTabOptions, UseTabReturn } from './useTab.types';
 import type { Key, ElementType, RefObject, AriaAttributes } from 'react';
 
@@ -44,33 +41,33 @@ export function useTab<T extends ElementType = typeof DEFAULT_TAB_TAG>(
     onPressStart,
     onPressEnd,
     onPressUp,
-    onPressChange,
-  } = defu(options, {
+    onPressChange
+  } = mergeDefaults(options, {
     isDisabled: false,
-    elementType: options.elementType || options.as || DEFAULT_TAB_TAG
+    elementType: (options.elementType || options.as || DEFAULT_TAB_TAG) as T
   });
 
-  // Keep useId unconditional so React's hook order stays stable on renders.
-  // Don't inline it into `value ?? useId({})`, that would call hook conditionally.
   const autoId: string = useId({});
   const resolvedValue: Key = value ?? autoId;
 
   const isSelected: boolean = resolvedValue === state.selectedValue;
   const isDisabled: boolean = isDisabledProp || state.isValueDisabled(resolvedValue);
 
-  const tabId: string = generateId(state, resolvedValue, 'tab');
-  const tabPanelId: string = generateId(state, resolvedValue, 'tabpanel');
+  const idKey: string = String(resolvedValue).replace(/\s+/g, '');
+
+  const tabId: string = `${state.id}-tab-${idKey}`;
+  const tabPanelId: string = `${state.id}-tabpanel-${idKey}`;
 
   const { hoverProps, isHovered } = useHover({ isDisabled });
   const { focusableProps } = useFocusable({ isDisabled } as any, ref);
   const { focusProps, isFocused, isFocusVisible } = useFocusRing({ autoFocus });
-  const ariaProps: AriaAttributes = useAriaProps({ isSelected, isDisabled });
 
-  const onTabFocus = useCallback((): void => {
-    if (!isDisabled) {
-      state.setFocusedKey(resolvedValue);
-    }
-  }, [state, resolvedValue, isDisabled]);
+  const ariaProps: AriaAttributes = useAriaProps({
+    isSelected,
+    isDisabled
+  });
+
+  const itemProps: Record<string, any> = state.getItemProps(resolvedValue);
 
   const { pressProps, isPressed } = usePress({
     ref,
@@ -108,14 +105,10 @@ export function useTab<T extends ElementType = typeof DEFAULT_TAB_TAG>(
       id: tabId,
       role: 'tab',
       'data-value': String(resolvedValue),
-      'data-key': String(resolvedValue),
+      'data-key': itemProps['data-key'],
       'aria-controls': isSelected ? tabPanelId : undefined,
-      tabIndex: isDisabled
-        ? undefined
-        : (value == state.focusedKey || (state.focusedKey == null && isSelected))
-          ? 0
-          : -1,
-      onFocus: onTabFocus,
+      tabIndex: isDisabled ? undefined : itemProps.tabIndex,
+      onFocus: isDisabled ? undefined : itemProps.onFocus,
       'data-hover': isHovered ? 'true' : undefined,
       'data-focus': isFocused ? 'true' : undefined,
       'data-focus-visible': isFocusVisible ? 'true' : undefined,
@@ -137,6 +130,6 @@ export function useTab<T extends ElementType = typeof DEFAULT_TAB_TAG>(
     isFocused,
     resolvedValue,
     isFocusVisible,
-    elementType: elementType as T,
+    elementType: elementType as T
   };
 }

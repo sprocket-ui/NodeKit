@@ -10,106 +10,150 @@
 
 'use client';
 
-import { mergeProps } from '@necto/mergers';
-import { useHover, useFocusable, useId, getInteractionModality } from '@necto-react/hooks';
-import { useCallback, useEffect, useMemo } from 'react';
+import {
+  useId,
+  useHover,
+  useFocusable,
+  useHoverGroup,
+  useEventCallback,
+  getInteractionModality
+} from '@necto-react/hooks';
+import { useMemo, useEffect } from 'react';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
+
+import {
+  TOOLTIP_HOVER_GROUP,
+  TOOLTIP_TRIGGER_DELAY,
+  TOOLTIP_TRIGGER_COOLDOWN
+} from '../../constants';
 
 import type { RefObject } from 'react';
-import type { TooltipState } from '../../types';
-import type { UseTooltipTriggerOptions, UseTooltipTriggerReturn } from './useTooltipTrigger.types';
+import type { UseTooltipTriggerReturn, UseTooltipTriggerOptions } from './useTooltipTrigger.types';
 
 /**
- * Hook for the TooltipTrigger component.
- * Handles hover, focus, and keyboard interactions for showing/hiding the tooltip.
+ * Hook for the trigger of a tooltip. It holds the tooltip's open state, with
+ * its open and close delays, and handles the hover, focus and keyboard
+ * interactions that show and hide it.
  *
- * @param options - Configuration options for the trigger.
- * @param state - The tooltip open/close state.
+ * @param props - Configuration options for the trigger.
  * @param ref - Ref to the trigger element.
- * @param isContentHoveredRef - Optional ref tracking content hover state.
- * @returns Props for the trigger element and tooltip element.
+ * @param isContentHoveredRef - Optional ref tracking whether the content is hovered.
+ * @returns Props for the trigger and tooltip elements, and the open state.
  */
 export function useTooltipTrigger(
-  options: UseTooltipTriggerOptions,
-  state: TooltipState,
+  props: UseTooltipTriggerOptions,
   ref: RefObject<any>,
   isContentHoveredRef?: RefObject<boolean>
 ): UseTooltipTriggerReturn {
-  const { isDisabled = false, trigger = 'hover', shouldCloseOnPress = true } = options;
+  const {
+    delay,
+    trigger,
+    closeDelay,
+    isDisabled,
+    defaultOpen,
+    shouldCloseOnPress,
+    isOpen: controlledOpen,
+
+    // Callbacks
+    onOpenChange
+  } = mergeDefaults(props, {
+    trigger: 'hover',
+    isDisabled: false,
+    defaultOpen: false,
+    shouldCloseOnPress: true,
+    delay: TOOLTIP_TRIGGER_DELAY,
+    closeDelay: TOOLTIP_TRIGGER_COOLDOWN
+  });
 
   const tooltipId: string = useId();
 
+  const { open, close, isOpen } = useHoverGroup({
+    delay,
+    closeDelay,
+    defaultOpen,
+    onOpenChange,
+    isOpen: controlledOpen,
+    group: TOOLTIP_HOVER_GROUP,
+    cooldown: TOOLTIP_TRIGGER_COOLDOWN
+  });
+
   const { hoverProps } = useHover({
     isDisabled,
-    onHoverStart() {
-      if (trigger === 'focus') {
-        return;
+    onHoverStart(): void {
+      if (trigger !== 'focus') {
+        open();
       }
-
-      state.open();
     },
-    onHoverEnd() {
-      if (trigger === 'focus') {
-        return;
+    onHoverEnd(): void {
+      if (trigger !== 'focus' && !isContentHoveredRef?.current) {
+        close();
       }
-
-      if (isContentHoveredRef?.current) {
-        return;
-      }
-      state.close();
     }
   });
 
   const { focusableProps } = useFocusable(
     {
       isDisabled,
-      onFocus() {
-        if (getInteractionModality() !== 'pointer') {
-          state.open(true);
+      onFocus(event?: { target?: EventTarget | null }): void {
+        const target = event?.target as Element | null | undefined;
+
+        const isFocusVisible: boolean =
+          typeof target?.matches === 'function'
+            ? target.matches(':focus-visible')
+            : getInteractionModality() !== 'pointer';
+
+        if (isFocusVisible) {
+          open(true);
         }
       },
-      onBlur() {
-        state.close(true);
+      onBlur(): void {
+        close(true);
       }
     } as any,
     ref
   );
 
-  const onPressStart = useCallback((): void => {
-    if (!shouldCloseOnPress) return;
-    state.close(true);
-  }, [shouldCloseOnPress, state]);
+  const onPressStart = useEventCallback((): void => {
+    if (shouldCloseOnPress) {
+      close(true);
+    }
+  });
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape' && state.isOpen) {
-        e.stopPropagation();
-        state.close(true);
+    if (!isOpen) {
+      return;
+    }
+
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        close(true);
       }
     };
 
-    if (state.isOpen) {
-      document.addEventListener('keydown', onKeyDown, true);
-      return (): void => document.removeEventListener('keydown', onKeyDown, true);
-    }
-  }, [state]);
+    document.addEventListener('keydown', onKeyDown, true);
 
-  const triggerProps = useMemo(
+    return (): void => document.removeEventListener('keydown', onKeyDown, true);
+  }, [isOpen, close]);
+
+  const triggerProps: Record<string, any> = useMemo(
     () =>
       mergeProps(focusableProps, hoverProps, {
-        'aria-describedby': state.isOpen ? tooltipId : undefined,
+        'aria-describedby': isOpen ? tooltipId : undefined,
+        'data-necto-hover-group': TOOLTIP_HOVER_GROUP,
         onPointerDown: onPressStart,
         onKeyDown: onPressStart
       }),
-    [focusableProps, hoverProps, state.isOpen, tooltipId, onPressStart]
+    [focusableProps, hoverProps, isOpen, tooltipId, onPressStart]
   );
 
-  const tooltipProps = useMemo(() => ({ id: tooltipId }), [tooltipId]);
+  const tooltipProps: Record<string, any> = useMemo(() => ({ id: tooltipId }), [tooltipId]);
 
-  return useMemo(
-    () => ({
-      triggerProps,
-      tooltipProps
-    }),
-    [triggerProps, tooltipProps]
-  );
+  return {
+    open,
+    close,
+    isOpen,
+    triggerProps,
+    tooltipProps
+  } satisfies UseTooltipTriggerReturn;
 }

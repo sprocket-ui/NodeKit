@@ -16,11 +16,11 @@ import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
 import { INPUT_NAME } from '../../constants';
 import { InputContext } from '../../contexts';
-import { useInput } from '../../hooks/useInput';
+import { useInput } from '../../hooks';
 
-import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticComponent } from 'react';
 import type { InputProps } from './Input.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
+import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticComponent } from 'react';
 
 /**
  * @internal
@@ -61,7 +61,7 @@ function InputFn(props: InputProps, ref: ForwardedRef<HTMLInputElement>): ReactE
       isRequired,
       isInvalid
     },
-    defaultClassName: `__sprocket:=[${INPUT_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(INPUT_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })

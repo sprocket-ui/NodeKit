@@ -6,7 +6,9 @@
  *
  */
 
-export const DEFAULT_TAB_TAG = 'div' as const;
+import { HTMLElements } from '@necto/dom';
+
+export const DEFAULT_TAB_TAG: keyof HTMLElementTagNameMap = HTMLElements.Div;
 
 export const TAB_NAME = 'Tab' as const;
 export const TABS_NAME = 'Tabs' as const;

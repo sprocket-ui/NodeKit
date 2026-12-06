@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vite-plus/test';
-import { renderHook, act } from '@testing-library/react';
 import { useRef } from 'react';
 import { useTabList } from '@sprocketui-react/tabs';
+import { renderHook, act } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 describe('Sprocket UI - useTabList', () => {
   test('returns state, elementType, and tabListProps', () => {
@@ -132,14 +132,14 @@ describe('Sprocket UI - useTabList', () => {
     expect(result.current.state.isValueDisabled('anything')).toBe(true);
   });
 
-  test('setFocusedKey updates state.focusedKey', () => {
+  test('focusing a tab updates state.focusedKey', () => {
     const { result } = renderHook(() => {
       const ref = useRef<HTMLElement>(null);
       return useTabList({}, ref);
     });
 
     act(() => {
-      result.current.state.setFocusedKey('k1');
+      result.current.state.getItemProps('k1').onFocus();
     });
 
     expect(result.current.state.focusedKey).toBe('k1');

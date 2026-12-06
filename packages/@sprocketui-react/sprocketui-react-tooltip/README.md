@@ -46,14 +46,13 @@ export function SaveButton() {
 
 ```tsx
 import { useRef } from 'react';
-import { useTooltipTrigger, useTooltipTriggerState } from '@sprocketui-react/tooltip';
+import { useTooltipTrigger } from '@sprocketui-react/tooltip';
 
 export function CustomTooltip() {
   const ref = useRef<HTMLButtonElement>(null);
   const options = { delay: 200, closeDelay: 100 };
 
-  const state = useTooltipTriggerState(options);
-  const { triggerProps, tooltipProps } = useTooltipTrigger(options, state, ref);
+  const { triggerProps, tooltipProps, isOpen } = useTooltipTrigger(options, ref);
 
   return (
     <>
@@ -61,7 +60,7 @@ export function CustomTooltip() {
         Save
       </button>
 
-      {state.isOpen && <span {...tooltipProps}>Saves your changes</span>}
+      {isOpen && <span {...tooltipProps}>Saves your changes</span>}
     </>
   );
 }

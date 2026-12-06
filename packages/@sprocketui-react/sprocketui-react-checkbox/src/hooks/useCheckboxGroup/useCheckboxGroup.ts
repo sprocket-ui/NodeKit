@@ -6,46 +6,178 @@
  *
  */
 
-import { defu } from 'defu';
-import { mergeProps } from '@necto/mergers';
-import { useFocusWithin } from "@necto-react/hooks";
-import { filterDOMProps } from '@necto/dom';
+'use client';
 
-import type { RefObject} from 'react';
+import { useCallback } from 'react';
+import { assert } from '@necto/assert';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
+import { useLocalState } from '@necto-react/state';
+import { useAriaProps, useLatestRef, useFocusWithin, useEventCallback } from '@necto-react/hooks';
 
+import type {
+  UseCheckboxGroupReturn,
+  UseCheckboxGroupOptions,
+  CheckboxGroupStateInput
+} from './useCheckboxGroup.types';
+import type { RefObject, AriaAttributes } from 'react';
+import type { LocalStateResult } from '@necto-react/state';
+
+/**
+ * React hook that provides the props and state for a group of checkboxes that
+ * share one list of selected values.
+ *
+ * @param {UseCheckboxGroupOptions} props - The props for configuring the group's state and behavior.
+ * @param {CheckboxGroupStateInput} [state] - Selection state to use in place of the hook's own.
+ *   Only `value` and `set` are read, so any necto state or a plain `{ value, set }` works.
+ * @returns {UseCheckboxGroupReturn} Props for the group element, and the group's current state.
+ */
 export function useCheckboxGroup(
   props: UseCheckboxGroupOptions,
-  ref: RefObject<any>
+  state?: CheckboxGroupStateInput
 ): UseCheckboxGroupReturn {
   const {
+    id,
+    name,
+    form,
+    isInvalid,
     isDisabled,
+    isReadOnly,
+    isRequired,
+    defaultValue,
+    value: controlledValue,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    'aria-errormessage': ariaErrorMessage,
 
     // Callbacks
     onBlur,
-    OnFocus,
+    onFocus,
+    onChange,
     onFocusChange
-  } = defu(props);
+  } = mergeDefaults(props, {
+    isInvalid: false,
+    isDisabled: props.disabled ?? false,
+    isRequired: props.required ?? false,
+    isReadOnly: props.readOnly ?? false
+  });
+
+  const isControlled: boolean = controlledValue !== undefined;
+
+  const controlledState: LocalStateResult<boolean> = useLocalState(isControlled);
+
+  assert(
+    !!state || controlledState.value === isControlled,
+    __DEV__
+      ? '[sprocket-react.checkbox] SPR0703: CheckboxGroup changed from ' +
+          `${controlledState.value ? 'controlled' : 'uncontrolled'} to ` +
+          `${isControlled ? 'controlled' : 'uncontrolled'}. ` +
+          'Use either "value" or "defaultValue" for the lifetime of the component.'
+      : '[sprocket-react.checkbox] SPR0703: https://sprocketui.com/docs/errors?variant=react#SPR0703'
+  );
+
+  const valueState: LocalStateResult<string[]> = useLocalState<string[]>(defaultValue ?? []);
+
+  const value: readonly string[] = state
+    ? state.value
+    : isControlled
+      ? (controlledValue as string[])
+      : valueState.value;
+
+  const latestValue: RefObject<readonly string[]> = useLatestRef<readonly string[]>(value);
+
+  const setValue = useEventCallback((next: string[]): void => {
+    if (isDisabled || isReadOnly) {
+      return;
+    }
+
+    latestValue.current = next;
+
+    if (state) {
+      state.set(next);
+    } else if (!isControlled) {
+      valueState.set(next);
+    }
+
+    onChange?.(next);
+  });
+
+  const isSelected = useCallback((item: string): boolean => value.includes(item), [value]);
+
+  const addValue = useEventCallback((item: string): void => {
+    if (!latestValue.current.includes(item)) {
+      setValue([...latestValue.current, item]);
+    }
+  });
+
+  const removeValue = useEventCallback((item: string): void => {
+    if (latestValue.current.includes(item)) {
+      setValue(latestValue.current.filter((selected: string): boolean => selected !== item));
+    }
+  });
+
+  const toggleValue = useEventCallback((item: string): void =>
+    latestValue.current.includes(item) ? removeValue(item) : addValue(item)
+  );
 
   const { focusWithinProps } = useFocusWithin({
     onBlurWithin: onBlur,
-    onFocusWithin: OnFocus,
+    onFocusWithin: onFocus,
     onFocusWithinChange: onFocusChange
   });
 
-  let additionalProps: Record<string, unknown> = {
-    role: 'group',
-    'aria-disabled': isDisabled || undefined,
-    ...focusWithinProps
-  }
+  const ariaProps: AriaAttributes = useAriaProps({
+    isInvalid,
+    isDisabled,
+    isReadOnly,
+    isRequired,
+    label: ariaLabel,
+    labelledBy: ariaLabelledBy,
+    describedBy: ariaDescribedBy,
+    errorMessage: ariaErrorMessage
+  });
 
-  const checkboxGroupProps: Record<string, any> = mergeProps({
-    additionalProps,
-    filterDOMProps(props, {
-      allowLabelableProps: true
-    })
+  const states = {
+    disabled: isDisabled,
+    readonly: isReadOnly,
+    invalid: isInvalid,
+    required: isRequired
+  } as const;
+
+  const activeStates: string[] = Object.entries(states)
+    .filter(([, on]) => on)
+    .map(([key]) => key);
+
+  const dataAttributes: Record<string, string | undefined> = Object.fromEntries(
+    Object.entries(states).map(([key, on]) => [`data-${key}`, on ? 'true' : undefined])
+  );
+
+  dataAttributes['data-sprocket-state'] =
+    activeStates.length > 0 ? activeStates.join(' ') : undefined;
+
+  const checkboxGroupProps: Record<string, any> = mergeProps(
+    focusWithinProps,
+    ariaProps,
+    dataAttributes,
+    {
+      id,
+      role: 'group'
+    }
   );
 
   return {
+    name,
+    form,
+    value,
+    setValue,
+    addValue,
+    isSelected,
+    removeValue,
+    toggleValue,
+    isInvalid,
+    isDisabled,
+    isReadOnly,
+    isRequired,
     checkboxGroupProps
-  }
+  } satisfies UseCheckboxGroupReturn;
 }

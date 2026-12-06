@@ -7,10 +7,5 @@
  */
 
 export { useTooltipTrigger } from './useTooltipTrigger';
-export { useTooltipTriggerState } from './useTooltipTriggerState';
 
-export type {
-  UseTooltipTriggerOptions,
-  UseTooltipTriggerStateReturn,
-  UseTooltipTriggerReturn
-} from './useTooltipTrigger.types';
+export type { UseTooltipTriggerOptions, UseTooltipTriggerReturn } from './useTooltipTrigger.types';

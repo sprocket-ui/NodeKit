@@ -8,12 +8,11 @@
 
 import type { ElementType } from 'react';
 import type { RenderProps } from '@necto-react/types';
-import type { UseTabsOptions } from '../../hooks/useTabs';
+import type { UseTabsOptions } from '../../hooks';
 
 /** Props for the Tabs component. */
 export interface TabsProps<T extends ElementType = 'div'>
-  extends UseTabsOptions<T>,
-    RenderProps<{ orientation: string }> {
+  extends UseTabsOptions<T>, RenderProps<{ orientation: string }> {
   /** Slot name for context props. */
   slot?: string | null;
 }

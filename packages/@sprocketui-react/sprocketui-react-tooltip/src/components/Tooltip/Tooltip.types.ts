@@ -7,10 +7,10 @@
  */
 
 import type { ReactNode } from 'react';
-import type { UseTooltipTriggerOptions } from '../../hooks/useTooltipTrigger';
+import type { UseTooltipTriggerOptions } from '../../hooks';
 
 /** Props for the Tooltip component. */
 export interface TooltipProps extends UseTooltipTriggerOptions {
-	/** The tooltip trigger and content elements. */
-	children: ReactNode;
+  /** The tooltip trigger and content elements. */
+  children: ReactNode;
 }

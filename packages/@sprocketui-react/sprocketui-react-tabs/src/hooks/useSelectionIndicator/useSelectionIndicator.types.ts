@@ -7,7 +7,7 @@
  */
 
 import type { CSSProperties, RefObject } from 'react';
-import type { TabsState } from '../../types';
+import type { TabsState } from '../useTabList/useTabList.types';
 
 export interface SelectionIndicatorMetrics {
   x: number;

@@ -9,15 +9,13 @@
 import type { ElementType } from 'react';
 import type { RenderProps } from '@necto-react/types';
 import type { LabelOptions } from '@sprocketui-types/label';
-import type { UseLabelProps } from '../../hooks/useLabel/useLabel.types';
+import type { UseLabelProps } from '../../hooks';
 
 /**
  * Props for the Label component.
  */
 export interface LabelProps
-  extends LabelOptions<ElementType>,
-    RenderProps<any>,
-    UseLabelProps<ElementType> {
+  extends LabelOptions<ElementType>, RenderProps<any>, UseLabelProps<ElementType> {
   // Slot values for React rendering.
   slot?: string | null;
 }

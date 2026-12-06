@@ -6,9 +6,9 @@
  *
  */
 
-import { createContext } from "react";
+import { createContext } from 'react';
 
 import type { Context } from 'react';
-import type { TabsState } from '../types';
+import type { TabsState } from '../hooks/useTabList/useTabList.types';
 
 export const TabListStateContext: Context<TabsState | null> = createContext<TabsState | null>(null);

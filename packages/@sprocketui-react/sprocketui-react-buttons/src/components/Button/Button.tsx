@@ -12,13 +12,14 @@
 'use client';
 
 import { forwardRef } from 'react';
+import { kebabCase } from '@necto/strings';
 import { mergeProps } from '@necto/mergers';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
+import { useButton } from '../../hooks';
 import { BUTTON_NAME } from '../../constants';
 import { ButtonContext } from '../../contexts';
-import { useButton } from '../../hooks/useButton';
 
 import type { ButtonProps } from './Button.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
@@ -34,7 +35,11 @@ import type { ForwardedRef, ReactElement, RefAttributes, ForwardRefExoticCompone
  * @returns {ReactElement | null} The rendered button element or null.
  */
 function ButtonFn(props: ButtonProps, ref: ForwardedRef<HTMLButtonElement>): ReactElement | null {
-  [props, ref] = useContextProps({ props, ref, context: ButtonContext as any });
+  [props, ref] = useContextProps({
+    ref,
+    props,
+    context: ButtonContext as any
+  });
 
   const {
     buttonProps,
@@ -47,17 +52,21 @@ function ButtonFn(props: ButtonProps, ref: ForwardedRef<HTMLButtonElement>): Rea
     isFocusVisible
   } = useButton(props, ref as any);
 
+  const buttonId: string = useId({
+    defaultId: buttonProps.id
+  });
+
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
     values: {
       isHovered,
       isPressed,
       isFocused,
-      isFocusVisible,
+      isPending,
       isDisabled,
-      isPending
+      isFocusVisible
     },
-    defaultClassName: `__sprocket:=[${BUTTON_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(BUTTON_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
@@ -70,7 +79,7 @@ function ButtonFn(props: ButtonProps, ref: ForwardedRef<HTMLButtonElement>): Rea
       {...renderProps}
       {...mergeProps(buttonProps)}
       slot={props.slot || undefined}
-      id={useId({ defaultId: buttonProps.id })}
+      id={buttonId}
     >
       {renderProps.children}
     </Primitive>

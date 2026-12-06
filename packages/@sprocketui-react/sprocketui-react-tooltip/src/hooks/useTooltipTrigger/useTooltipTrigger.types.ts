@@ -8,8 +8,6 @@
  *
  */
 
-import type { TooltipState } from '../../types';
-
 /** Options for useTooltipTrigger hook. */
 export interface UseTooltipTriggerOptions {
   /** Whether the tooltip trigger is disabled. */
@@ -40,9 +38,6 @@ export interface UseTooltipTriggerOptions {
   onOpenChange?: (isOpen: boolean) => void;
 }
 
-/** Return value from useTooltipTriggerState hook. */
-export type UseTooltipTriggerStateReturn = TooltipState;
-
 /** Return value from useTooltipTrigger hook. */
 export type UseTooltipTriggerReturn = Readonly<{
   /** Props to spread on the trigger element. */
@@ -50,4 +45,13 @@ export type UseTooltipTriggerReturn = Readonly<{
 
   /** Props to spread on the tooltip element (contains the id). */
   tooltipProps: Record<string, any>;
+
+  /** Whether the tooltip is currently open. */
+  isOpen: boolean;
+
+  /** Open the tooltip. Pass immediate to skip warmup delay. */
+  open: (immediate?: boolean) => void;
+
+  /** Close the tooltip. Pass immediate to skip close delay. */
+  close: (immediate?: boolean) => void;
 }>;

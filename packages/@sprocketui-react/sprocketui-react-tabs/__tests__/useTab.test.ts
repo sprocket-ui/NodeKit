@@ -5,10 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vite-plus/test';
-import { renderHook, act } from '@testing-library/react';
 import { useRef } from 'react';
 import { useTab } from '@sprocketui-react/tabs';
+import { renderHook, act } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 import type { Key } from 'react';
 import type { TabsState } from '@sprocketui-react/tabs';
@@ -16,18 +16,24 @@ import type { TabsState } from '@sprocketui-react/tabs';
 function makeState(overrides: Partial<TabsState> = {}): TabsState {
   const setSelected = vi.fn();
   const setFocused = vi.fn();
-  return {
+  const state: TabsState = {
     id: 'tabs-test',
     selectedValue: null,
     setSelectedValue: setSelected as (v: Key) => void,
     focusedKey: null,
-    setFocusedKey: setFocused as (k: Key | null) => void,
+    getItemProps: (key: Key) => ({
+      'data-key': String(key),
+      tabIndex: key === (state.focusedKey ?? state.selectedValue) ? 0 : -1,
+      onFocus: (): void => setFocused(key)
+    }),
     orientation: 'horizontal',
     activationMode: 'automatic',
     isDisabled: false,
     isValueDisabled: () => false,
     ...overrides
   };
+
+  return state;
 }
 
 describe('Sprocket UI - useTab', () => {

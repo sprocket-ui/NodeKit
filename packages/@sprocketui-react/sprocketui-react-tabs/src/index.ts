@@ -6,29 +6,6 @@
  *
  */
 
-// Components
-export * from './components/Tab';
-export * from './components/Tabs';
-export * from './components/TabList';
-export * from './components/TabPanel';
-export * from './components/TabPanels';
-export * from './components/SelectionIndicator';
-
-// Hooks
-export * from './hooks/useTab';
-export * from './hooks/useTabs';
-export * from './hooks/useTabList';
-export * from './hooks/useTabPanel';
-export * from './hooks/useSelectionIndicator';
-
-// Contexts
-export {
-  TabContext,
-  TabsContext,
-  TabListContext,
-  TabPanelContext,
-  TabPanelsContext,
-  TabListStateContext,
-  TabListRefContext,
-  SelectionIndicatorContext
-} from './contexts';
+export * from './hooks';
+export * from './contexts';
+export * from './components';

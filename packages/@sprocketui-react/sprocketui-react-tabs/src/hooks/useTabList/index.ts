@@ -8,4 +8,4 @@
 
 export { useTabList } from './useTabList';
 
-export type { UseTabListOptions, UseTabListReturn } from './useTabList.types';
+export type { TabsState, UseTabListOptions, UseTabListReturn } from './useTabList.types';

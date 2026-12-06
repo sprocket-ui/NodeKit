@@ -17,10 +17,9 @@ import {
   useAriaProps,
   useEffectEvent
 } from '@necto-react/hooks';
-import { defu } from 'defu';
-import { mergeProps } from '@necto/mergers';
 import { useLocalState } from '@necto-react/state';
 import { HTMLElements, filterDOMProps } from '@necto/dom';
+import { mergeProps, mergeDefaults } from '@necto/mergers';
 
 import {
   DEFAULT_INPUT_TAG,
@@ -60,18 +59,19 @@ export function useInput<T extends ElementType = typeof DEFAULT_INPUT_TAG>(
     onFocus,
     onChange,
     onValueChange
-  } = defu(props, {
+  } = mergeDefaults(props, {
     isDisabled: false,
     isReadOnly: false,
     isRequired: false,
     clearable: false,
-    as: DEFAULT_INPUT_TAG,
-    elementType: props.elementType || props.as || DEFAULT_INPUT_TAG
+    as: DEFAULT_INPUT_TAG as T,
+    elementType: (props.elementType || props.as || DEFAULT_INPUT_TAG) as T
   });
 
   const internalValue: LocalStateResult<string | number | readonly string[]> = useLocalState(
     defaultValue ?? ''
   );
+
   const isControlled: boolean = controlledValue !== undefined;
   const value: string | number | readonly string[] | undefined = isControlled
     ? controlledValue

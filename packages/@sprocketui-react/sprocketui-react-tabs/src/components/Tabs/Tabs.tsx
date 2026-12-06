@@ -8,6 +8,7 @@
 
 'use client';
 
+import { kebabCase } from '@necto/strings';
 import { forwardRef, useRef } from 'react';
 import { mergeProps } from '@necto/mergers';
 import { Primitive } from '@necto-react/components';
@@ -18,8 +19,7 @@ import { TabList } from '../TabList';
 import { TabPanel } from '../TabPanel';
 import { TabPanels } from '../TabPanels';
 import { TABS_NAME } from '../../constants';
-import { useTabs } from '../../hooks/useTabs';
-import { useTabList } from '../../hooks/useTabList';
+import { useTabs, useTabList } from '../../hooks';
 import { SelectionIndicator } from '../SelectionIndicator';
 import { TabsContext, TabListStateContext } from '../../contexts';
 
@@ -38,10 +38,7 @@ import type { UseRendererReturn } from '@necto-react/hooks';
  * @internal
  * Internal render function for the Tabs component.
  */
-function TabsFn(
-  props: TabsProps,
-  ref: ForwardedRef<HTMLElement>
-): ReactElement | null {
+function TabsFn(props: TabsProps, ref: ForwardedRef<HTMLElement>): ReactElement | null {
   [props, ref] = useContextProps({
     props,
     ref,
@@ -58,7 +55,7 @@ function TabsFn(
     values: {
       orientation: contextValue.orientation ?? 'horizontal'
     },
-    defaultClassName: `__sprocket:=[${TABS_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(TABS_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
@@ -88,9 +85,7 @@ function TabsFn(
 export const Tabs: ForwardRefExoticComponent<
   Omit<TabsProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>
 > & {
-  Root: ForwardRefExoticComponent<
-    Omit<TabsProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>
-  >;
+  Root: ForwardRefExoticComponent<Omit<TabsProps<ElementType>, 'ref'> & RefAttributes<HTMLElement>>;
   List: typeof TabList;
   Tab: typeof Tab;
   Panel: typeof TabPanel;

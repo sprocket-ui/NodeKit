@@ -7,7 +7,7 @@
  */
 
 import type { Key, ElementType } from 'react';
-import type { TabsOrientation, TabsActivationMode } from '../../types';
+import type { TabsOrientation, TabsActivationMode } from '@sprocketui-types/tabs';
 
 /** Options for useTabs hook. */
 export interface UseTabsOptions<T extends ElementType = 'div'> {

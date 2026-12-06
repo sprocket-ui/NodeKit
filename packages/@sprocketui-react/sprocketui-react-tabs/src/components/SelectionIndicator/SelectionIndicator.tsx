@@ -9,11 +9,13 @@
 'use client';
 
 import { assert } from '@necto/assert';
+import { kebabCase } from '@necto/strings';
+import { mergeDefaults } from '@necto/mergers';
 import { useContext, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer } from '@necto-react/hooks';
 
-import { useSelectionIndicator } from '../../hooks/useSelectionIndicator';
+import { useSelectionIndicator } from '../../hooks';
 import { SELECTION_INDICATOR_NAME, DEFAULT_TAB_TAG } from '../../constants';
 import { SelectionIndicatorContext, TabListStateContext, TabListRefContext } from '../../contexts';
 
@@ -25,8 +27,8 @@ import type {
   RefAttributes,
   ForwardRefExoticComponent
 } from 'react';
-import type { TabsState } from '../../types';
 import type { UseRendererReturn } from '@necto-react/hooks';
+import type { TabsState } from '../../hooks';
 import type { SelectionIndicatorProps } from './SelectionIndicator.types';
 
 /**
@@ -61,17 +63,11 @@ function SelectionIndicatorFn(
       : '[sprocket-react.tabs] SPR0105: https://sprocketui.com/docs/errors?variant=react#SPR0105'
   );
 
-  const {
-    elementType = props.as ?? DEFAULT_TAB_TAG,
-    slot,
-    as: _as,
-    className: _className,
-    style: _style,
-    children: _children,
-    ...domProps
-  } = props;
+  const { slot, elementType, ...domProps } = mergeDefaults(props, {
+    elementType: (props.as ?? DEFAULT_TAB_TAG) as typeof props.elementType
+  });
 
-  const { isSelected, metrics, indicatorStyle, selectionIndicatorProps } = useSelectionIndicator({
+  const { metrics, isSelected, indicatorStyle, selectionIndicatorProps } = useSelectionIndicator({
     state,
     tabListRef
   });
@@ -82,7 +78,7 @@ function SelectionIndicatorFn(
       isSelected,
       selectedRect: metrics
     },
-    defaultClassName: `__sprocket:=[${SELECTION_INDICATOR_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(SELECTION_INDICATOR_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style),
       ...indicatorStyle
@@ -92,11 +88,11 @@ function SelectionIndicatorFn(
   return (
     <Primitive
       ref={ref}
-      as={elementType}
       aria-hidden="true"
-      {...domProps}
+      {...(domProps as any)}
       {...renderProps}
       {...selectionIndicatorProps}
+      as={elementType}
       slot={slot || undefined}
     >
       {renderProps.children}

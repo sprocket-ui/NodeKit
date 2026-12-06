@@ -6,11 +6,12 @@
  */
 
 import '@testing-library/jest-dom';
+
 import { createRef, useState } from 'react';
-import { Input, InputContext } from '@sprocketui-react/input';
-import { describe, expect, test, vi } from 'vite-plus/test';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
+import { Input, InputContext } from '@sprocketui-react/input';
 
 describe('Sprocket UI - Input', () => {
   test('render input with default states', () => {
@@ -20,8 +21,7 @@ describe('Sprocket UI - Input', () => {
     expect(input).toBeInstanceOf(HTMLInputElement);
     // `data-sprocket-state` is always rendered; empty when no states are active.
     expect(input.getAttribute('data-sprocket-state')).toBe('');
-    expect(input.className).toContain('sprocket');
-    expect(input.className).toContain('input');
+    expect(input).toHaveClass('__sprocket:=[input]');
     expect(input.getAttribute('id')).toMatch(/^necto-/);
   });
 

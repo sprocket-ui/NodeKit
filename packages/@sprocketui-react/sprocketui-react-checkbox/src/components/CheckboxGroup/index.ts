@@ -6,3 +6,11 @@
  *
  */
 
+export { CheckboxGroup, CheckboxGroup as SprocketCheckboxGroup } from './CheckboxGroup';
+
+export type {
+  CheckboxGroupProps,
+  CheckboxGroupProps as SprocketCheckboxGroupProps,
+  CheckboxGroupRenderProps,
+  CheckboxGroupRenderProps as SprocketCheckboxGroupRenderProps
+} from './CheckboxGroup.types';

@@ -12,13 +12,14 @@
 'use client';
 
 import { forwardRef } from 'react';
+import { kebabCase } from '@necto/strings';
 import { mergeProps } from '@necto/mergers';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
+import { useToggleButton } from '../../hooks';
 import { TOGGLE_BUTTON_NAME } from '../../constants';
 import { ToggleButtonContext } from '../../contexts';
-import { useToggleButton } from '../../hooks/useToggleButton';
 
 import type { UseRendererReturn } from '@necto-react/hooks';
 import type { ToggleButtonProps } from './ToggleButton.types';
@@ -32,7 +33,11 @@ function ToggleButtonFn(
   props: ToggleButtonProps,
   ref: ForwardedRef<HTMLButtonElement>
 ): ReactElement | null {
-  [props, ref] = useContextProps({ props, ref, context: ToggleButtonContext as any });
+  [props, ref] = useContextProps({
+    ref,
+    props,
+    context: ToggleButtonContext as any
+  });
 
   const {
     buttonProps,
@@ -46,6 +51,10 @@ function ToggleButtonFn(
     isFocusVisible
   } = useToggleButton(props, ref as any);
 
+  const toggleButtonId: string = useId({
+    defaultId: buttonProps.id
+  });
+
   const renderProps: UseRendererReturn = useRenderer({
     ...props,
     values: {
@@ -57,7 +66,7 @@ function ToggleButtonFn(
       isPending,
       isSelected
     },
-    defaultClassName: `__sprocket:=[${TOGGLE_BUTTON_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(TOGGLE_BUTTON_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
@@ -69,7 +78,7 @@ function ToggleButtonFn(
       as={elementType}
       {...renderProps}
       {...mergeProps(buttonProps)}
-      id={useId({ defaultId: buttonProps.id })}
+      id={toggleButtonId}
       slot={props.slot || undefined}
     >
       {renderProps.children}

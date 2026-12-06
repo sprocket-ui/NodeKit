@@ -6,10 +6,11 @@
  */
 
 import '@testing-library/jest-dom';
+
 import { Tabs } from '@sprocketui-react/tabs';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, test, vi } from 'vite-plus/test';
 import { render, screen } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 function renderTabsWithValues({
   defaultSelectedValue = 'one',
@@ -285,6 +286,77 @@ describe('Sprocket UI - Tabs', () => {
       await user.keyboard('{ArrowRight}');
 
       expect(screen.getByRole('tab', { name: 'Tab Three' })).toHaveFocus();
+    });
+
+    test('arrow keys select a tab whose value is a number, and report the number', async () => {
+      const user = userEvent.setup();
+      const onSelectionChange = vi.fn();
+
+      render(
+        <Tabs defaultSelectedValue={1} onSelectionChange={onSelectionChange}>
+          <Tabs.List aria-label="Numbers">
+            <Tabs.Tab value={1}>First</Tabs.Tab>
+            <Tabs.Tab value={2}>Second</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel value={1}>Panel 1</Tabs.Panel>
+          <Tabs.Panel value={2}>Panel 2</Tabs.Panel>
+        </Tabs>
+      );
+
+      await user.click(screen.getByRole('tab', { name: 'First' }));
+      await user.keyboard('{ArrowRight}');
+
+      expect(onSelectionChange).toHaveBeenLastCalledWith(2);
+      expect(screen.getByRole('tab', { name: 'Second' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByText('Panel 2')).toBeVisible();
+    });
+
+    test('arrow keys change which tab is shown as selected, not just focused', async () => {
+      const user = userEvent.setup();
+      const onSelectionChange = vi.fn();
+      renderTabsWithValues({ onSelectionChange });
+
+      await user.click(screen.getByRole('tab', { name: 'Tab One' }));
+      onSelectionChange.mockClear();
+      await user.keyboard('{ArrowRight}');
+
+      expect(screen.getByRole('tab', { name: 'Tab Two' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('tab', { name: 'Tab One' })).not.toHaveAttribute(
+        'aria-selected',
+        'true'
+      );
+      expect(onSelectionChange).toHaveBeenCalledTimes(1);
+      expect(onSelectionChange).toHaveBeenCalledWith('two');
+
+      await user.keyboard('{ArrowLeft}');
+
+      expect(screen.getByRole('tab', { name: 'Tab One' })).toHaveAttribute('aria-selected', 'true');
+    });
+
+    test('Escape leaves the selected tab alone and is not swallowed', async () => {
+      const user = userEvent.setup();
+      const onKeyDown = vi.fn((event: { defaultPrevented: boolean }) => event.defaultPrevented);
+
+      render(
+        // The wrapper stands in for a dialog that closes on Escape.
+        // oxlint-disable-next-line jsx-a11y/no-static-element-interactions
+        <div onKeyDown={onKeyDown}>
+          <Tabs defaultSelectedValue="one">
+            <Tabs.List aria-label="Sample tabs">
+              <Tabs.Tab value="one">Tab One</Tabs.Tab>
+              <Tabs.Tab value="two">Tab Two</Tabs.Tab>
+            </Tabs.List>
+          </Tabs>
+        </div>
+      );
+
+      await user.click(screen.getByRole('tab', { name: 'Tab One' }));
+      onKeyDown.mockClear();
+      await user.keyboard('{Escape}');
+
+      expect(screen.getByRole('tab', { name: 'Tab One' })).toHaveAttribute('aria-selected', 'true');
+      expect(onKeyDown).toHaveBeenCalledTimes(1);
+      expect(onKeyDown).toHaveReturnedWith(false);
     });
 
     test('automatic activation mode selects tab on focus change', async () => {
@@ -572,5 +644,36 @@ describe('Sprocket UI - Tabs', () => {
       expect(screen.queryByText('Panel1')).not.toBeInTheDocument();
       expect(screen.queryByText('Panel2')).not.toBeInTheDocument();
     });
+  });
+
+  test('SPR0101: throws when a Tab is rendered outside a TabList', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() => render(<Tabs.Tab value="a">A</Tabs.Tab>)).toThrow(
+      '[sprocket-react.tabs] SPR0101: Tab must be used within a TabList'
+    );
+
+    vi.restoreAllMocks();
+  });
+
+  test('each part has a kebab-case default class name', () => {
+    render(
+      <Tabs defaultSelectedValue="a">
+        <Tabs.List aria-label="classes">
+          <Tabs.Tab value="a">A</Tabs.Tab>
+          <Tabs.Indicator data-testid="indicator" />
+        </Tabs.List>
+        <Tabs.Panels data-testid="panels">
+          <Tabs.Panel value="a">Panel</Tabs.Panel>
+        </Tabs.Panels>
+      </Tabs>
+    );
+
+    expect(screen.getByRole('tablist').parentElement).toHaveClass('__sprocket:=[tabs]');
+    expect(screen.getByRole('tablist')).toHaveClass('__sprocket:=[tab-list]');
+    expect(screen.getByRole('tab', { name: 'A' })).toHaveClass('__sprocket:=[tab]');
+    expect(screen.getByTestId('panels')).toHaveClass('__sprocket:=[tab-panels]');
+    expect(screen.getByRole('tabpanel')).toHaveClass('__sprocket:=[tab-panel]');
+    expect(screen.getByTestId('indicator')).toHaveClass('__sprocket:=[selection-indicator]');
   });
 });

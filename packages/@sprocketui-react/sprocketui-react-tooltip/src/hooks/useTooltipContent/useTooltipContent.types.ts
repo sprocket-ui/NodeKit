@@ -63,6 +63,9 @@ export type UseTooltipContentReturn<T extends ElementType = 'div'> = Readonly<{
   /** Whether popper has calculated the position. */
   isPositioned: boolean;
 
+  /** Whether the trigger is out of view: off screen, or scrolled out of a scrolling ancestor. */
+  isReferenceHidden: boolean;
+
   /** Transition styles for enter/exit animation. */
   transitionStyles: CSSProperties;
 

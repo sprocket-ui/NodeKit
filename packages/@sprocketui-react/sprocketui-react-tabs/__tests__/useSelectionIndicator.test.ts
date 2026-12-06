@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vite-plus/test';
-import { renderHook } from '@testing-library/react';
 import { useRef } from 'react';
+import { renderHook } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { useSelectionIndicator } from '@sprocketui-react/tabs';
 
 import type { Key } from 'react';
@@ -19,7 +19,7 @@ function makeState(overrides: Partial<TabsState> = {}): TabsState {
     selectedValue: null,
     setSelectedValue: vi.fn() as (v: Key) => void,
     focusedKey: null,
-    setFocusedKey: vi.fn() as (k: Key | null) => void,
+    getItemProps: (key: Key) => ({ 'data-key': String(key), tabIndex: -1 }),
     orientation: 'horizontal',
     activationMode: 'automatic',
     isDisabled: false,
@@ -169,10 +169,10 @@ describe('Sprocket UI - useSelectionIndicator', () => {
     });
 
     expect(result.current.indicatorStyle).toMatchObject({
-      '--sprocketui-selection-indicator-x': '100px',
-      '--sprocketui-selection-indicator-y': '0px',
-      '--sprocketui-selection-indicator-width': '60px',
-      '--sprocketui-selection-indicator-height': '40px'
+      '--sprocket-selection-indicator-x': '100px',
+      '--sprocket-selection-indicator-y': '0px',
+      '--sprocket-selection-indicator-width': '60px',
+      '--sprocket-selection-indicator-height': '40px'
     });
   });
 

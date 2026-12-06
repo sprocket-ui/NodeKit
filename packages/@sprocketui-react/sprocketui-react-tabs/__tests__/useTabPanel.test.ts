@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import { describe, expect, test, vi } from 'vite-plus/test';
 import { renderHook } from '@testing-library/react';
 import { useTabPanel } from '@sprocketui-react/tabs';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 import type { Key } from 'react';
 import type { TabsState } from '@sprocketui-react/tabs';
@@ -18,7 +18,7 @@ function makeState(overrides: Partial<TabsState> = {}): TabsState {
     selectedValue: null,
     setSelectedValue: vi.fn() as (v: Key) => void,
     focusedKey: null,
-    setFocusedKey: vi.fn() as (k: Key | null) => void,
+    getItemProps: (key: Key) => ({ 'data-key': String(key), tabIndex: -1 }),
     orientation: 'horizontal',
     activationMode: 'automatic',
     isDisabled: false,

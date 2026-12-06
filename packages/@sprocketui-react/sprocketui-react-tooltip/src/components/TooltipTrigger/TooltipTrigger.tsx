@@ -16,8 +16,8 @@ import { TooltipContext } from '../../contexts';
 import { TOOLTIP_TRIGGER_NAME } from '../../constants';
 
 import type { RefObject, ReactElement } from 'react';
-import type { TooltipContextValue } from '../../contexts/TooltipContext';
 import type { TooltipTriggerProps } from './TooltipTrigger.types';
+import type { TooltipContextValue } from '../../contexts/TooltipContext';
 
 /**
  * @internal
@@ -69,7 +69,12 @@ function TooltipTriggerFn(props: TooltipTriggerProps): ReactElement {
       : '[sprocket-react.tooltip] SPR0202: https://sprocketui.com/docs/errors?variant=react#SPR0202'
   );
 
-  return cloneElement(children, mergeProps(mergedProps, { ref: setRef }));
+  return cloneElement(
+    children,
+    mergeProps(mergedProps, {
+      ref: setRef
+    })
+  );
 }
 
 /**

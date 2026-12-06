@@ -9,13 +9,14 @@
 'use client';
 
 import { assert } from '@necto/assert';
+import { kebabCase } from '@necto/strings';
 import { mergeProps } from '@necto/mergers';
 import { useContext, forwardRef } from 'react';
 import { Primitive } from '@necto-react/components';
 import { useContextProps, useRenderer, useId } from '@necto-react/hooks';
 
+import { useTab } from '../../hooks';
 import { TAB_NAME } from '../../constants';
-import { useTab } from '../../hooks/useTab/useTab';
 import { TabContext, TabListStateContext } from '../../contexts';
 
 import type {
@@ -26,7 +27,7 @@ import type {
   ForwardRefExoticComponent
 } from 'react';
 import type { TabProps } from './Tab.types';
-import type { TabsState } from '../../types';
+import type { TabsState } from '../../hooks';
 import type { UseRendererReturn } from '@necto-react/hooks';
 
 /**
@@ -69,7 +70,7 @@ function TabFn(props: TabProps, ref: ForwardedRef<HTMLElement>): ReactElement | 
       isDisabled,
       isSelected
     },
-    defaultClassName: `__sprocket:=[${TAB_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(TAB_NAME)}]`,
     style: (values: any) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })

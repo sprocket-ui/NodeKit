@@ -8,25 +8,18 @@
 // oxlint-disable react-hooks/rules-of-hooks -- Internal Fn pattern, called via forwardRef.
 // oxlint-disable typescript/no-explicit-any -- Polymorphic component requires any.
 
-/**
- * Copyright (c) Corinvo, LLC. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- *
- */
-
 'use client';
 
 import { assert } from '@necto/assert';
+import { kebabCase } from '@necto/strings';
 import { mergeProps } from '@necto/mergers';
-import { Primitive } from '@necto-react/components';
 import { useRenderer } from '@necto-react/hooks';
 import { PopperPortal } from '@necto-react/popper';
+import { Primitive } from '@necto-react/components';
 import { useContext, useMemo, forwardRef } from 'react';
 
+import { useTooltipContent } from '../../hooks';
 import { TOOLTIP_CONTENT_NAME } from '../../constants';
-import { useTooltipContent } from '../../hooks/useTooltipContent';
 import { TooltipContext, TooltipArrowContext } from '../../contexts';
 
 import type {
@@ -36,8 +29,8 @@ import type {
   RefAttributes,
   ForwardRefExoticComponent
 } from 'react';
-import type { TooltipContentProps } from './TooltipContent.types';
 import type { UseRendererReturn } from '@necto-react/hooks';
+import type { TooltipContentProps } from './TooltipContent.types';
 
 /**
  * @internal
@@ -59,19 +52,20 @@ function TooltipContentFn(
   const { slot, ...restProps } = props;
 
   const {
-    contentProps,
-    elementType,
-    isHovered,
-    isMounted,
-    isPositioned,
     refs,
-    arrowRef,
     arrowX,
     arrowY,
+    arrowRef,
+    isHovered,
+    isMounted,
+    elementType,
+    contentProps,
+    isPositioned,
     floatingStyles,
     finalPlacement,
     getFloatingProps,
-    transitionStyles
+    transitionStyles,
+    isReferenceHidden
   } = useTooltipContent(
     {
       ...restProps,
@@ -101,16 +95,22 @@ function TooltipContentFn(
       isOpen: context.isOpen,
       isHovered
     },
-    defaultClassName: `__sprocket:=[${TOOLTIP_CONTENT_NAME.toLowerCase()}]`,
+    defaultClassName: `__sprocket:=[${kebabCase(TOOLTIP_CONTENT_NAME)}]`,
     style: (values) => ({
       ...(props.style instanceof Function ? props.style(values) : props.style)
     })
   });
 
-  // Use isMounted for transition support, fall back to isOpen for immediate show.
-  const shouldRender = isMounted || context.isOpen;
+  const domProps: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(restProps)) {
+    if (key.startsWith('data-') || key.startsWith('aria-') || key === 'title') {
+      domProps[key] = value;
+    }
+  }
 
-  if (!shouldRender) return null;
+  if (!(isMounted || context.isOpen)) {
+    return null;
+  }
 
   const floatingProps = getFloatingProps({
     ref: (node: HTMLElement | null): void => {
@@ -124,6 +124,7 @@ function TooltipContentFn(
     <PopperPortal>
       <Primitive
         as={elementType}
+        {...domProps}
         {...renderProps}
         {...floatingProps}
         {...mergeProps(contentProps)}
@@ -132,9 +133,10 @@ function TooltipContentFn(
           ...floatingStyles,
           ...transitionStyles,
           ...(renderProps.style as Record<string, unknown>),
-          ...(!isPositioned && { visibility: 'hidden' })
+          ...((!isPositioned || isReferenceHidden) && { visibility: 'hidden' })
         }}
         data-placement={finalPlacement ?? undefined}
+        data-reference-hidden={isReferenceHidden ? 'true' : undefined}
         slot={slot || undefined}
       >
         <TooltipArrowContext.Provider value={arrowContextValue}>

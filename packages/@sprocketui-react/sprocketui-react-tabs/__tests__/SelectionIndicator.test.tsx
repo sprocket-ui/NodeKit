@@ -6,10 +6,11 @@
  */
 
 import '@testing-library/jest-dom';
-import { Tabs } from '@sprocketui-react/tabs';
+
 import userEvent from '@testing-library/user-event';
-import { describe, expect, test } from 'vite-plus/test';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { render, screen, waitFor } from '@testing-library/react';
+import { Tabs, TabListStateContext } from '@sprocketui-react/tabs';
 
 describe('Sprocket UI - SelectionIndicator', () => {
   test('renders inside TabList', () => {
@@ -79,11 +80,9 @@ describe('Sprocket UI - SelectionIndicator', () => {
     const indicator = screen.getByTestId('indicator') as HTMLElement;
     // Hook measures via useLayoutEffect + ResizeObserver; values land async in browser mode.
     await waitFor(() => {
+      expect(indicator.style.getPropertyValue('--sprocket-selection-indicator-width')).toBeTruthy();
       expect(
-        indicator.style.getPropertyValue('--sprocketui-selection-indicator-width')
-      ).toBeTruthy();
-      expect(
-        indicator.style.getPropertyValue('--sprocketui-selection-indicator-height')
+        indicator.style.getPropertyValue('--sprocket-selection-indicator-height')
       ).toBeTruthy();
     });
   });
@@ -107,14 +106,14 @@ describe('Sprocket UI - SelectionIndicator', () => {
     const indicator = screen.getByTestId('indicator') as HTMLElement;
     let widthBefore = '';
     await waitFor(() => {
-      widthBefore = indicator.style.getPropertyValue('--sprocketui-selection-indicator-width');
+      widthBefore = indicator.style.getPropertyValue('--sprocket-selection-indicator-width');
       expect(widthBefore).toBeTruthy();
     });
 
     await user.click(screen.getByRole('tab', { name: 'B' }));
 
     await waitFor(() => {
-      const widthAfter = indicator.style.getPropertyValue('--sprocketui-selection-indicator-width');
+      const widthAfter = indicator.style.getPropertyValue('--sprocket-selection-indicator-width');
       expect(widthAfter).toBeTruthy();
       expect(widthAfter).not.toBe(widthBefore);
     });
@@ -132,13 +131,42 @@ describe('Sprocket UI - SelectionIndicator', () => {
     expect(screen.getByTestId('indicator').className).toContain('my-indicator');
   });
 
-  test('throws when rendered outside TabList', () => {
+  test('SPR0104: throws when rendered outside TabList', () => {
     const originalError = console.error;
     console.error = () => {};
     try {
-      expect(() => render(<Tabs.Indicator />)).toThrow();
+      expect(() => render(<Tabs.Indicator />)).toThrow(
+        '[sprocket-react.tabs] SPR0104: SelectionIndicator must be used within a TabList'
+      );
     } finally {
       console.error = originalError;
     }
+  });
+
+  test('SPR0105: throws when the tab list state exists but the list ref does not', () => {
+    // Only reachable by providing the state context by hand, without a TabList.
+    const state: any = {
+      id: 'tabs',
+      selectedValue: null,
+      setSelectedValue: () => {},
+      focusedKey: null,
+      getItemProps: (key) => ({ 'data-key': String(key), tabIndex: -1 }),
+      orientation: 'horizontal',
+      activationMode: 'automatic',
+      isDisabled: false,
+      isValueDisabled: () => false
+    };
+
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() =>
+      render(
+        <TabListStateContext.Provider value={state}>
+          <Tabs.Indicator />
+        </TabListStateContext.Provider>
+      )
+    ).toThrow('[sprocket-react.tabs] SPR0105: SelectionIndicator must be used within a TabList');
+
+    vi.restoreAllMocks();
   });
 });

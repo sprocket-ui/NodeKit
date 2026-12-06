@@ -8,12 +8,11 @@
 
 import type { ElementType } from 'react';
 import type { RenderProps } from '@necto-react/types';
-import type { UseTabPanelOptions } from '../../hooks/useTabPanel';
+import type { UseTabPanelOptions } from '../../hooks';
 
 /** Props for the TabPanel component. */
 export interface TabPanelProps<T extends ElementType = 'div'>
-  extends UseTabPanelOptions<T>,
-    RenderProps<{ isSelected: boolean }> {
+  extends UseTabPanelOptions<T>, RenderProps<{ isSelected: boolean }> {
   /** Slot name for context props. */
   slot?: string | null;
 

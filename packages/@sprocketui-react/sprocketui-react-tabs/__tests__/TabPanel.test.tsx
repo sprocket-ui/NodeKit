@@ -6,10 +6,11 @@
  */
 
 import '@testing-library/jest-dom';
+
 import { Tabs } from '@sprocketui-react/tabs';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, test } from 'vite-plus/test';
 import { render, screen } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vite-plus/test';
 
 describe('Sprocket UI - TabPanel', () => {
   test('renders with role="tabpanel" when selected', () => {
@@ -161,5 +162,15 @@ describe('Sprocket UI - TabPanel', () => {
 
     expect(screen.queryByText('Panel A')).not.toBeInTheDocument();
     expect(screen.getByText('Panel B')).toBeInTheDocument();
+  });
+
+  test('SPR0102: throws when rendered outside a Tabs component', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(() => render(<Tabs.Panel value="a">A</Tabs.Panel>)).toThrow(
+      '[sprocket-react.tabs] SPR0102: TabPanel must be used within a Tabs component'
+    );
+
+    vi.restoreAllMocks();
   });
 });
