@@ -1,5 +1,11 @@
 # @sprocketui-types/tabs
 
+## 1.1.1
+
+### Patch Changes
+
+- bf0d49b: Each interface now lives in its own file, with index files that only re-export. The exported names are unchanged.
+
 ## 1.1.0
 
 ### Minor Changes

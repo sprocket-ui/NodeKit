@@ -1,5 +1,12 @@
 # @sprocketui/types
 
+## 1.1.1
+
+### Patch Changes
+
+- Updated dependencies [bf0d49b]
+  - @sprocketui-types/buttons@1.1.1
+
 ## 1.1.0
 
 ### Minor Changes

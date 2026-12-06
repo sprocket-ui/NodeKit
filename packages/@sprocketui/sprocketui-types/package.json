@@ -1,6 +1,6 @@
 {
   "name": "@sprocketui/types",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Universal type definitions for Sprocket components",
   "scripts": {
     "build": "vp pack --format cjs --dts --minify"
