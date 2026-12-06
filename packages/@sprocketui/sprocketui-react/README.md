@@ -16,6 +16,9 @@
   <a aria-label="License" href="https://github.com/sprocketui/NodeKit/blob/main/LICENSE">
     <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-97CA25.svg?style=for-the-badge">
   </a>
+  <a aria-label="Coverage" href="https://codecov.io/gh/sprocket-ui/NodeKit">
+    <img alt="Code coverage" src="https://img.shields.io/codecov/c/github/sprocket-ui/NodeKit/main?style=for-the-badge&logo=codecov&logoColor=white">
+  </a>
   <img alt="React" src="https://img.shields.io/badge/-ReactJs-61DAFB?logo=react&logoColor=white&style=for-the-badge">
 </div>
 
