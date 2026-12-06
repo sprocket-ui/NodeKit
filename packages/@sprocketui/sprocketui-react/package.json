@@ -24,7 +24,7 @@
     "README.md"
   ],
   "engines": {
-    "node": ">=10"
+    "node": ">=20.20.2"
   },
   "scripts": {
     "build": "vp pack --format esm,cjs --dts --minify",
