@@ -37,6 +37,10 @@
 | Tabs                    | [`@sprocketui-react/tabs`](packages/@sprocketui-react/sprocketui-react-tabs)         | [![Coverage](https://img.shields.io/codecov/c/github/sprocket-ui/NodeKit/main?flag=sprocketui-react-tabs&label=)](https://codecov.io/gh/sprocket-ui/NodeKit)     | [![NPM version](https://img.shields.io/npm/v/@sprocketui-react/tabs.svg?label=)](https://www.npmjs.com/package/@sprocketui-react/tabs)         |
 | Tooltip                 | [`@sprocketui-react/tooltip`](packages/@sprocketui-react/sprocketui-react-tooltip)   | [![Coverage](https://img.shields.io/codecov/c/github/sprocket-ui/NodeKit/main?flag=sprocketui-react-tooltip&label=)](https://codecov.io/gh/sprocket-ui/NodeKit)  | [![NPM version](https://img.shields.io/npm/v/@sprocketui-react/tooltip.svg?label=)](https://www.npmjs.com/package/@sprocketui-react/tooltip)   |
 
+## Repo Activity
+
+![Alt](https://repobeats.axiom.co/api/embed/287729d32b41b3ac29db2694fc2d83154b6db10f.svg "Repobeats analytics image")
+
 ## License
 
 [MIT](LICENSE)
