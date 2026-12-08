@@ -10,8 +10,8 @@ catalogs:
       specifier: 2.0.1
       version: 2.0.1
     '@necto-react/components':
-      specifier: 3.8.5
-      version: 3.8.5
+      specifier: 3.8.6
+      version: 3.8.6
     '@necto-react/hooks':
       specifier: 3.1.0
       version: 3.1.0
@@ -144,7 +144,7 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -214,7 +214,7 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -284,7 +284,7 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -348,7 +348,7 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -403,7 +403,7 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -479,7 +479,7 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -555,7 +555,7 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -616,7 +616,7 @@ importers:
     dependencies:
       '@necto-react/components':
         specifier: 'catalog:'
-        version: 3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@necto-react/hooks':
         specifier: 'catalog:'
         version: 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1303,16 +1303,6 @@ packages:
   '@manypkg/tools@2.1.2':
     resolution: {integrity: sha512-6QEf6yqFbETdwGITKq57aYoPfX/3K8XFNwsAlx0C1M7o8cb79sv1M3w+tWuWvIcSbNqrLF7OD7YpZMVVz335hQ==}
     engines: {node: '>=20.0.0'}
-
-  '@necto-react/components@3.8.5':
-    resolution: {integrity: sha512-lalQLNo7O6LxaUIRQBg5tPpLHtSL32drg+FdvHZ4QuPdj/pHemU7sV+1QgUV+LhRZqPhiIvhAT37fLoQmR9oIg==}
-    peerDependencies:
-      '@types/react': 19.3.3
-      react: ^19.2.7
-      react-dom: ^19.2.7
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
 
   '@necto-react/components@3.8.6':
     resolution: {integrity: sha512-eag87/cz1Qca/LIf1FRIp6iWN7sN+3T/bY0pWk+asoWkpLHjnwMvRDRKS9xNc6FgNbYy1pD8iBnldKAEJkuySA==}
@@ -4824,19 +4814,6 @@ snapshots:
       jju: 1.4.0
       tinyglobby: 0.2.17
       yaml: 2.9.1
-
-  '@necto-react/components@3.8.5(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@necto-react/hooks': 3.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto-react/state': 0.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto-react/types': 2.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@necto/constants': 2.3.0
-      '@necto/dom': 1.15.1
-      '@necto/strings': 1.10.2
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    optionalDependencies:
-      '@types/react': 19.3.3
 
   '@necto-react/components@3.8.6(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
