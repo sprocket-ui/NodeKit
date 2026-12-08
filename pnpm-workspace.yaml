@@ -6,7 +6,7 @@ autoInstallPeers: true
 catalog:
   '@codecov/rollup-plugin': 2.0.1
   '@necto-react/components': 3.8.6
-  '@necto-react/hooks': 3.1.0
+  '@necto-react/hooks': 3.2.0
   '@necto-react/state': 0.3.2
   '@necto-react/types': 2.7.0
   '@necto/assert': 1.1.0
