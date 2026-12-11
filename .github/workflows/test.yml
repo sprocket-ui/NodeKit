@@ -33,7 +33,7 @@ jobs:
     # they need, so nothing is downloaded from the Ubuntu mirrors. The tag must
     # match the installed Playwright version; Renovate updates the two together.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
       options: --user 1001 --ipc=host
 
     steps:
