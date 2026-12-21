@@ -40,7 +40,7 @@
     "markdownlint-cli2": "^0.24.2",
     "playwright": "^1.65.2",
     "ramda": "^0.32.0",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "terser": "^5.51.4",
     "tmp": "^0.2.7",
     "typescript": "^5.9.3",
