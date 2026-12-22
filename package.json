@@ -37,7 +37,7 @@
     "conventional-changelog-conventionalcommits": "^10.4.3",
     "danger": "^13.0.10",
     "dedent": "^1.7.2",
-    "markdownlint-cli2": "^0.24.2",
+    "markdownlint-cli2": "^0.25.0",
     "playwright": "^1.65.2",
     "ramda": "^0.32.0",
     "rimraf": "^6.1.6",
