@@ -19,7 +19,7 @@
     "url": "https://github.com/sprocket-ui/NodeKit.git"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
     "@types/react": "*"
