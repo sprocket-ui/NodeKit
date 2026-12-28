@@ -6,8 +6,8 @@
  *
  */
 
-// oxlint-disable typescript/no-explicit-any -- Context props and render values are loosely typed.
 // oxlint-disable react-hooks/rules-of-hooks -- Internal Fn pattern, called via forwardRef.
+// oxlint-disable typescript/no-explicit-any -- Context props and render values are loosely typed.
 
 'use client';
 
