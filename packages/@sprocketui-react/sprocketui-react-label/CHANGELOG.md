@@ -1,5 +1,11 @@
 # @sprocketui-react/label
 
+## 1.1.6
+
+### Patch Changes
+
+- a821257: Updated `@necto-react/hooks` to 3.2.1, so presses, hovers and tooltips work on elements inside an iframe. Before, clicking a tab or button in an iframe did nothing, and a tooltip opened in an iframe could stay open after the pointer left.
+
 ## 1.1.5
 
 ### Patch Changes
