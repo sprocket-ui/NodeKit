@@ -1,6 +1,6 @@
 {
   "name": "@sprocketui-react/progress",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Sprocket's standalone React progress bar component.",
   "type": "module",
   "license": "MIT",
