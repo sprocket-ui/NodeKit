@@ -14,7 +14,7 @@ catalog:
   '@necto/dom': 1.15.1
   '@necto/mergers': 1.6.1
   '@necto/strings': 1.10.2
-  '@types/react': ^19.3.3
+  '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
   '@vitest/browser-playwright': 5.1.2
   '@vitest/coverage-istanbul': 5.1.2
@@ -33,7 +33,7 @@ preferWorkspacePackages: true
 shellEmulator: true
 verifyDepsBeforeRun: install
 overrides:
-  '@types/react': 19.3.3
+  '@types/react': 19.3.4
   '@types/react-dom': 19.3.0
   '@necto/assert': 1.1.0
   '@necto/constants': ^2.3.0
