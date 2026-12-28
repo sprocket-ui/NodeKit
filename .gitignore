@@ -152,9 +152,11 @@ blob-report/
 
 # MacOS
 .DS_Store
-.vitest/
-.vite-hooks
 test-report.junit.xml
 
 # Local playground app
 example
+
+# Vite+
+.vitest/
+.vite-hooks
